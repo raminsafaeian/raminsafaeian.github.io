@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f0e8;
+  --ink: #171713;
+  --line: rgba(23, 23, 19, .18);
+  --lime: #d4ff38;
+  --violet: #9b8cff;
+  --orange: #ff7657;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 84px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 5vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+
+.work-menu { position: relative; }
+
+.work-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+}
+
+.work-menu summary::-webkit-details-marker { display: none; }
+.work-menu summary span { color: #77766f; transition: transform .2s ease; }
+.work-menu[open] summary span { transform: rotate(45deg); }
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 17px);
+  right: 0;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgba(23, 23, 19, .08);
+}
+
+.menu-panel a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.menu-panel a:hover,
+.menu-panel a:focus-visible { background: var(--lime); }
+
+.project {
+  width: min(1400px, 90vw);
+  margin: 0 auto;
+  padding: clamp(56px, 10vh, 120px) 0 80px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 30px;
+  color: #77766f;
+  font-size: 13px;
+}
+
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb span[aria-hidden="true"] { color: var(--orange); }
+
+.project h1 {
+  margin: 0 0 44px;
+  font-size: clamp(64px, 14vw, 190px);
+  line-height: .82;
+  letter-spacing: -.09em;
+  font-weight: 800;
+}
+
+.project-art {
+  position: relative;
+  display: grid;
+  min-height: min(62vw, 620px);
+  overflow: hidden;
+  place-items: center;
+  background: var(--violet);
+}
+
+.orbit {
+  position: absolute;
+  width: 68%;
+  height: 50%;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.orbit:nth-child(2) {
+  width: 43%;
+  height: 76%;
+  transform: rotate(28deg);
+}
+
+.orbit-core {
+  display: grid;
+  width: clamp(120px, 19vw, 240px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 4vw, 52px);
+  font-style: italic;
+  letter-spacing: -.07em;
+}
+
+.project-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 8vw, 120px);
+  padding: clamp(48px, 8vw, 96px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-overview h2 {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.project-overview p,
+.project-overview li {
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+}
+
+.project-overview p { margin: 0; }
+.project-overview ul { display: grid; gap: 12px; margin: 0; padding-left: 20px; }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 28px 0 0;
+}
+
+.project-links a {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  transition: background .2s ease;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible { background: var(--lime); }
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  color: #77766f;
+  font-size: 13px;
+}
+
+.project-footer a { color: var(--ink); }
+.project-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .site-header { height: 72px; margin: 0 20px; }
+  .project { width: calc(100% - 40px); padding-top: 64px; }
+  .project h1 { margin-bottom: 34px; }
+  .project-art { min-height: 80vw; }
+  .project-overview { grid-template-columns: 1fr; gap: 36px; }
+  .project-footer { flex-direction: column; }
+}
