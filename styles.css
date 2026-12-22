@@ -23,6 +23,9 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+/* The home page is empty: leave room so the visitor count sits at the bottom of the window. */
+main[aria-label="Home"] { min-height: calc(100vh - 141px); }
+
 .site-header {
   position: relative;
   z-index: 2;
