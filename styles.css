@@ -40,6 +40,8 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -.03em;
 }
 
+.menus { display: flex; gap: 28px; }
+
 .work-menu { position: relative; }
 
 .work-menu summary {
@@ -199,6 +201,9 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 600px) {
   .site-header { height: 72px; margin: 0 20px; }
+  .menus { gap: 20px; }
+  .work-menu { position: static; }
+  .menu-panel { top: 100%; }
   .project { width: calc(100% - 40px); padding-top: 64px; }
   .project h1 { margin-bottom: 34px; }
   .project-art { min-height: 80vw; }

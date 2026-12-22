@@ -11,12 +11,20 @@
 <body>
   <header class="site-header">
     <a class="brand" href="/">Ramin Safaeian</a>
-    <details class="work-menu">
-      <summary>Work <span aria-hidden="true">+</span></summary>
-      <nav class="menu-panel" aria-label="Work">
-        <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main aria-label="Home"></main>
 </body>
