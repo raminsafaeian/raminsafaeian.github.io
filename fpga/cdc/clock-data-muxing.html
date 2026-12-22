@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clock Data Muxing: FPGA design notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Clock Data Muxing · FPGA · Ramin Safaeian</title>
+  <script src="/visitors.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>FPGA <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>CDC <span aria-hidden="true">+</span></summary>
+              <a href="/fpga/cdc/clock-data-muxing.html">Clock Data Muxing <span aria-hidden="true">↗</span></a>
+            </details>
+            <a href="/fpga/modules/">Modules <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>FPGA contents</summary><nav aria-label="FPGA pages"><a class="root" href="/fpga/">FPGA</a><ul><li><details open><summary>CDC</summary><a class="all" href="/fpga/cdc/">Overview</a><ul><li><a href="/fpga/cdc/clock-data-muxing.html" aria-current="page">Clock Data Muxing</a></li></ul></details></li><li><details><summary>Modules</summary><a class="all" href="/fpga/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/fpga/modules/adder/">Overview</a><ul><li><a href="/fpga/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/fpga/modules/fifo/">Overview</a><ul><li><a href="/fpga/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/fpga/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/fpga/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/fpga/modules/sorting/">Overview</a><ul><li><a href="/fpga/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/fpga/modules/systemverilog/">Overview</a><ul><li><a href="/fpga/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li></ul></details></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/fpga/">FPGA</a> <span aria-hidden="true">/</span> <a href="/fpga/cdc/">CDC</a> <span aria-hidden="true">/</span> <span aria-current="page">Clock Data Muxing</span></nav>
+    <h1>Clock Data Muxing</h1>
+<article>
+
+<p><code>clk_data_mux</code> picks one of two clocks together with the 64-bit data that belongs to it. Downstream logic sees a single clock, <code>clk_c</code>, and data that is already registered on it.</p>
+<figure class="diagram"><svg viewBox="0 0 750 300" role="img" aria-label="Block diagram: data_a and data_b go through a 2 to 1 mux into a 64-bit register; clk_a and clk_b go through BUFGMUX_CTRL, whose output clk_c clocks the register; select drives both muxes"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e8e6f0"/></marker></defs><polyline points="112,50 250,50" fill="none" stroke="#6fc7ff" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="112,86 250,86" fill="none" stroke="#ffb066" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="390,68 470,68" fill="none" stroke="#e8e6f0" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="610,68 672,68" fill="none" stroke="#e8e6f0" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="112,204 250,204" fill="none" stroke="#6fc7ff" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="112,240 250,240" fill="none" stroke="#ffb066" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="390,222 672,222" fill="none" stroke="#b8ec6c" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="540,222 540,104" fill="none" stroke="#b8ec6c" stroke-width="2.2" marker-end="url(#ar)"/><circle cx="540" cy="222" r="4" fill="#b8ec6c"/><polyline points="112,146 320,146 320,104" fill="none" stroke="#ff79b8" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="320,146 320,186" fill="none" stroke="#ff79b8" stroke-width="2.2" marker-end="url(#ar)"/><circle cx="320" cy="146" r="4" fill="#ff79b8"/><rect x="250" y="32" width="140" height="72" fill="#232534" stroke="#c3a6ff" stroke-width="2"/><text x="320.0" y="65.0" text-anchor="middle" font-weight="700">Data mux</text><text x="320.0" y="83.0" text-anchor="middle" class="sub">2 to 1, 64 bits</text><rect x="470" y="32" width="140" height="72" fill="#232534" stroke="#c3a6ff" stroke-width="2"/><text x="540.0" y="65.0" text-anchor="middle" font-weight="700">Register</text><text x="540.0" y="83.0" text-anchor="middle" class="sub">64 bits</text><rect x="250" y="186" width="140" height="72" fill="#232534" stroke="#b8ec6c" stroke-width="2"/><text x="320.0" y="219.0" text-anchor="middle" font-weight="700">BUFGMUX_CTRL</text><text x="320.0" y="237.0" text-anchor="middle" class="sub">glitch-free</text><text x="104" y="55" text-anchor="end">data_a</text><text x="104" y="91" text-anchor="end">data_b</text><text x="104" y="151" text-anchor="end">select</text><text x="104" y="209" text-anchor="end">clk_a</text><text x="104" y="245" text-anchor="end">clk_b</text><text x="680" y="73" text-anchor="start">data_c</text><text x="680" y="227" text-anchor="start">clk_c</text></svg><figcaption>One select signal drives the clock mux and the data mux.</figcaption></figure>
+
+<h2 id="ports">Ports</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Port</th>
+<th>Direction</th>
+<th>Width</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>clk_a</code>, <code>clk_b</code></td>
+<td>input</td>
+<td>1</td>
+<td>The two source clocks. They may be asynchronous to each other.</td>
+</tr>
+<tr class="even">
+<td><code>data_a</code></td>
+<td>input</td>
+<td>64</td>
+<td>Data that belongs to <code>clk_a</code></td>
+</tr>
+<tr class="odd">
+<td><code>data_b</code></td>
+<td>input</td>
+<td>64</td>
+<td>Data that belongs to <code>clk_b</code></td>
+</tr>
+<tr class="even">
+<td><code>select</code></td>
+<td>input</td>
+<td>1</td>
+<td><code><span class="m">0</span></code> selects side A, <code><span class="m">1</span></code> selects side B</td>
+</tr>
+<tr class="odd">
+<td><code>clk_c</code></td>
+<td>output</td>
+<td>1</td>
+<td>The selected clock</td>
+</tr>
+<tr class="even">
+<td><code>data_c</code></td>
+<td>output</td>
+<td>64</td>
+<td>The selected data, registered on <code>clk_c</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-it-works">How it works</h2>
+<ol type="1">
+<li><strong>Clock mux.</strong> <code><span class="n">BUFGMUX_CTRL</span></code> is the AMD (Xilinx) global clock buffer with two inputs. <code>select</code> can change at any time without causing a glitch on <code>clk_c</code>. A mux built from ordinary logic does not give that guarantee.</li>
+<li><strong>Data mux.</strong> The same <code>select</code> chooses <code>data_a</code> or <code>data_b</code>, and the result is registered on <code>clk_c</code>. Data therefore reaches <code>data_c</code> one <code>clk_c</code> edge later.</li>
+<li><strong>Hierarchy.</strong> <code><span class="n">KEEP_HIERARCHY</span> <span class="o">=</span> <span class="s">"</span><span class="s">SOFT</span><span class="s">"</span></code> keeps the module boundary through synthesis, so the constraints can find the module's pins by name. Constants can still be optimized across the boundary.</li>
+</ol>
+<h2 id="what-happens-at-a-switch">What happens at a switch</h2>
+<figure class="diagram"><svg viewBox="0 0 750 270" role="img" aria-label="Waveform: clk_c follows clk_a, stays low after select changes, then follows clk_b; data_c changes from data_a to data_b on the first clk_b edge"><rect x="344" y="14" width="45" height="222" fill="#34364a"/><text x="80" y="39" text-anchor="end">clk_a</text><path d="M92 46H104V22H120V46H136V22H152V46H168V22H184V46H200V22H216V46H232V22H248V46H264V22H280V46H296V22H312V46H328V22H344V46H360V22H376V46H392V22H408V46H424V22H440V46H456V22H472V46H488V22H504V46H520V22H536V46H552V22H568V46H584V22H600V46H616V22H632V46H648V22H664V46H680V22H696V46H712V22H728V46H732" fill="none" stroke="#6fc7ff" stroke-width="2.2"/><text x="80" y="83" text-anchor="end">clk_b</text><path d="M92 90H114V66H139V90H164V66H189V90H214V66H239V90H264V66H289V90H314V66H339V90H364V66H389V90H414V66H439V90H464V66H489V90H514V66H539V90H564V66H589V90H614V66H639V90H664V66H689V90H714V66H732" fill="none" stroke="#ffb066" stroke-width="2.2"/><text x="80" y="127" text-anchor="end">select</text><path d="M92 134H328V110H732" fill="none" stroke="#ff79b8" stroke-width="2.2"/><text x="80" y="171" text-anchor="end">clk_c</text><path d="M92 178H104V154H120V178H136V154H152V178H168V154H184V178H200V154H216V178H232V154H248V178H264V154H280V178H296V154H312V178H328V154H344V178H414V154H439V178H464V154H489V178H514V154H539V178H564V154H589V178H614V154H639V178H664V154H689V178H714V154H732" fill="none" stroke="#b8ec6c" stroke-width="2.2"/><text x="80" y="215" text-anchor="end">data_c</text><rect x="92" y="198" width="322" height="24" fill="none" stroke="#6fc7ff" stroke-width="2"/><text x="253" y="215" text-anchor="middle">captured from data_a</text><rect x="414" y="198" width="318" height="24" fill="none" stroke="#ffb066" stroke-width="2"/><text x="573" y="215" text-anchor="middle">captured from data_b</text><text x="366" y="258" text-anchor="middle">clk_c held low</text></svg><figcaption>Switching from clk_a to clk_b. Illustrative, not a simulation.</figcaption></figure>
+
+<p>When <code>select</code> changes, <code>clk_c</code> finishes its current pulse, stays low, and then continues with the other clock. Depending on when <code>select</code> changes, one extra pulse of the old clock may still come out, but never a glitch. The change completes within three cycles of the slower clock.</p>
+<h2 id="systemverilog">SystemVerilog</h2>
+<figure class="code numbered"><figcaption><span>data_clk_mux.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="p">`timescale</span> <span class="m">1</span>ns <span class="o">/</span> <span class="m">1</span><span class="f">ps</span></span>
+<span class="l"></span>
+<span class="l"><span class="o">(</span><span class="o">*</span> <span class="n">KEEP_HIERARCHY</span> <span class="o">=</span> <span class="s">"</span><span class="s">SOFT</span><span class="s">"</span> <span class="o">*</span><span class="o">)</span></span>
+<span class="l"><span class="k">module</span> <span class="f">clk_data_mux</span><span class="o">(</span></span>
+<span class="l"></span>
+<span class="l">        <span class="k">input</span>               clk_a<span class="o">,</span></span>
+<span class="l">        <span class="k">input</span>               clk_b<span class="o">,</span></span>
+<span class="l">        <span class="k">input</span>               select<span class="o">,</span></span>
+<span class="l">        <span class="k">input</span>      <span class="o">[</span><span class="m">63</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>   data_a<span class="o">,</span></span>
+<span class="l">        <span class="k">input</span>      <span class="o">[</span><span class="m">63</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>   data_b<span class="o">,</span></span>
+<span class="l">        </span>
+<span class="l">        <span class="k">output</span> <span class="t">bit</span> <span class="o">[</span><span class="m">63</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>   data_c<span class="o">,</span></span>
+<span class="l">        <span class="k">output</span>              clk_c</span>
+<span class="l">        </span>
+<span class="l">    <span class="o">)</span><span class="o">;</span></span>
+<span class="l">    </span>
+<span class="l"></span>
+<span class="l"><span class="c">// Clock Mux</span></span>
+<span class="l"><span class="n">BUFGMUX_CTRL</span> </span>
+<span class="l"><span class="f">u_BUFGMUX_CTRL</span> <span class="o">(</span></span>
+<span class="l"></span>
+<span class="l">    <span class="o">.</span><span class="f">O</span>    <span class="o">(</span>clk_c<span class="o">)</span><span class="o">,</span>  </span>
+<span class="l">    <span class="o">.</span><span class="n">I0</span>   <span class="o">(</span>clk_a<span class="o">)</span><span class="o">,</span> </span>
+<span class="l">    <span class="o">.</span><span class="n">I1</span>   <span class="o">(</span>clk_b<span class="o">)</span><span class="o">,</span> </span>
+<span class="l">    <span class="o">.</span><span class="f">S</span>    <span class="o">(</span>select<span class="o">)</span>  </span>
+<span class="l">  </span>
+<span class="l"><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l"></span>
+<span class="l"><span class="c">// Data Mux</span></span>
+<span class="l"><span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk_c<span class="o">)</span></span>
+<span class="l">    data_c    <span class="o">&lt;</span><span class="o">=</span>  select     <span class="o">?</span>   data_b <span class="o">:</span> data_a<span class="o">;</span></span>
+<span class="l">    </span>
+<span class="l">    </span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+
+<h2 id="timing-constraints">Timing constraints</h2>
+<figure class="code numbered"><figcaption><span>data_clk_mux.xdc</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="f">set_false_path</span> <span class="o">-</span>to <span class="k">[</span><span class="f">get_pins</span> <span class="o">-</span>hierarchical <span class="o">-</span>filter <span class="k">{</span><span class="t">REF_NAME</span> =<span class="o">~</span> clk_data_mux <span class="o">&amp;&amp;</span> <span class="t">NAME</span> =<span class="o">~</span> <span class="o">*</span><span class="o">/</span>select<span class="k">}</span><span class="k">]</span></span>
+<span class="l"></span>
+<span class="l"><span class="f">set_clock_groups</span> <span class="o">-</span>asynchronous \</span>
+<span class="l">    <span class="k">-group</span> <span class="k">[</span><span class="f">get_clocks</span> <span class="o">-</span>of_objects <span class="k">[</span><span class="f">get_pins</span> <span class="o">-</span>hierarchical <span class="o">-</span>filter <span class="k">{</span><span class="t">REF_NAME</span> =<span class="o">~</span> clk_data_mux <span class="o">&amp;&amp;</span> <span class="t">NAME</span> =<span class="o">~</span> <span class="o">*</span><span class="o">/</span>clk_a<span class="k">}</span><span class="k">]</span><span class="k">]</span> \</span>
+<span class="l">    <span class="k">-group</span> <span class="k">[</span><span class="f">get_clocks</span> <span class="o">-</span>of_objects <span class="k">[</span><span class="f">get_pins</span> <span class="o">-</span>hierarchical <span class="o">-</span>filter <span class="k">{</span><span class="t">REF_NAME</span> =<span class="o">~</span> clk_data_mux <span class="o">&amp;&amp;</span> <span class="t">NAME</span> =<span class="o">~</span> <span class="o">*</span><span class="o">/</span>clk_b<span class="k">}</span><span class="k">]</span><span class="k">]</span></span></code></pre></figure>
+
+<ul>
+<li><strong>False path to <code>select</code>:</strong> <code>select</code> is treated as asynchronous, so the tool should not time the paths that arrive at it.</li>
+<li><strong>Asynchronous clock groups:</strong> both source clocks pass through the mux onto <code>clk_c</code>. Without this constraint, the tool would also time paths between the two clocks, such as data launched by <code>clk_a</code> and captured by <code>clk_b</code>. Only one of them is selected at a time, so those paths are not real transfers here.</li>
+</ul>
+<p>The constraints find every instance by module name, so they don't need editing when the module is reused.</p>
+<h2 id="points-to-watch">Points to watch</h2>
+<ul>
+<li><strong>Words around a switch are not safe to use.</strong> <code>select</code> is asynchronous to <code>clk_c</code>, and the data mux can change before the clock does. Ignore <code>data_c</code> until the switch has completed.</li>
+<li><strong>Each side's data must be synchronous to its own clock.</strong> The module does not synchronize <code>data_a</code> or <code>data_b</code>.</li>
+<li><strong>Clock groups apply to the whole design.</strong> They stop timing analysis on every path between the two clocks, not only inside this module. Any other crossing between them needs its own safe CDC structure.</li>
+<li><strong>There is no reset.</strong> Don't rely on <code>data_c</code> before the first <code>clk_c</code> edge.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.amd.com/r/en-US/ug572-ultrascale-clocking/BUFGMUX_CTRL">BUFGMUX_CTRL, UltraScale clocking guide (UG572)</a></li>
+<li><a href="https://docs.amd.com/r/en-US/ug901-vivado-synthesis/KEEP_HIERARCHY">KEEP_HIERARCHY, Vivado synthesis guide (UG901)</a></li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="next" href="/fpga/modules/adder/adder-carry-logic.html"><small>Next</small>Digital Arithmetic Components: Adder Architectures in RTL</a></nav>
+  </main>
+  </div>
+</body>
+</html>
