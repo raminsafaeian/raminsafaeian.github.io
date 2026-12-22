@@ -101,6 +101,6 @@
 }
 
 /* diagrams */
-.diagram { margin: 0 0 24px; padding: 18px; overflow-x: auto; border: 1px solid #2b2d3a; background: #191a24; }
+.diagram { margin: 0 0 24px; padding: 18px; overflow-x: auto; border: 1px solid var(--line); background: #fff; }
 .diagram svg { display: block; width: 100%; min-width: 560px; }
-.diagram figcaption { margin-top: 12px; color: #b9b8cc; font-size: 13px; }
+.diagram figcaption { margin-top: 12px; color: #67665f; font-size: 13px; }
