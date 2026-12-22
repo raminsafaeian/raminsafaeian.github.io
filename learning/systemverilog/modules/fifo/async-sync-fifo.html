@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Async / Sync FIFO: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Async / Sync FIFO · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details open><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html" aria-current="page">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/fifo/">FIFO</a> <span aria-hidden="true">/</span> <span aria-current="page">Async / Sync FIFO</span></nav>
+    <h1>Async / Sync FIFO</h1>
+<article>
+<figure class="code numbered"><figcaption><span>async_sync_fifo.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="c">//=============================================================================</span></span>
+<span class="l"><span class="c">// Module      : fifo</span></span>
+<span class="l"><span class="c">// Description : FIFO with parameters to select sync/async operation and</span></span>
+<span class="l"><span class="c">//               look-ahead vs. normal (combinational) full/empty flags.</span></span>
+<span class="l"><span class="c">//               Sync mode  : binary pointers, single clock domain.</span></span>
+<span class="l"><span class="c">//               Async mode : gray-coded pointers with 2-FF synchronizers</span></span>
+<span class="l"><span class="c">//                            for safe clock-domain crossing (Cummings-style).</span></span>
+<span class="l"><span class="c">// Author      : Ramin Safaeian</span></span>
+<span class="l"><span class="c">// Notes       : - ASYNC_EN=0 : </span></span>
+<span class="l"><span class="c">//                    * tie wr_clk_i and rd_clk_i to the SAME clock.</span></span>
+<span class="l"><span class="c">//               - ASYNC_EN=1 :</span></span>
+<span class="l"><span class="c">//                    * wr_clk_i / rd_clk_i may be fully independent.</span></span>
+<span class="l"><span class="c">//               - LOOKAHEAD_EN=0 : </span></span>
+<span class="l"><span class="c">//                    * full_o/empty_o are combinational</span></span>
+<span class="l"><span class="c">//                    * driven directly from the current registered pointers</span></span>
+<span class="l"><span class="c">//                    * sits at the end of a register-&gt;compare-&gt;flag chain each cycle.</span></span>
+<span class="l"><span class="c">//               - LOOKAHEAD_EN=1 :</span></span>
+<span class="l"><span class="c">//                    * full_o/empty_o are registered </span></span>
+<span class="l"><span class="c">//                    * compare uses the anticipated NEXT pointer value one address ahead</span></span>
+<span class="l"><span class="c">//                    * same effective latency</span></span>
+<span class="l"><span class="c">//                    * a clean flip-flop output, better timing         </span></span>
+<span class="l"><span class="c">//                    * The look-ahead formula ("own next pointer vs. other side's current pointer")</span></span>
+<span class="l"><span class="c">//                    * Wrong formula (e.g. next-vs-next, or using the wrong pointer)</span></span>
+<span class="l"><span class="c">//               - Each clock domain has its own reset, synchronized locally</span></span>
+<span class="l"><span class="c">//                 (standard practice for CDC-safe async FIFOs).</span></span>
+<span class="l"><span class="c">//               - Pointers are (ADDRESS_WIDTH+1) bits wide: the extra MSB</span></span>
+<span class="l"><span class="c">//                 disambiguates full vs. empty across address wraparound.</span></span>
+<span class="l"><span class="c">//=============================================================================</span></span>
+<span class="l"><span class="k">module</span> <span class="f">fifo</span> <span class="o">#</span><span class="o">(</span></span>
+<span class="l">    <span class="k">parameter</span> <span class="t">bit</span> <span class="n">ASYNC_EN</span>      <span class="o">=</span> <span class="m">0</span><span class="o">,</span>   <span class="c">// 0 = sync FIFO, 1 = async FIFO (gray code + CDC)</span></span>
+<span class="l">    <span class="k">parameter</span> <span class="t">bit</span> <span class="n">LOOKAHEAD_EN</span>  <span class="o">=</span> <span class="m">0</span><span class="o">,</span>   <span class="c">// 0 = normal (comb) flags, 1 = look-ahead (registered) flags</span></span>
+<span class="l">    <span class="k">parameter</span> <span class="t">int</span> <span class="n">ADDRESS_WIDTH</span> <span class="o">=</span> <span class="m">10</span><span class="o">,</span>  <span class="c">// address width (depth = 2**ADDRESS_WIDTH)</span></span>
+<span class="l">    <span class="k">parameter</span> <span class="t">int</span> <span class="n">DATA_WIDTH</span>    <span class="o">=</span> <span class="m">32</span>   <span class="c">// data width</span></span>
+<span class="l"><span class="o">)</span> <span class="o">(</span></span>
+<span class="l">    <span class="c">// Write clock domain</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  wr_clk_i<span class="o">,</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  wr_rst_i<span class="o">,</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span> <span class="o">[</span><span class="n">DATA_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wr_data_i<span class="o">,</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  wr_en_i<span class="o">,</span></span>
+<span class="l">    <span class="k">output</span> <span class="t">logic</span>                  full_o<span class="o">,</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// Read clock domain</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  rd_clk_i<span class="o">,</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  rd_rst_i<span class="o">,</span></span>
+<span class="l">    <span class="k">input</span>  <span class="t">logic</span>                  rd_en_i<span class="o">,</span></span>
+<span class="l">    <span class="k">output</span> <span class="t">logic</span> <span class="o">[</span><span class="n">DATA_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rd_data_o<span class="o">,</span></span>
+<span class="l">    <span class="k">output</span> <span class="t">logic</span>                  empty_o</span>
+<span class="l"><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">localparam</span> <span class="t">int</span> <span class="n">PTR_WIDTH</span> <span class="o">=</span> <span class="n">ADDRESS_WIDTH</span> <span class="o">+</span> <span class="m">1</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// Native binary pointers - used directly in sync mode, and as the</span></span>
+<span class="l">    <span class="c">// source for gray conversion in async mode.</span></span>
+<span class="l">    <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wr_ptr_bin_q<span class="o">,</span> wr_ptr_bin_d<span class="o">;</span></span>
+<span class="l">    <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rd_ptr_bin_q<span class="o">,</span> rd_ptr_bin_d<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="t">logic</span> wr_en_gated<span class="o">,</span> rd_en_gated<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">always_comb</span> wr_en_gated <span class="o">=</span> wr_en_i <span class="o">&amp;</span> <span class="o">!</span>full_o<span class="o">;</span></span>
+<span class="l">    <span class="k">always_comb</span> rd_en_gated <span class="o">=</span> rd_en_i <span class="o">&amp;</span> <span class="o">!</span>empty_o<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">always_comb</span> wr_ptr_bin_d <span class="o">=</span> wr_ptr_bin_q <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span></span>
+<span class="l">    <span class="k">always_comb</span> rd_ptr_bin_d <span class="o">=</span> rd_ptr_bin_q <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> wr_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">        <span class="k">if</span> <span class="o">(</span>wr_rst_i<span class="o">)</span>         wr_ptr_bin_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">        <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>wr_en_gated<span class="o">)</span> wr_ptr_bin_q <span class="o">&lt;</span><span class="o">=</span> wr_ptr_bin_d<span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">        <span class="k">if</span> <span class="o">(</span>rd_rst_i<span class="o">)</span>         rd_ptr_bin_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">        <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>rd_en_gated<span class="o">)</span> rd_ptr_bin_q <span class="o">&lt;</span><span class="o">=</span> rd_ptr_bin_d<span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// Dual-port memory - same instantiation regardless of mode.</span></span>
+<span class="l">    memory <span class="o">#</span><span class="o">(</span></span>
+<span class="l">        <span class="o">.</span><span class="n">WRITE_ADDRESS_WIDTH</span> <span class="o">(</span><span class="n">ADDRESS_WIDTH</span><span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="n">READ_ADDRESS_WIDTH</span>  <span class="o">(</span><span class="n">ADDRESS_WIDTH</span><span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="n">WRITE_DATA_WIDTH</span>    <span class="o">(</span><span class="n">DATA_WIDTH</span><span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="n">READ_DATA_WIDTH</span>     <span class="o">(</span><span class="n">DATA_WIDTH</span><span class="o">)</span></span>
+<span class="l">    <span class="o">)</span> <span class="f">memory_inst</span> <span class="o">(</span></span>
+<span class="l">        <span class="o">.</span><span class="f">wr_clk</span>  <span class="o">(</span>wr_clk_i<span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>wr_en_gated<span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>wr_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>wr_data_i<span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">rd_clk</span>  <span class="o">(</span>rd_clk_i<span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>rd_en_gated<span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>rd_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">,</span></span>
+<span class="l">        <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>rd_data_o<span class="o">)</span></span>
+<span class="l">    <span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">generate</span></span>
+<span class="l">        <span class="k">if</span> <span class="o">(</span><span class="n">ASYNC_EN</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> g_async_fifo</span>
+<span class="l"></span>
+<span class="l">            <span class="c">// ---- Binary -&gt; gray conversion ----</span></span>
+<span class="l">            <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wr_ptr_gray_q<span class="o">,</span> wr_ptr_gray_d<span class="o">;</span></span>
+<span class="l">            <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rd_ptr_gray_q<span class="o">,</span> rd_ptr_gray_d<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">always_comb</span> wr_ptr_gray_d <span class="o">=</span> <span class="o">(</span>wr_ptr_bin_d <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span> <span class="o">^</span> wr_ptr_bin_d<span class="o">;</span></span>
+<span class="l">            <span class="k">always_comb</span> rd_ptr_gray_d <span class="o">=</span> <span class="o">(</span>rd_ptr_bin_d <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span> <span class="o">^</span> rd_ptr_bin_d<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> wr_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                <span class="k">if</span> <span class="o">(</span>wr_rst_i<span class="o">)</span>         wr_ptr_gray_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>wr_en_gated<span class="o">)</span> wr_ptr_gray_q <span class="o">&lt;</span><span class="o">=</span> wr_ptr_gray_d<span class="o">;</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                <span class="k">if</span> <span class="o">(</span>rd_rst_i<span class="o">)</span>         rd_ptr_gray_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>rd_en_gated<span class="o">)</span> rd_ptr_gray_q <span class="o">&lt;</span><span class="o">=</span> rd_ptr_gray_d<span class="o">;</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">            <span class="c">// ---- 2-FF synchronizers across clock domains ----</span></span>
+<span class="l">            <span class="c">// Read pointer (gray) synchronized into the write clock domain.</span></span>
+<span class="l">            <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rd_ptr_gray_sync_m<span class="o">,</span> rd_ptr_gray_sync_q<span class="o">;</span></span>
+<span class="l">            <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> wr_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                <span class="k">if</span> <span class="o">(</span>wr_rst_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    rd_ptr_gray_sync_m <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                    rd_ptr_gray_sync_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span></span>
+<span class="l">                    rd_ptr_gray_sync_m <span class="o">&lt;</span><span class="o">=</span> rd_ptr_gray_q<span class="o">;</span></span>
+<span class="l">                    rd_ptr_gray_sync_q <span class="o">&lt;</span><span class="o">=</span> rd_ptr_gray_sync_m<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">            <span class="c">// Write pointer (gray) synchronized into the read clock domain.</span></span>
+<span class="l">            <span class="t">logic</span> <span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wr_ptr_gray_sync_m<span class="o">,</span> wr_ptr_gray_sync_q<span class="o">;</span></span>
+<span class="l">            <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                <span class="k">if</span> <span class="o">(</span>rd_rst_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    wr_ptr_gray_sync_m <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                    wr_ptr_gray_sync_q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span></span>
+<span class="l">                <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span></span>
+<span class="l">                    wr_ptr_gray_sync_m <span class="o">&lt;</span><span class="o">=</span> wr_ptr_gray_q<span class="o">;</span></span>
+<span class="l">                    wr_ptr_gray_sync_q <span class="o">&lt;</span><span class="o">=</span> wr_ptr_gray_sync_m<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">            <span class="c">// ---- Full/empty on synchronized gray pointers ----</span></span>
+<span class="l">            <span class="c">// full_d/empty_d anticipate the state that will exist AFTER this</span></span>
+<span class="l">            <span class="c">// cycle's pending write/read - i.e. computed one address ahead.</span></span>
+<span class="l">            <span class="t">logic</span> full_d<span class="o">,</span> empty_d<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="c">// Full: next write pointer (gray) equals the synced read pointer</span></span>
+<span class="l">            <span class="c">// with its top two bits inverted (Cummings full-detect trick).</span></span>
+<span class="l">            <span class="k">always_comb</span></span>
+<span class="l">                full_d <span class="o">=</span> <span class="o">(</span>wr_ptr_gray_d <span class="o">=</span><span class="o">=</span> <span class="o">{</span><span class="o">~</span>rd_ptr_gray_sync_q<span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">2</span><span class="o">]</span><span class="o">,</span></span>
+<span class="l">                                              rd_ptr_gray_sync_q<span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">}</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="c">// Empty: next read pointer (gray) equals the synced write pointer.</span></span>
+<span class="l">            <span class="k">always_comb</span></span>
+<span class="l">                empty_d <span class="o">=</span> <span class="o">(</span>rd_ptr_gray_d <span class="o">=</span><span class="o">=</span> wr_ptr_gray_sync_q<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">if</span> <span class="o">(</span><span class="n">LOOKAHEAD_EN</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> g_async_lookahead</span>
+<span class="l">                <span class="c">// Registered flags: full_d/empty_d clocked into a flop, so</span></span>
+<span class="l">                <span class="c">// the output is glitch-free and comes straight from a flip-</span></span>
+<span class="l">                <span class="c">// flop instead of a live combinational chain each cycle.</span></span>
+<span class="l">                <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> wr_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    <span class="k">if</span> <span class="o">(</span>wr_rst_i<span class="o">)</span> full_o <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span></span>
+<span class="l">                    <span class="k">else</span>          full_o <span class="o">&lt;</span><span class="o">=</span> full_d<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">                <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    <span class="k">if</span> <span class="o">(</span>rd_rst_i<span class="o">)</span> empty_o <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span></span>
+<span class="l">                    <span class="k">else</span>          empty_o <span class="o">&lt;</span><span class="o">=</span> empty_d<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l">            <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> <span class="o">:</span> g_async_normal</span>
+<span class="l">                <span class="c">// Normal flags: driven directly from the CURRENT registered</span></span>
+<span class="l">                <span class="c">// gray pointers, purely combinational, no look-ahead.</span></span>
+<span class="l">                <span class="k">always_comb</span></span>
+<span class="l">                    full_o <span class="o">=</span> <span class="o">(</span>wr_ptr_gray_q <span class="o">=</span><span class="o">=</span> <span class="o">{</span><span class="o">~</span>rd_ptr_gray_sync_q<span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">2</span><span class="o">]</span><span class="o">,</span></span>
+<span class="l">                                                  rd_ptr_gray_sync_q<span class="o">[</span><span class="n">PTR_WIDTH</span><span class="o">-</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">}</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">                <span class="k">always_comb</span></span>
+<span class="l">                    empty_o <span class="o">=</span> <span class="o">(</span>rd_ptr_gray_q <span class="o">=</span><span class="o">=</span> wr_ptr_gray_sync_q<span class="o">)</span><span class="o">;</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">        <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> <span class="o">:</span> g_sync_fifo</span>
+<span class="l"></span>
+<span class="l">            <span class="c">// NOTE: valid only when wr_clk_i and rd_clk_i are the same clock.</span></span>
+<span class="l">            <span class="c">// full_d/empty_d anticipate post-operation state one address</span></span>
+<span class="l">            <span class="c">// ahead: each side compares its OWN next pointer against the</span></span>
+<span class="l">            <span class="c">// OTHER side's current registered pointer - never next-vs-next,</span></span>
+<span class="l">            <span class="c">// since that would wrongly assume a write and a read both fire</span></span>
+<span class="l">            <span class="c">// this cycle.</span></span>
+<span class="l">            <span class="t">logic</span> full_d<span class="o">,</span> empty_d<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">always_comb</span></span>
+<span class="l">                empty_d <span class="o">=</span> <span class="o">(</span>rd_ptr_bin_d <span class="o">=</span><span class="o">=</span> wr_ptr_bin_q<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">always_comb</span></span>
+<span class="l">                full_d <span class="o">=</span> <span class="o">(</span>wr_ptr_bin_d<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span> rd_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span></span>
+<span class="l">                         <span class="o">(</span>wr_ptr_bin_d<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">]</span>      <span class="o">!</span><span class="o">=</span> rd_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">]</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">            <span class="k">if</span> <span class="o">(</span><span class="n">LOOKAHEAD_EN</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> g_sync_lookahead</span>
+<span class="l">                <span class="c">// Registered flags: full_d/empty_d clocked into a flop.</span></span>
+<span class="l">                <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> wr_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    <span class="k">if</span> <span class="o">(</span>wr_rst_i<span class="o">)</span> full_o <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span></span>
+<span class="l">                    <span class="k">else</span>          full_o <span class="o">&lt;</span><span class="o">=</span> full_d<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">                <span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk_i<span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">                    <span class="k">if</span> <span class="o">(</span>rd_rst_i<span class="o">)</span> empty_o <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span></span>
+<span class="l">                    <span class="k">else</span>          empty_o <span class="o">&lt;</span><span class="o">=</span> empty_d<span class="o">;</span></span>
+<span class="l">                <span class="k">end</span></span>
+<span class="l">            <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> <span class="o">:</span> g_sync_normal</span>
+<span class="l">                <span class="c">// Normal flags: driven directly from the CURRENT registered</span></span>
+<span class="l">                <span class="c">// pointers, purely combinational, no look-ahead.</span></span>
+<span class="l">                <span class="k">always_comb</span></span>
+<span class="l">                    empty_o <span class="o">=</span> <span class="o">(</span>rd_ptr_bin_q <span class="o">=</span><span class="o">=</span> wr_ptr_bin_q<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">                <span class="k">always_comb</span></span>
+<span class="l">                    full_o <span class="o">=</span> <span class="o">(</span>rd_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span> wr_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span></span>
+<span class="l">                             <span class="o">(</span>rd_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">]</span>      <span class="o">!</span><span class="o">=</span> wr_ptr_bin_q<span class="o">[</span><span class="n">ADDRESS_WIDTH</span><span class="o">]</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">            <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">        <span class="k">end</span></span>
+<span class="l">    <span class="k">endgenerate</span></span>
+<span class="l"></span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/modules/adder/adder-carry-logic.html"><small>Previous</small>Digital Arithmetic Components: Adder Architectures in RTL</a><a class="next" href="/learning/systemverilog/modules/fifo/fifo-types.html"><small>Next</small>RTL FIFO Implementation Strategies and Timing Closure</a></nav>
+  </main>
+  </div>
+</body>
+</html>

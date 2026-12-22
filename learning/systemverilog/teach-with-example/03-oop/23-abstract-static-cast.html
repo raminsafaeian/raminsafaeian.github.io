@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abstract Classes, Static Members and $cast: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Abstract Classes, Static Members and $cast · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details open><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details open><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html" aria-current="page">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/">Teach with Example</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/03-oop/">03 OOP</a> <span aria-hidden="true">/</span> <span aria-current="page">Abstract Classes, Static Members and $cast</span></nav>
+    <h1>Abstract Classes, Static Members and $cast</h1>
+<article>
+<p><strong>File: </strong><code>23_abstract_static_cast.sv</code></p>
+<p><strong>Length: </strong>57 lines</p>
+<h2 id="goal">Goal</h2>
+<p>Define APIs that derived classes must implement and safely convert base handles back to derived handles.</p>
+<h2 id="concepts-covered">Concepts covered</h2>
+<div class="table"><table><tr><th><strong>Concept</strong></th><th><strong>Meaning</strong></th></tr><tr><td><strong><code><span class="k">virtual</span> class</code></strong></td><td>An abstract class: cannot be constructed, only extended.</td></tr><tr><td><strong><code><span class="k">pure</span> <span class="k">virtual</span></code></strong></td><td>A method with no body. Every non-abstract derived class must implement it.</td></tr><tr><td><strong><code><span class="k">static</span> method</code></strong></td><td>Belongs to the class, has no this, can only use static members. Called as Shape::report().</td></tr><tr><td><strong><code><span class="t">const</span> <span class="k">property</span></code></strong></td><td>Can be assigned only once, in the constructor.</td></tr><tr><td><strong><code><span class="b">$cast</span><span class="o">(</span>dest<span class="o">,</span> src<span class="o">)</span></code></strong></td><td>Downcast with a run-time check. As a function it returns 1 on success and 0 on failure.</td></tr></table></div>
+<h2 id="step-by-step-explanation">Step-by-step explanation</h2>
+<ol><li>Shape forces Circle and Rect to implement area(), so code working on Shape handles can always call it.</li><li>is_square() exists only in Rect. To call it from a Shape handle you need a Rect handle, which $cast provides.</li><li>$cast used as a task (without checking the result) gives a run-time error on failure; using it in an if is the safe pattern.</li><li>kind is const: it is set once per object and then read-only.</li></ol>
+<h2 id="what-you-should-see">What you should see</h2>
+<ul><li>Shapes created so far: 3, areas 3.14, 4.00 and 10.00, total 17.14, shape 0 is not a Rect, shape 1 is a square Rect, shape 2 a non-square Rect.</li></ul>
+<h2 id="common-pitfalls">Common pitfalls</h2>
+<ul><li>Using a plain assignment to downcast: compile error. Use $cast.</li></ul>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ol><li>Add a Triangle class and observe the compile error if you forget area().</li></ol>
+<h2 id="how-to-run">How to run</h2>
+<p>Every example has a top module called <code>tb</code>. Pick the command for your simulator:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c"># Questa / ModelSim</span>
+vlog -sv 23_abstract_static_cast.sv <span class="o">&amp;&amp;</span> vsim -c tb -do <span class="s">"run -all; quit"</span>
+<span class="c"># Synopsys VCS</span>
+vcs -sverilog -full64 23_abstract_static_cast.sv -R
+<span class="c"># Cadence Xcelium</span>
+xrun -sv 23_abstract_static_cast.sv
+<span class="c"># Verilator 5.x (free)</span>
+verilator --binary --timing --assert -Wno-fatal --top-module tb 23_abstract_static_cast.sv
+./obj_dir/Vtb +verilator+error+limit+100</code></pre></figure>
+<p>No simulator installed? Paste the file into EDA Playground (edaplayground.com), choose a commercial simulator from the list and press Run.</p>
+<h2 id="full-source-code">Full source code</h2>
+<figure class="code numbered"><figcaption><span>23_abstract_static_cast.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="c">// 23_abstract_static_cast.sv</span></span>
+<span class="l"><span class="c">// Concepts: virtual (abstract) class, pure virtual methods, static</span></span>
+<span class="l"><span class="c">//           properties and methods, const properties, $cast for downcasting,</span></span>
+<span class="l"><span class="c">//           checking an object's real type at run time</span></span>
+<span class="l"><span class="k">module</span> <span class="f">tb</span><span class="o">;</span></span>
+<span class="l">  <span class="k">virtual</span> <span class="k">class</span> <span class="t">Shape</span><span class="o">;</span>                       <span class="c">// abstract: cannot be new()'d</span></span>
+<span class="l">    <span class="k">static</span> <span class="t">int</span> created <span class="o">=</span> <span class="m">0</span><span class="o">;</span>                  <span class="c">// one copy for the whole class</span></span>
+<span class="l">    <span class="t">const</span> <span class="t">string</span> kind<span class="o">;</span>                       <span class="c">// set once in the constructor</span></span>
+<span class="l">    <span class="k">function</span> <span class="k">new</span><span class="o">(</span><span class="t">string</span> kind<span class="o">)</span><span class="o">;</span> <span class="k">this</span><span class="o">.</span>kind <span class="o">=</span> kind<span class="o">;</span> created<span class="o">+</span><span class="o">+</span><span class="o">;</span> <span class="k">endfunction</span></span>
+<span class="l">    <span class="k">pure</span> <span class="k">virtual</span> <span class="k">function</span> <span class="t">real</span> <span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>       <span class="c">// derived classes MUST implement</span></span>
+<span class="l">    <span class="k">static</span> <span class="k">function</span> <span class="t">void</span> <span class="f">report</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>           <span class="c">// no 'this'; only static members</span></span>
+<span class="l">      <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Shapes created so far: %0d</span><span class="s">"</span><span class="o">,</span> created<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">endfunction</span></span>
+<span class="l">  <span class="k">endclass</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">class</span> <span class="t">Circle</span> <span class="k">extends</span> <span class="t">Shape</span><span class="o">;</span></span>
+<span class="l">    <span class="t">real</span> r<span class="o">;</span></span>
+<span class="l">    <span class="k">function</span> <span class="k">new</span><span class="o">(</span><span class="t">real</span> r<span class="o">)</span><span class="o">;</span> <span class="k">super</span><span class="o">.</span><span class="k">new</span><span class="o">(</span><span class="s">"</span><span class="s">circle</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="k">this</span><span class="o">.</span>r <span class="o">=</span> r<span class="o">;</span> <span class="k">endfunction</span></span>
+<span class="l">    <span class="k">virtual</span> <span class="k">function</span> <span class="t">real</span> <span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">;</span> <span class="k">return</span> <span class="m">3.14159</span> <span class="o">*</span> r <span class="o">*</span> r<span class="o">;</span> <span class="k">endfunction</span></span>
+<span class="l">  <span class="k">endclass</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">class</span> <span class="t">Rect</span> <span class="k">extends</span> <span class="t">Shape</span><span class="o">;</span></span>
+<span class="l">    <span class="t">real</span> w<span class="o">,</span> h<span class="o">;</span></span>
+<span class="l">    <span class="k">function</span> <span class="k">new</span><span class="o">(</span><span class="t">real</span> w<span class="o">,</span> <span class="t">real</span> h<span class="o">)</span><span class="o">;</span> <span class="k">super</span><span class="o">.</span><span class="k">new</span><span class="o">(</span><span class="s">"</span><span class="s">rect</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="k">this</span><span class="o">.</span>w <span class="o">=</span> w<span class="o">;</span> <span class="k">this</span><span class="o">.</span>h <span class="o">=</span> h<span class="o">;</span> <span class="k">endfunction</span></span>
+<span class="l">    <span class="k">virtual</span> <span class="k">function</span> <span class="t">real</span> <span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">;</span> <span class="k">return</span> w <span class="o">*</span> h<span class="o">;</span> <span class="k">endfunction</span></span>
+<span class="l">    <span class="k">function</span> <span class="t">bit</span> <span class="f">is_square</span><span class="o">(</span><span class="o">)</span><span class="o">;</span> <span class="k">return</span> w <span class="o">=</span><span class="o">=</span> h<span class="o">;</span> <span class="k">endfunction</span>   <span class="c">// Rect-only method</span></span>
+<span class="l">  <span class="k">endclass</span></span>
+<span class="l"></span>
+<span class="l">  <span class="t">Shape</span>  shapes<span class="o">[</span><span class="o">$</span><span class="o">]</span><span class="o">;</span></span>
+<span class="l">  <span class="t">Circle</span> c<span class="o">;</span></span>
+<span class="l">  <span class="t">Rect</span>   r<span class="o">;</span></span>
+<span class="l">  <span class="t">real</span>   total<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">initial</span> <span class="k">begin</span></span>
+<span class="l">    <span class="c">// Shape s = new("x");  &lt;- compile error: abstract class</span></span>
+<span class="l">    c <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">1.0</span><span class="o">)</span><span class="o">;</span>        shapes<span class="o">.</span><span class="f">push_back</span><span class="o">(</span>c<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    r <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">2.0</span><span class="o">,</span> <span class="m">2.0</span><span class="o">)</span><span class="o">;</span>   shapes<span class="o">.</span><span class="f">push_back</span><span class="o">(</span>r<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    r <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">2.0</span><span class="o">,</span> <span class="m">5.0</span><span class="o">)</span><span class="o">;</span>   shapes<span class="o">.</span><span class="f">push_back</span><span class="o">(</span>r<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="t">Shape</span><span class="o">:</span><span class="o">:</span><span class="f">report</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                         <span class="c">// call static method via class</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">foreach</span> <span class="o">(</span>shapes<span class="o">[</span>i<span class="o">]</span><span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">      <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">%-6s area = %0.2f</span><span class="s">"</span><span class="o">,</span> shapes<span class="o">[</span>i<span class="o">]</span><span class="o">.</span>kind<span class="o">,</span> shapes<span class="o">[</span>i<span class="o">]</span><span class="o">.</span><span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">      total <span class="o">+</span><span class="o">=</span> shapes<span class="o">[</span>i<span class="o">]</span><span class="o">.</span><span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">total area = %0.2f</span><span class="s">"</span><span class="o">,</span> total<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// downcast: base handle -&gt; derived handle, checked at run time</span></span>
+<span class="l">    <span class="k">foreach</span> <span class="o">(</span>shapes<span class="o">[</span>i<span class="o">]</span><span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">      <span class="t">Rect</span> rr<span class="o">;</span></span>
+<span class="l">      <span class="k">if</span> <span class="o">(</span><span class="b">$cast</span><span class="o">(</span>rr<span class="o">,</span> shapes<span class="o">[</span>i<span class="o">]</span><span class="o">)</span><span class="o">)</span></span>
+<span class="l">        <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">shape %0d is a Rect, square? %0b</span><span class="s">"</span><span class="o">,</span> i<span class="o">,</span> rr<span class="o">.</span><span class="f">is_square</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">      <span class="k">else</span></span>
+<span class="l">        <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">shape %0d is NOT a Rect ($cast returned 0)</span><span class="s">"</span><span class="o">,</span> i<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">    <span class="b">$finish</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html"><small>Previous</small>22 Inheritance and Polymorphism</a><a class="next" href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html"><small>Next</small>24 Copying Objects: Handle, Shallow and Deep Copy</a></nav>
+  </main>
+  </div>
+</body>
+</html>

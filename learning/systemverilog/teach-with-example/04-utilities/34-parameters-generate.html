@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parameters and Generate Constructs: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Parameters and Generate Constructs · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details open><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details open><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html" aria-current="page">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/">Teach with Example</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/04-utilities/">04 Utilities</a> <span aria-hidden="true">/</span> <span aria-current="page">Parameters and Generate Constructs</span></nav>
+    <h1>Parameters and Generate Constructs</h1>
+<article>
+<p><strong>File: </strong><code>34_parameters_generate.sv</code></p>
+<p><strong>Length: </strong>48 lines</p>
+<h2 id="goal">Goal</h2>
+<p>Write configurable code and create structure at elaboration time (before simulation starts).</p>
+<h2 id="concepts-covered">Concepts covered</h2>
+<div class="table"><table><tr><th><strong>Concept</strong></th><th><strong>Meaning</strong></th></tr><tr><td><strong><code><span class="k">parameter</span> <span class="o">/</span> <span class="k">localparam</span></code></strong></td><td>parameter can be overridden per instance; localparam is derived and cannot be overridden.</td></tr><tr><td><strong><code><span class="t">Type</span> parameters</code></strong></td><td>parameter type T = logic [7:0] lets the user choose a data type.</td></tr><tr><td><strong><code><span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">NAME</span><span class="o">(</span>value<span class="o">)</span><span class="o">)</span></code></strong></td><td>Override parameters by name when instantiating.</td></tr><tr><td><strong><code><span class="k">generate</span> <span class="k">for</span> <span class="o">+</span> <span class="k">genvar</span></code></strong></td><td>Creates N copies of code or instances. The block label (g_cnt) becomes part of the hierarchical name.</td></tr><tr><td><strong><code><span class="k">generate</span> <span class="k">if</span> <span class="o">/</span> <span class="k">case</span></code></strong></td><td>Selects which code exists, based on parameters.</td></tr><tr><td><strong><code><span class="o">%</span>m</code></strong></td><td>Prints the hierarchical name of the current scope.</td></tr></table></div>
+<h2 id="step-by-step-explanation">Step-by-step explanation</h2>
+<ol><li>Each counter instance gets a different MAX (1, 3, 5) and prints its own hierarchical path with %m.</li><li>BITS is computed with $clog2 from MAX, an example of a derived localparam.</li><li>The two branches of the generate if share the label g_mode; only one exists after elaboration.</li><li>From the testbench, g_cnt[1].q reaches into the generated block.</li></ol>
+<h2 id="what-you-should-see">What you should see</h2>
+<ul><li>Three lines from the counters with their paths (MAX 1, 3, 5 needing 1, 2, 3 bits), FAST mode selected, three counters, and q = 0, 2, 4 at t=100.</li></ul>
+<h2 id="common-pitfalls">Common pitfalls</h2>
+<ul><li>Using a variable instead of a parameter in a generate condition: it must be an elaboration-time constant.</li></ul>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ol><li>Override N to 5 (for example -GN=5 or -gN=5 depending on the tool) and look at the output.</li></ol>
+<h2 id="how-to-run">How to run</h2>
+<p>Every example has a top module called <code>tb</code>. Pick the command for your simulator:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c"># Questa / ModelSim</span>
+vlog -sv 34_parameters_generate.sv <span class="o">&amp;&amp;</span> vsim -c tb -do <span class="s">"run -all; quit"</span>
+<span class="c"># Synopsys VCS</span>
+vcs -sverilog -full64 34_parameters_generate.sv -R
+<span class="c"># Cadence Xcelium</span>
+xrun -sv 34_parameters_generate.sv
+<span class="c"># Verilator 5.x (free)</span>
+verilator --binary --timing --assert -Wno-fatal --top-module tb 34_parameters_generate.sv
+./obj_dir/Vtb +verilator+error+limit+100</code></pre></figure>
+<p>No simulator installed? Paste the file into EDA Playground (edaplayground.com), choose a commercial simulator from the list and press Run.</p>
+<h2 id="full-source-code">Full source code</h2>
+<figure class="code numbered"><figcaption><span>34_parameters_generate.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="c">// 34_parameters_generate.sv</span></span>
+<span class="l"><span class="c">// Concepts: parameter / localparam, type parameters, overriding by name,</span></span>
+<span class="l"><span class="c">//           $bits/$clog2 in parameters, generate for / if / case,</span></span>
+<span class="l"><span class="c">//           genvar, named generate blocks and hierarchical names,</span></span>
+<span class="l"><span class="c">//           parameter-dependent elaboration</span></span>
+<span class="l"><span class="k">module</span> <span class="f">counter</span> <span class="o">#</span><span class="o">(</span><span class="k">parameter</span> <span class="t">int</span> <span class="n">MAX</span> <span class="o">=</span> <span class="m">9</span><span class="o">,</span></span>
+<span class="l">                 <span class="k">parameter</span> <span class="t">type</span> T <span class="o">=</span> <span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span></span>
+<span class="l">               <span class="o">(</span><span class="k">input</span> <span class="t">logic</span> clk<span class="o">,</span> <span class="k">output</span> T q<span class="o">)</span><span class="o">;</span></span>
+<span class="l">  <span class="k">localparam</span> <span class="t">int</span> <span class="n">BITS</span> <span class="o">=</span> <span class="b">$clog2</span><span class="o">(</span><span class="n">MAX</span> <span class="o">+</span> <span class="m">1</span><span class="o">)</span><span class="o">;</span>       <span class="c">// derived; cannot be overridden</span></span>
+<span class="l">  <span class="k">initial</span> q <span class="o">=</span> <span class="m">0</span><span class="o">;</span></span>
+<span class="l">  <span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> q <span class="o">&lt;</span><span class="o">=</span> <span class="o">(</span>q <span class="o">=</span><span class="o">=</span> <span class="n">MAX</span><span class="o">)</span> <span class="o">?</span> <span class="m">0</span> <span class="o">:</span> q <span class="o">+</span> <span class="m">1</span><span class="o">;</span></span>
+<span class="l">  <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">%m: MAX=%0d needs %0d bits, T is %0d bits</span><span class="s">"</span><span class="o">,</span> <span class="n">MAX</span><span class="o">,</span> <span class="n">BITS</span><span class="o">,</span> <span class="b">$bits</span><span class="o">(</span>T<span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"><span class="k">endmodule</span></span>
+<span class="l"></span>
+<span class="l"><span class="k">module</span> <span class="f">tb</span><span class="o">;</span></span>
+<span class="l">  <span class="k">parameter</span> <span class="t">int</span> N    <span class="o">=</span> <span class="m">3</span><span class="o">;</span></span>
+<span class="l">  <span class="k">parameter</span> <span class="t">bit</span> <span class="n">FAST</span> <span class="o">=</span> <span class="m">1</span><span class="o">;</span></span>
+<span class="l">  <span class="t">logic</span> clk <span class="o">=</span> <span class="m">0</span><span class="o">;</span></span>
+<span class="l">  <span class="k">always</span> <span class="o">#</span><span class="m">5</span> clk <span class="o">=</span> <span class="o">~</span>clk<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">  <span class="c">// generate-for: N instances with different parameters</span></span>
+<span class="l">  <span class="k">for</span> <span class="o">(</span><span class="k">genvar</span> i <span class="o">=</span> <span class="m">0</span><span class="o">;</span> i <span class="o">&lt;</span> N<span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> g_cnt</span>
+<span class="l">    <span class="t">logic</span> <span class="o">[</span><span class="m">15</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> q<span class="o">;</span></span>
+<span class="l">    counter <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">MAX</span><span class="o">(</span><span class="m">2</span> <span class="o">*</span> i <span class="o">+</span> <span class="m">1</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="f">T</span><span class="o">(</span><span class="t">logic</span> <span class="o">[</span><span class="m">15</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">)</span> <span class="f">u</span> <span class="o">(</span><span class="o">.</span><span class="f">clk</span><span class="o">(</span>clk<span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="f">q</span><span class="o">(</span>q<span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">  <span class="c">// generate-if: choose structure at elaboration time</span></span>
+<span class="l">  <span class="k">if</span> <span class="o">(</span><span class="n">FAST</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> g_mode</span>
+<span class="l">    <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">FAST mode selected at elaboration</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> <span class="o">:</span> g_mode</span>
+<span class="l">    <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">SLOW mode selected at elaboration</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">  <span class="c">// generate-case</span></span>
+<span class="l">  <span class="k">case</span> <span class="o">(</span>N<span class="o">)</span></span>
+<span class="l">    <span class="m">1</span><span class="o">:</span>       <span class="k">begin</span> <span class="o">:</span> g_case <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">one counter</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>  <span class="k">end</span></span>
+<span class="l">    <span class="m">3</span><span class="o">:</span>       <span class="k">begin</span> <span class="o">:</span> g_case <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">three counters</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="k">end</span></span>
+<span class="l">    <span class="k">default</span><span class="o">:</span> <span class="k">begin</span> <span class="o">:</span> g_case <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">many counters</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="k">end</span></span>
+<span class="l">  <span class="k">endcase</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">initial</span> <span class="k">begin</span></span>
+<span class="l">    <span class="o">#</span><span class="m">100</span><span class="o">;</span></span>
+<span class="l">    <span class="c">// hierarchical names into generated blocks</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">g_cnt[0].q=%0d g_cnt[1].q=%0d g_cnt[2].q=%0d</span><span class="s">"</span><span class="o">,</span></span>
+<span class="l">             g_cnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="o">.</span>q<span class="o">,</span> g_cnt<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="o">.</span>q<span class="o">,</span> g_cnt<span class="o">[</span><span class="m">2</span><span class="o">]</span><span class="o">.</span>q<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$finish</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html"><small>Previous</small>33 Macros and Compiler Directives</a><a class="next" href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html"><small>Next</small>35 DPI-C: Calling C from SystemVerilog</a></nav>
+  </main>
+  </div>
+</body>
+</html>

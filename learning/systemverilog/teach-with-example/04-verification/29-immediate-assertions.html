@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Immediate Assertions: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Immediate Assertions · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details open><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details open><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html" aria-current="page">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/">Teach with Example</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/04-verification/">04 Verification</a> <span aria-hidden="true">/</span> <span aria-current="page">Immediate Assertions</span></nav>
+    <h1>Immediate Assertions</h1>
+<article>
+<p><strong>File: </strong><code>29_immediate_assertions.sv</code></p>
+<p><strong>Length: </strong>62 lines</p>
+<h2 id="goal">Goal</h2>
+<p>Check conditions at a specific point in procedural code and report problems with the right severity.</p>
+<h2 id="concepts-covered">Concepts covered</h2>
+<div class="table"><table><tr><th><strong>Concept</strong></th><th><strong>Meaning</strong></th></tr><tr><td><strong><code><span class="k">assert</span> <span class="o">(</span>expr<span class="o">)</span></code></strong></td><td>Checks expr when the statement executes. On failure the else branch runs (default: $error).</td></tr><tr><td><strong><code><span class="t">Pass</span> <span class="o">/</span> fail actions</code></strong></td><td>assert (e) pass_stmt; else fail_stmt;</td></tr><tr><td><strong><code><span class="t">Severity</span> tasks</code></strong></td><td>$info, $warning, $error (count as errors) and $fatal (ends the simulation).</td></tr><tr><td><strong><code><span class="t">Labels</span></code></strong></td><td>name : assert (...) gives the assertion a name used in reports and %m.</td></tr><tr><td><strong><code><span class="k">cover</span> <span class="o">(</span>expr<span class="o">)</span></code></strong></td><td>Records that a condition happened.</td></tr><tr><td><strong><code><span class="b">$assertoff</span> <span class="o">/</span> <span class="b">$asserton</span></code></strong></td><td>Disable and enable assertion checking, e.g. during reset.</td></tr><tr><td><strong><code><span class="k">assert</span> <span class="k">final</span></code></strong></td><td>Deferred assertion: the expression is evaluated when the statement runs, but the failure is only reported at the end of the time step, and is dropped if the same process runs again in that time step (glitch filtering).</td></tr></table></div>
+<h2 id="step-by-step-explanation">Step-by-step explanation</h2>
+<ol><li>The same failure is reported with different severities; only $fatal stops the run.</li><li>Assertions inside functions (chk_div) protect against illegal arguments.</li><li>With $assertoff the failing assert(0) is silently ignored.</li><li>x and y change in the same time step (x = 1; #0 y = 1;), so the always_comb runs twice. On the first run x != y: the immediate assert reports this temporary glitch at once, the deferred assert final only queues a report. On the second run x == y, so the queued report is dropped: the deferred assertion is glitch-free.</li></ol>
+<h2 id="what-you-should-see">What you should see</h2>
+<ul><li>PASS: a is double b, an info, a warning and an error, the divide-by-zero error, cover hits at 0, 4, 8, the immediate assert glitch message, errors counted = 1, and finally the $fatal (exit code 1 is expected).</li></ul>
+<h2 id="common-pitfalls">Common pitfalls</h2>
+<ul><li>Putting code with side effects inside assert(): it disappears when assertions are disabled.</li><li>Tool notes for Verilator: add the run option +verilator+error+limit+100, otherwise the first $error stops the run; immediate cover action blocks are not executed (no 'cover hit' lines); and deferred-assertion glitch filtering is not implemented, so it also reports the deferred failure. Commercial simulators follow the standard.</li></ul>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ol><li>Remove '#0 y = 1' so y stays 0 and watch the deferred assertion fail for real.</li></ol>
+<h2 id="how-to-run">How to run</h2>
+<p>Every example has a top module called <code>tb</code>. Pick the command for your simulator:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c"># Questa / ModelSim</span>
+vlog -sv 29_immediate_assertions.sv <span class="o">&amp;&amp;</span> vsim -c tb -do <span class="s">"run -all; quit"</span>
+<span class="c"># Synopsys VCS</span>
+vcs -sverilog -full64 29_immediate_assertions.sv -R
+<span class="c"># Cadence Xcelium</span>
+xrun -sv 29_immediate_assertions.sv
+<span class="c"># Verilator 5.x (free)</span>
+verilator --binary --timing --assert -Wno-fatal --top-module tb 29_immediate_assertions.sv
+./obj_dir/Vtb +verilator+error+limit+100</code></pre></figure>
+<p>No simulator installed? Paste the file into EDA Playground (edaplayground.com), choose a commercial simulator from the list and press Run.</p>
+<h2 id="full-source-code">Full source code</h2>
+<figure class="code numbered"><figcaption><span>29_immediate_assertions.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="c">// 29_immediate_assertions.sv</span></span>
+<span class="l"><span class="c">// Concepts: immediate assert / assume / cover, pass and fail action blocks,</span></span>
+<span class="l"><span class="c">//           severity tasks ($info, $warning, $error, $fatal), labels,</span></span>
+<span class="l"><span class="c">//           deferred assertions (assert final), $assertoff/$asserton</span></span>
+<span class="l"><span class="k">module</span> <span class="f">tb</span><span class="o">;</span></span>
+<span class="l">  <span class="t">int</span>  a<span class="o">,</span> b<span class="o">;</span></span>
+<span class="l">  <span class="t">int</span>  errors<span class="o">;</span></span>
+<span class="l">  <span class="t">bit</span>  x<span class="o">,</span> y<span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">  <span class="c">// deferred vs immediate inside always_comb: x then y change in ONE time</span></span>
+<span class="l">  <span class="c">// step, so the block runs twice; the first run sees a temporary glitch</span></span>
+<span class="l">  <span class="k">always_comb</span> <span class="k">begin</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>x <span class="o">=</span><span class="o">=</span> y<span class="o">)</span> <span class="k">else</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">  immediate assert: glitch x=%0d y=%0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">,</span> y<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">assert</span> <span class="k">final</span> <span class="o">(</span>x <span class="o">=</span><span class="o">=</span> y<span class="o">)</span> <span class="k">else</span> <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">deferred assert: x=%0d y=%0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">,</span> y<span class="o">)</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">function</span> <span class="k">automatic</span> <span class="t">int</span> <span class="f">safe_div</span><span class="o">(</span><span class="t">int</span> x<span class="o">,</span> <span class="t">int</span> y<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    chk_div <span class="o">:</span> <span class="k">assert</span> <span class="o">(</span>y <span class="o">!</span><span class="o">=</span> <span class="m">0</span><span class="o">)</span> <span class="k">else</span> <span class="k">begin</span>            <span class="c">// labelled assertion</span></span>
+<span class="l">      <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">divide by zero: x=%0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span></span>
+<span class="l">      <span class="k">return</span> <span class="m">0</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">    <span class="k">return</span> x <span class="o">/</span> y<span class="o">;</span></span>
+<span class="l">  <span class="k">endfunction</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">initial</span> <span class="k">begin</span></span>
+<span class="l">    a <span class="o">=</span> <span class="m">10</span><span class="o">;</span> b <span class="o">=</span> <span class="m">5</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 1) bare assertion: on failure the simulator prints a default $error</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>a <span class="o">&gt;</span> b<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 2) pass and fail actions</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>a <span class="o">=</span><span class="o">=</span> <span class="m">2</span> <span class="o">*</span> b<span class="o">)</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">PASS: a is double b</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">else</span>                <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">FAIL: a=%0d b=%0d</span><span class="s">"</span><span class="o">,</span> a<span class="o">,</span> b<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 3) severities on failure (simulation continues except for $fatal)</span></span>
+<span class="l">    b <span class="o">=</span> <span class="m">7</span><span class="o">;</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>a <span class="o">=</span><span class="o">=</span> <span class="m">2</span> <span class="o">*</span> b<span class="o">)</span> <span class="k">else</span> <span class="b">$info</span>   <span class="o">(</span><span class="s">"</span><span class="s">info   : a=%0d b=%0d</span><span class="s">"</span><span class="o">,</span> a<span class="o">,</span> b<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>a <span class="o">=</span><span class="o">=</span> <span class="m">2</span> <span class="o">*</span> b<span class="o">)</span> <span class="k">else</span> <span class="b">$warning</span><span class="o">(</span><span class="s">"</span><span class="s">warning: mismatch</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span>a <span class="o">=</span><span class="o">=</span> <span class="m">2</span> <span class="o">*</span> b<span class="o">)</span> <span class="k">else</span> <span class="k">begin</span> <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">error  : mismatch</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> errors<span class="o">+</span><span class="o">+</span><span class="o">;</span> <span class="k">end</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 4) assertions inside functions</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">safe_div(9,3)=%0d</span><span class="s">"</span><span class="o">,</span> <span class="f">safe_div</span><span class="o">(</span><span class="m">9</span><span class="o">,</span> <span class="m">3</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">safe_div(9,0)=%0d</span><span class="s">"</span><span class="o">,</span> <span class="f">safe_div</span><span class="o">(</span><span class="m">9</span><span class="o">,</span> <span class="m">0</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 5) immediate cover: counts how often a condition happens</span></span>
+<span class="l">    <span class="k">for</span> <span class="o">(</span><span class="t">int</span> i <span class="o">=</span> <span class="m">0</span><span class="o">;</span> i <span class="o">&lt;</span> <span class="m">10</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span></span>
+<span class="l">      <span class="k">cover</span> <span class="o">(</span>i <span class="o">%</span> <span class="m">4</span> <span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="o">)</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">cover hit at i=%0d</span><span class="s">"</span><span class="o">,</span> i<span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 6) turning assertions off and on</span></span>
+<span class="l">    <span class="b">$assertoff</span><span class="o">;</span></span>
+<span class="l">    <span class="k">assert</span> <span class="o">(</span><span class="m">0</span><span class="o">)</span> <span class="k">else</span> <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">you should NOT see this</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$asserton</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="c">// 7) deferred assertion: its failure report waits until the end of the</span></span>
+<span class="l">    <span class="c">//    time step and is DROPPED if the always_comb runs again (glitch filter)</span></span>
+<span class="l">    x <span class="o">=</span> <span class="m">1</span><span class="o">;</span>  <span class="o">#</span><span class="m">0</span> y <span class="o">=</span> <span class="m">1</span><span class="o">;</span></span>
+<span class="l">    <span class="o">#</span><span class="m">1</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">errors counted = %0d</span><span class="s">"</span><span class="o">,</span> errors<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">if</span> <span class="o">(</span>errors<span class="o">)</span> <span class="b">$fatal</span><span class="o">(</span><span class="m">1</span><span class="o">,</span> <span class="s">"</span><span class="s">$fatal ends the simulation with exit code 1</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$finish</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html"><small>Previous</small>28 Functional Coverage</a><a class="next" href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html"><small>Next</small>30 Concurrent Assertions (SVA)</a></nav>
+  </main>
+  </div>
+</body>
+</html>

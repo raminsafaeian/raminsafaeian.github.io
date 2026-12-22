@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FPGA Multi-Port RAM Implementation Summary: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>FPGA Multi-Port RAM Implementation Summary · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details open><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html" aria-current="page">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/fifo/">FIFO</a> <span aria-hidden="true">/</span> <span aria-current="page">FPGA Multi-Port RAM Implementation Summary</span></nav>
+    <h1>FPGA Multi-Port RAM Implementation Summary</h1>
+<article>
+
+<p>This document summarizes how each RAM architecture is implemented in <code>fpga_multiport_ram_types<span class="o">.</span>sv</code>.</p>
+<h2 id="quick-comparison">Quick Comparison</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Architecture</th>
+<th>Main storage</th>
+<th style="text-align: right;">Ports</th>
+<th style="text-align: right;">Physical memory cost</th>
+<th>Main tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single-port RAM</td>
+<td>FPGA block RAM or distributed RAM</td>
+<td style="text-align: right;">1 access path</td>
+<td style="text-align: right;">Lowest</td>
+<td>Only one read or write per cycle</td>
+</tr>
+<tr class="even">
+<td>Simple dual-port RAM</td>
+<td>FPGA block RAM</td>
+<td style="text-align: right;">1 write + 1 read</td>
+<td style="text-align: right;">Low</td>
+<td>Read and write roles are fixed</td>
+</tr>
+<tr class="odd">
+<td>True dual-port RAM</td>
+<td>FPGA block RAM</td>
+<td style="text-align: right;">2 independent ports</td>
+<td style="text-align: right;">Moderate</td>
+<td>Same-address collisions need a defined policy</td>
+</tr>
+<tr class="even">
+<td>Register file</td>
+<td>Flip-flops or LUTs</td>
+<td style="text-align: right;">Many reads, multiple writes</td>
+<td style="text-align: right;">High for large memories</td>
+<td>Fast and flexible, but uses significant logic</td>
+</tr>
+<tr class="odd">
+<td>Replicated RAM + LVT</td>
+<td>Multiple simple dual-port RAMs</td>
+<td style="text-align: right;">N writes + M reads</td>
+<td style="text-align: right;">N x M memories</td>
+<td>Predictable, but replication costs area</td>
+</tr>
+<tr class="even">
+<td>XOR-based RAM</td>
+<td>XOR-coded simple dual-port RAMs</td>
+<td style="text-align: right;">N writes + M reads</td>
+<td style="text-align: right;">Approximately N + M - 1 banks</td>
+<td>Saves memory but adds latency and control complexity</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-single-port-ram-lut-or-block-memory">1. Single-Port RAM (LUT or Block Memory)</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> <span class="k">begin</span>
+        <span class="k">if</span> <span class="o">(</span>we<span class="o">)</span>
+            mem<span class="o">[</span>addr<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata<span class="o">;</span>      <span class="c">// write</span>
+        <span class="k">else</span>
+            rdata <span class="o">&lt;</span><span class="o">=</span> mem<span class="o">[</span>addr<span class="o">]</span><span class="o">;</span>      <span class="c">// read</span>
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="2-simple-dual-port-ram">2. Simple Dual-Port RAM</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we<span class="o">)</span> mem<span class="o">[</span>waddr<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata<span class="o">;</span>     <span class="c">// port A: write only</span>
+    <span class="k">if</span> <span class="o">(</span>re<span class="o">)</span> rdata      <span class="o">&lt;</span><span class="o">=</span> mem<span class="o">[</span>raddr<span class="o">]</span><span class="o">;</span> <span class="c">// port B: read only</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="3-true-dual-port-ram">3. True Dual-Port RAM</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="c">// Port A</span>
+    <span class="k">if</span> <span class="o">(</span>we_a<span class="o">)</span> mem<span class="o">[</span>addr_a<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata_a<span class="o">;</span>
+    <span class="k">else</span>      rdata_a     <span class="o">&lt;</span><span class="o">=</span> mem<span class="o">[</span>addr_a<span class="o">]</span><span class="o">;</span>
+
+    <span class="c">// Port B</span>
+    <span class="k">if</span> <span class="o">(</span>we_b<span class="o">)</span> mem<span class="o">[</span>addr_b<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata_b<span class="o">;</span>
+    <span class="k">else</span>      rdata_b     <span class="o">&lt;</span><span class="o">=</span> mem<span class="o">[</span>addr_b<span class="o">]</span><span class="o">;</span>
+
+    <span class="c">// NOTE: if addr_a == addr_b and both write -&gt; collision,</span>
+    <span class="c">// result is implementation-defined (needs a collision policy)</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="4-register-file-style-multi-port-ram">4. Register-File Style Multi-Port RAM</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Many read ports: just combinationally mux off the same flops</span>
+<span class="k">assign</span> rdata0 <span class="o">=</span> regfile<span class="o">[</span>raddr0<span class="o">]</span><span class="o">;</span>
+<span class="k">assign</span> rdata1 <span class="o">=</span> regfile<span class="o">[</span>raddr1<span class="o">]</span><span class="o">;</span>
+<span class="k">assign</span> rdata2 <span class="o">=</span> regfile<span class="o">[</span>raddr2<span class="o">]</span><span class="o">;</span>   <span class="c">// ... as many as needed, ~free</span>
+
+<span class="c">// Write ports: each flop needs muxed write-enable/data logic</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">for</span> <span class="o">(</span><span class="t">int</span> i <span class="o">=</span> <span class="m">0</span><span class="o">;</span> i <span class="o">&lt;</span> <span class="n">NUM_REGS</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span> <span class="k">begin</span>
+        <span class="k">if</span> <span class="o">(</span>we0 <span class="o">&amp;</span><span class="o">&amp;</span> waddr0 <span class="o">=</span><span class="o">=</span> i<span class="o">)</span>
+            regfile<span class="o">[</span>i<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata0<span class="o">;</span>
+        <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>we1 <span class="o">&amp;</span><span class="o">&amp;</span> waddr1 <span class="o">=</span><span class="o">=</span> i<span class="o">)</span>      <span class="c">// arbitration: we0 &gt; we1</span>
+            regfile<span class="o">[</span>i<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata1<span class="o">;</span>
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="5-replicated-memory-p-lvt">5. Replicated Memory + LVT</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Each block below truly has only ONE write and ONE read path</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we0<span class="o">)</span> mem_w0_r0<span class="o">[</span>waddr0<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata0<span class="o">;</span>   <span class="c">// 1W1R block #1</span>
+    <span class="k">if</span> <span class="o">(</span>re0<span class="o">)</span> rdata_from_w0_r0  <span class="o">&lt;</span><span class="o">=</span> mem_w0_r0<span class="o">[</span>raddr0<span class="o">]</span><span class="o">;</span>
+<span class="k">end</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we0<span class="o">)</span> mem_w0_r1<span class="o">[</span>waddr0<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata0<span class="o">;</span>   <span class="c">// 1W1R block #2</span>
+    <span class="k">if</span> <span class="o">(</span>re1<span class="o">)</span> rdata_from_w0_r1  <span class="o">&lt;</span><span class="o">=</span> mem_w0_r1<span class="o">[</span>raddr1<span class="o">]</span><span class="o">;</span>
+<span class="k">end</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we1<span class="o">)</span> mem_w1_r0<span class="o">[</span>waddr1<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata1<span class="o">;</span>   <span class="c">// 1W1R block #3</span>
+    <span class="k">if</span> <span class="o">(</span>re0<span class="o">)</span> rdata_from_w1_r0  <span class="o">&lt;</span><span class="o">=</span> mem_w1_r0<span class="o">[</span>raddr0<span class="o">]</span><span class="o">;</span>
+<span class="k">end</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we1<span class="o">)</span> mem_w1_r1<span class="o">[</span>waddr1<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata1<span class="o">;</span>   <span class="c">// 1W1R block #4</span>
+    <span class="k">if</span> <span class="o">(</span>re1<span class="o">)</span> rdata_from_w1_r1  <span class="o">&lt;</span><span class="o">=</span> mem_w1_r1<span class="o">[</span>raddr1<span class="o">]</span><span class="o">;</span>
+<span class="k">end</span>
+
+<span class="c">// ---- LVT (ownership) tracking ----</span>
+<span class="c">// Only ~1 bit/address (tiny), so kept as flip-flop arrays, NOT a</span>
+<span class="c">// RAM primitive. Only the WIDE data needs SDP-RAM replication;</span>
+<span class="c">// the tiny owner-id tracker is cheap enough in flops/LUTRAM.</span>
+<span class="t">logic</span> owner_r0 <span class="o">[</span><span class="m">0</span><span class="o">:</span><span class="n">DEPTH</span><span class="o">-</span><span class="m">1</span><span class="o">]</span><span class="o">;</span>   <span class="c">// 0 = W0 owns, 1 = W1 owns (R0's view)</span>
+<span class="t">logic</span> owner_r1 <span class="o">[</span><span class="m">0</span><span class="o">:</span><span class="n">DEPTH</span><span class="o">-</span><span class="m">1</span><span class="o">]</span><span class="o">;</span>   <span class="c">// same, for R1's view</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>we0<span class="o">)</span> <span class="k">begin</span>
+        owner_r0<span class="o">[</span>waddr0<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span>
+        owner_r1<span class="o">[</span>waddr0<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span>
+    <span class="k">end</span>
+    <span class="k">if</span> <span class="o">(</span>we1<span class="o">)</span> <span class="k">begin</span>
+        owner_r0<span class="o">[</span>waddr1<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>
+        owner_r1<span class="o">[</span>waddr1<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>
+    <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c">// Final read mux: pick correct replica per read port using owner bit</span>
+<span class="k">always_comb</span> <span class="k">begin</span>
+    rdata0 <span class="o">=</span> owner_r0<span class="o">[</span>raddr0<span class="o">]</span> <span class="o">?</span> rdata_from_w1_r0 <span class="o">:</span> rdata_from_w0_r0<span class="o">;</span>
+    rdata1 <span class="o">=</span> owner_r1<span class="o">[</span>raddr1<span class="o">]</span> <span class="o">?</span> rdata_from_w1_r1 <span class="o">:</span> rdata_from_w0_r1<span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="6-xor-based-multi-port-ram">6. XOR-Based Multi-Port RAM</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// ------------------------------------------------------------</span>
+<span class="c">// Write requests are pipelined by one cycle because the XOR</span>
+<span class="c">// encoding needs the other bank's current value first.</span>
+<span class="c">// ------------------------------------------------------------</span>
+<span class="t">logic</span>          we0_p1<span class="o">,</span> we1_p1<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">AW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> waddr0_p1<span class="o">,</span> waddr1_p1<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wdata0_p1<span class="o">,</span> wdata1_p1<span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    we0_p1    <span class="o">&lt;</span><span class="o">=</span> we0<span class="o">;</span>
+    waddr0_p1 <span class="o">&lt;</span><span class="o">=</span> waddr0<span class="o">;</span>
+    wdata0_p1 <span class="o">&lt;</span><span class="o">=</span> wdata0<span class="o">;</span>
+
+    we1_p1    <span class="o">&lt;</span><span class="o">=</span> we1<span class="o">;</span>
+    waddr1_p1 <span class="o">&lt;</span><span class="o">=</span> waddr1<span class="o">;</span>
+    wdata1_p1 <span class="o">&lt;</span><span class="o">=</span> wdata1<span class="o">;</span>
+<span class="k">end</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// Companion lookups: each write reads the other bank at the</span>
+<span class="c">// same address. The returned value is used to form the XOR</span>
+<span class="c">// encoded data for the following write cycle.</span>
+<span class="c">// ------------------------------------------------------------</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> mem_bank1_w0_xor_p1<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> mem_bank0_w1_xor_p1<span class="o">;</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// XOR encoding:</span>
+<span class="c">//   bank0 = W0_data ^ bank1_old_value</span>
+<span class="c">//   bank1 = W1_data ^ bank0_old_value</span>
+<span class="c">//</span>
+<span class="c">// Since A ^ B ^ B = A, XORing both bank values during a read</span>
+<span class="c">// reconstructs the requested logical data.</span>
+<span class="c">// ------------------------------------------------------------</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> bank0_wr_xor_p1<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> bank1_wr_xor_p1<span class="o">;</span>
+
+<span class="k">assign</span> bank0_wr_xor_p1 <span class="o">=</span> wdata0_p1 <span class="o">^</span> mem_bank1_w0_xor_p1<span class="o">;</span>
+<span class="k">assign</span> bank1_wr_xor_p1 <span class="o">=</span> wdata1_p1 <span class="o">^</span> mem_bank0_w1_xor_p1<span class="o">;</span>
+
+<span class="c">// Raw outputs from the physical banks</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> mem_bank0_r0_xor_p1<span class="o">,</span> mem_bank0_r1_xor_p1<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> mem_bank1_r0_xor_p1<span class="o">,</span> mem_bank1_r1_xor_p1<span class="o">;</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// BANK 0</span>
+<span class="c">// Stores the XOR-encoded data associated with Write Port 0.</span>
+<span class="c">// Three replicas are used so that each physical RAM still has</span>
+<span class="c">// exactly one write port and one read port.</span>
+<span class="c">// ------------------------------------------------------------</span>
+
+<span class="c">// Internal copy: companion lookup for Write Port 1</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank0_w1</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank0_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>we1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>waddr1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank0_w1_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Read copy for Read Port 0</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank0_r0</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank0_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>re0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>raddr0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank0_r0_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Read copy for Read Port 1</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank0_r1</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr0_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank0_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>re1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>raddr1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank0_r1_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// BANK 1</span>
+<span class="c">// Mirror image of Bank 0, associated with Write Port 1.</span>
+<span class="c">// ------------------------------------------------------------</span>
+
+<span class="c">// Internal copy: companion lookup for Write Port 0</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank1_w0</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank1_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>we0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>waddr0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank1_w0_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Read copy for Read Port 0</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank1_r0</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank1_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>re0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>raddr0<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank1_r0_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Read copy for Read Port 1</span>
+sdp_ram_1w1r <span class="o">#</span><span class="o">(</span><span class="o">.</span><span class="n">DW</span><span class="o">(</span><span class="n">DW</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">DEPTH</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="n">AW</span><span class="o">(</span><span class="n">AW</span><span class="o">)</span><span class="o">)</span> <span class="f">u_bank1_r1</span> <span class="o">(</span>
+    <span class="o">.</span><span class="f">clk</span>     <span class="o">(</span>clk<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_en</span>   <span class="o">(</span>we1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_addr</span> <span class="o">(</span>waddr1_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">wr_data</span> <span class="o">(</span>bank1_wr_xor_p1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_en</span>   <span class="o">(</span>re1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_addr</span> <span class="o">(</span>raddr1<span class="o">)</span><span class="o">,</span>
+    <span class="o">.</span><span class="f">rd_data</span> <span class="o">(</span>mem_bank1_r1_xor_p1<span class="o">)</span>
+<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// Same-address write/read bypass.</span>
+<span class="c">// The bank write occurs in the same cycle that the corresponding</span>
+<span class="c">// read output would otherwise still contain the previous value.</span>
+<span class="c">// Bypass directly to the new write data in this case.</span>
+<span class="c">// ------------------------------------------------------------</span>
+<span class="t">logic</span> bank0_rd0_bypass<span class="o">,</span> bank0_rd1_bypass<span class="o">;</span>
+<span class="t">logic</span> bank1_rd0_bypass<span class="o">,</span> bank1_rd1_bypass<span class="o">;</span>
+
+<span class="k">assign</span> bank0_rd0_bypass <span class="o">=</span> we0_p1 <span class="o">&amp;</span><span class="o">&amp;</span> re0 <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>waddr0_p1 <span class="o">=</span><span class="o">=</span> raddr0<span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> bank0_rd1_bypass <span class="o">=</span> we0_p1 <span class="o">&amp;</span><span class="o">&amp;</span> re1 <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>waddr0_p1 <span class="o">=</span><span class="o">=</span> raddr1<span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> bank1_rd0_bypass <span class="o">=</span> we1_p1 <span class="o">&amp;</span><span class="o">&amp;</span> re0 <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>waddr1_p1 <span class="o">=</span><span class="o">=</span> raddr0<span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> bank1_rd1_bypass <span class="o">=</span> we1_p1 <span class="o">&amp;</span><span class="o">&amp;</span> re1 <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>waddr1_p1 <span class="o">=</span><span class="o">=</span> raddr1<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// ------------------------------------------------------------</span>
+<span class="c">// Final XOR reconstruction.</span>
+<span class="c">// Normally:  data = bank0 ^ bank1</span>
+<span class="c">// If a same-address write is occurring, use the bypassed</span>
+<span class="c">// write data instead.</span>
+<span class="c">// ------------------------------------------------------------</span>
+<span class="k">assign</span> rdata0 <span class="o">=</span> bank0_rd0_bypass <span class="o">?</span> wdata0_p1 <span class="o">:</span>
+                bank1_rd0_bypass <span class="o">?</span> wdata1_p1 <span class="o">:</span>
+                <span class="o">(</span>mem_bank0_r0_xor_p1 <span class="o">^</span> mem_bank1_r0_xor_p1<span class="o">)</span><span class="o">;</span>
+
+<span class="k">assign</span> rdata1 <span class="o">=</span> bank0_rd1_bypass <span class="o">?</span> wdata0_p1 <span class="o">:</span>
+                bank1_rd1_bypass <span class="o">?</span> wdata1_p1 <span class="o">:</span>
+                <span class="o">(</span>mem_bank0_r1_xor_p1 <span class="o">^</span> mem_bank1_r1_xor_p1<span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="important-design-checks">Important Design Checks</h2>
+<p>Before using any architecture in hardware, define:</p>
+<ul>
+<li>synchronous or asynchronous read behavior;</li>
+<li>read-during-write behavior for the same address;</li>
+<li>priority when multiple writes target one address;</li>
+<li>reset and initialization requirements;</li>
+<li>valid address range when <code><span class="n">DEPTH</span></code> is not a power of two;</li>
+<li>whether the target FPGA tool actually infers the intended RAM primitive.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/modules/fifo/fifo-types.html"><small>Previous</small>RTL FIFO Implementation Strategies and Timing Closure</a><a class="next" href="/learning/systemverilog/modules/sorting/sorting-algorithm.html"><small>Next</small>Sorting Algorithms Reference (FPGA-Oriented)</a></nav>
+  </main>
+  </div>
+</body>
+</html>

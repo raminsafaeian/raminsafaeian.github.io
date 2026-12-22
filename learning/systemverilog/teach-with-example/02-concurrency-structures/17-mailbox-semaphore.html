@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inter-process Communication: mailbox and semaphore: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Inter-process Communication: mailbox and semaphore · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details open><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details open><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html" aria-current="page">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/">Teach with Example</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">02 Concurrency &amp; Structures</a> <span aria-hidden="true">/</span> <span aria-current="page">Inter-process Communication: mailbox and semaphore</span></nav>
+    <h1>Inter-process Communication: mailbox and semaphore</h1>
+<article>
+<p><strong>File: </strong><code>17_mailbox_semaphore.sv</code></p>
+<p><strong>Length: </strong>51 lines</p>
+<h2 id="goal">Goal</h2>
+<p>Pass data safely between threads and protect shared resources. These are the building blocks of class-based testbenches (example 31).</p>
+<h2 id="concepts-covered">Concepts covered</h2>
+<div class="table"><table><tr><th><strong>Concept</strong></th><th><strong>Meaning</strong></th></tr><tr><td><strong><code>mailbox</code></strong></td><td>A FIFO between processes. mailbox #(T) is typed. new(N) bounds it to N items; new() is unbounded.</td></tr><tr><td><strong><code>put <span class="o">/</span> get</code></strong></td><td>Blocking: put waits while full, get waits while empty.</td></tr><tr><td><strong><code>try_put <span class="o">/</span> try_get <span class="o">/</span> try_peek</code></strong></td><td>Non-blocking versions: return 0 instead of waiting.</td></tr><tr><td><strong><code>peek</code></strong></td><td>Copies the next item without removing it.</td></tr><tr><td><strong><code><span class="f">num</span><span class="o">(</span><span class="o">)</span></code></strong></td><td>Number of items currently stored.</td></tr><tr><td><strong><code>semaphore</code></strong></td><td>A bucket of keys. new(N) creates N keys. get(n) waits for n keys, put(n) returns them, try_get(n) does not wait.</td></tr></table></div>
+<h2 id="step-by-step-explanation">Step-by-step explanation</h2>
+<ol><li>The mailbox holds 2 items, so the producer stops after 2 puts and resumes each time the consumer takes one.</li><li>The consumer gets every 10 time units, which forces the producer and consumer to work in lockstep.</li><li>With one key, the semaphore lets only one of M1, M2, M3 own the bus at a time: they take turns, 5 time units apart.</li><li>Always put back the same number of keys you took.</li></ol>
+<h2 id="what-you-should-see">What you should see</h2>
+<ul><li>producer puts 1 and 2 at t=0, then puts and gets alternate every 10 units, peek=42, try_get on an empty mailbox returns 0, and the bus is owned in sequence.</li></ul>
+<h2 id="common-pitfalls">Common pitfalls</h2>
+<ul><li>Using an untyped mailbox: type errors appear only at run time.</li><li>Forgetting put() on the semaphore: everyone else hangs forever.</li></ul>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ol><li>Change the mailbox to unbounded and compare when the producer finishes.</li></ol>
+<h2 id="how-to-run">How to run</h2>
+<p>Every example has a top module called <code>tb</code>. Pick the command for your simulator:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c"># Questa / ModelSim</span>
+vlog -sv 17_mailbox_semaphore.sv <span class="o">&amp;&amp;</span> vsim -c tb -do <span class="s">"run -all; quit"</span>
+<span class="c"># Synopsys VCS</span>
+vcs -sverilog -full64 17_mailbox_semaphore.sv -R
+<span class="c"># Cadence Xcelium</span>
+xrun -sv 17_mailbox_semaphore.sv
+<span class="c"># Verilator 5.x (free)</span>
+verilator --binary --timing --assert -Wno-fatal --top-module tb 17_mailbox_semaphore.sv
+./obj_dir/Vtb +verilator+error+limit+100</code></pre></figure>
+<p>No simulator installed? Paste the file into EDA Playground (edaplayground.com), choose a commercial simulator from the list and press Run.</p>
+<h2 id="full-source-code">Full source code</h2>
+<figure class="code numbered"><figcaption><span>17_mailbox_semaphore.sv</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="l"><span class="c">// 17_mailbox_semaphore.sv</span></span>
+<span class="l"><span class="c">// Concepts: mailbox (unbounded/bounded, typed), put/get/peek/try_get/num,</span></span>
+<span class="l"><span class="c">//           semaphore (new, get, put, try_get) for mutual exclusion,</span></span>
+<span class="l"><span class="c">//           producer/consumer communication between processes</span></span>
+<span class="l"><span class="p">`timescale</span> <span class="m">1</span>ns<span class="o">/</span><span class="m">1</span>ns</span>
+<span class="l"><span class="k">module</span> <span class="f">tb</span><span class="o">;</span></span>
+<span class="l">  mailbox <span class="o">#</span><span class="o">(</span><span class="t">int</span><span class="o">)</span> mbx <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">2</span><span class="o">)</span><span class="o">;</span>        <span class="c">// typed, bounded: holds at most 2 items</span></span>
+<span class="l">  semaphore      bus <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>        <span class="c">// 1 key -&gt; mutual exclusion</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">task</span> <span class="k">automatic</span> <span class="f">producer</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">for</span> <span class="o">(</span><span class="t">int</span> i <span class="o">=</span> <span class="m">1</span><span class="o">;</span> i <span class="o">&lt;</span><span class="o">=</span> <span class="m">4</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">      mbx<span class="o">.</span><span class="f">put</span><span class="o">(</span>i<span class="o">)</span><span class="o">;</span>                     <span class="c">// blocks while mailbox is full</span></span>
+<span class="l">      <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">t=%0t producer put %0d (num=%0d)</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> i<span class="o">,</span> mbx<span class="o">.</span><span class="f">num</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">  <span class="k">endtask</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">task</span> <span class="k">automatic</span> <span class="f">consumer</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="t">int</span> v<span class="o">;</span></span>
+<span class="l">    <span class="k">repeat</span> <span class="o">(</span><span class="m">4</span><span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">      <span class="o">#</span><span class="m">10</span> mbx<span class="o">.</span><span class="f">get</span><span class="o">(</span>v<span class="o">)</span><span class="o">;</span>                 <span class="c">// blocks while mailbox is empty</span></span>
+<span class="l">      <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">t=%0t consumer got %0d</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> v<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">  <span class="k">endtask</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">task</span> <span class="k">automatic</span> <span class="f">use_bus</span><span class="o">(</span><span class="t">string</span> who<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    bus<span class="o">.</span><span class="f">get</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>                       <span class="c">// take the key (wait if not available)</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">t=%0t %s owns the bus</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> who<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="o">#</span><span class="m">5</span><span class="o">;</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">t=%0t %s releases the bus</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> who<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    bus<span class="o">.</span><span class="f">put</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>                       <span class="c">// give the key back</span></span>
+<span class="l">  <span class="k">endtask</span></span>
+<span class="l"></span>
+<span class="l">  <span class="k">initial</span> <span class="k">begin</span></span>
+<span class="l">    <span class="t">int</span> v<span class="o">;</span></span>
+<span class="l">    <span class="k">fork</span> <span class="f">producer</span><span class="o">(</span><span class="o">)</span><span class="o">;</span> <span class="f">consumer</span><span class="o">(</span><span class="o">)</span><span class="o">;</span> <span class="k">join</span></span>
+<span class="l"></span>
+<span class="l">    mbx<span class="o">.</span><span class="f">put</span><span class="o">(</span><span class="m">42</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    mbx<span class="o">.</span><span class="f">peek</span><span class="o">(</span>v<span class="o">)</span><span class="o">;</span>                      <span class="c">// look without removing</span></span>
+<span class="l">    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">peek=%0d num still=%0d</span><span class="s">"</span><span class="o">,</span> v<span class="o">,</span> mbx<span class="o">.</span><span class="f">num</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">if</span> <span class="o">(</span>mbx<span class="o">.</span><span class="f">try_get</span><span class="o">(</span>v<span class="o">)</span><span class="o">)</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">try_get got %0d</span><span class="s">"</span><span class="o">,</span> v<span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">if</span> <span class="o">(</span><span class="o">!</span>mbx<span class="o">.</span><span class="f">try_get</span><span class="o">(</span>v<span class="o">)</span><span class="o">)</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">try_get on empty mailbox returns 0 (no block)</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">fork</span> <span class="f">use_bus</span><span class="o">(</span><span class="s">"</span><span class="s">M1</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="f">use_bus</span><span class="o">(</span><span class="s">"</span><span class="s">M2</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="f">use_bus</span><span class="o">(</span><span class="s">"</span><span class="s">M3</span><span class="s">"</span><span class="o">)</span><span class="o">;</span> <span class="k">join</span></span>
+<span class="l"></span>
+<span class="l">    <span class="k">if</span> <span class="o">(</span>bus<span class="o">.</span><span class="f">try_get</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">)</span> <span class="k">begin</span></span>
+<span class="l">      <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">try_get: key available, taking it</span><span class="s">"</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">      bus<span class="o">.</span><span class="f">put</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span></span>
+<span class="l">    <span class="k">end</span></span>
+<span class="l">    <span class="b">$finish</span><span class="o">;</span></span>
+<span class="l">  <span class="k">end</span></span>
+<span class="l"><span class="k">endmodule</span></span></code></pre></figure>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html"><small>Previous</small>16 Parallel Processes: fork / join</a><a class="next" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html"><small>Next</small>18 Packages and Scope</a></nav>
+  </main>
+  </div>
+</body>
+</html>

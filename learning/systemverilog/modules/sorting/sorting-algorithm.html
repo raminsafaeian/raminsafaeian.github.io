@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sorting Algorithms Reference (FPGA-Oriented): SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>Sorting Algorithms Reference (FPGA-Oriented) · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details open><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html" aria-current="page">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/sorting/">Sorting</a> <span aria-hidden="true">/</span> <span aria-current="page">Sorting Algorithms Reference (FPGA-Oriented)</span></nav>
+    <h1>Sorting Algorithms Reference (FPGA-Oriented)</h1>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#1-bitonic-sort-sorting-network">Bitonic Sort / Sorting Network</a></li><li><a href="#1-work-complexity-breakdown-o-nlog2n-o-n-log-2-n">Work Complexity Breakdown: O(nlog2n)O(n \log^2 n)</a></li><li><a href="#2-parallel-complexity-breakdown-o-log2n-o-log-2-n">Parallel Complexity Breakdown: O(log2n)O(\log^2 n)</a></li><li><a href="#2-radix-sort">Radix Sort</a></li><li><a href="#3-counting-sort">Counting Sort</a></li><li><a href="#4-odd-even-transposition-sort">Odd-Even Transposition Sort</a></li><li><a href="#5-merge-sort">Merge Sort</a></li><li><a href="#6-insertion-sort">Insertion Sort</a></li><li><a href="#quick-comparison-table">Quick Comparison Table</a></li><li><a href="#quick-memory-hooks">Quick Memory Hooks</a></li></ol></details>
+<article>
+
+<p>Quick pseudocode + complexity/resource characteristics for each algorithm, for N = 16 elements.</p>
+<h2 id="1-bitonic-sort-sorting-network">1. Bitonic Sort / Sorting Network</h2>
+<p><strong>Idea:</strong> Build bitonic sequences, then merge them.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">for</span> k <span class="o">=</span> <span class="m">2</span> <span class="k">to</span> N (<span class="k">double</span> <span class="k">each</span> time):        <span class="c">// size of bitonic sequence</span>
+    <span class="k">for</span> j <span class="o">=</span> k<span class="o">/</span><span class="m">2</span> <span class="k">to</span> <span class="m">1</span> (<span class="k">halve</span> <span class="k">each</span> time):   <span class="c">// comparison distance</span>
+        <span class="k">for</span> i <span class="o">=</span> <span class="m">0</span> <span class="k">to</span> N<span class="o">-</span><span class="m">1</span>:
+            l <span class="o">=</span> i <span class="k">XOR</span> j
+            <span class="k">if</span> l <span class="o">&gt;</span> i:
+                <span class="k">if</span> (i <span class="k">AND</span> k) <span class="o">==</span> <span class="m">0</span>:
+                    <span class="f">sort_ascending</span>(a[i], a[l])
+                <span class="k">else</span>:
+                    <span class="f">sort_descending</span>(a[i], a[l])</code></pre></figure>
+
+<p><strong>Remember:</strong> "Double, halve, XOR-compare, direction flips by bit."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(N log² N)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(log² N)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>None (Registers)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>Maximum</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>LUTs / FFs</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-work-complexity-breakdown-o-nlog2n-o-n-log-2-n">1. Work Complexity Breakdown: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n \log^2 n)</annotation></semantics></math></h2>
+<p>Work complexity represents the total number of operations performed across all processors.</p>
+<ul>
+<li><strong>Total Stages:</strong> The algorithm requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_2(n)</annotation></semantics></math> major stages.</li>
+<li><strong>Stage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> Work:</strong> Each stage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> (from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_2(n)</annotation></semantics></math>) performs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> parallel comparison-swap layers.</li>
+<li><strong>Operations per Layer:</strong> Every single layer requires exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n/2</annotation></semantics></math> comparisons, involving all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> elements.</li>
+<li><strong>Mathematical Proof:</strong> Summing the operations across all stages yields:</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi></mrow></munderover><mi>k</mi><mo>⋅</mo><mi>n</mi><mo>=</mo><mi>n</mi><mo>⋅</mo><mfrac><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{k=1}^{\log_2 n} k \cdot n = n \cdot \frac{\log_2 n (\log_2 n + 1)}{2} = O(n \log^2 n)</annotation></semantics></math></p>
+<h2 id="2-parallel-complexity-breakdown-o-log2n-o-log-2-n">2. Parallel Complexity Breakdown: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log^2 n)</annotation></semantics></math></h2>
+<p>Parallel complexity (or depth) represents the longest chain of sequential dependencies when infinite processors are available.</p>
+<ul>
+<li><strong>Independent Operations:</strong> In each layer, all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n/2</annotation></semantics></math> comparisons are independent and execute simultaneously in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math> time.</li>
+<li><strong>Layer Summation:</strong> The total parallel time is the sum of the layers across all stages.</li>
+<li><strong>Mathematical Proof:</strong> Summing the time steps yields:</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi></mrow></munderover><mi>k</mi><mo>=</mo><mfrac><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>log</mo><mn>2</mn></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{k=1}^{\log_2 n} k = \frac{\log_2 n (\log_2 n + 1)}{2} = O(\log^2 n)</annotation></semantics></math></p>
+<h2 id="2-radix-sort">2. Radix Sort</h2>
+<p><strong>Idea:</strong> Sort by one digit/bit at a time, LSB to MSB, using stable buckets.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">for</span> bit <span class="o">=</span> <span class="m">0</span> <span class="k">to</span> W<span class="o">-</span><span class="m">1</span>:
+    bucket0 <span class="o">=</span> [], bucket1 <span class="o">=</span> []
+    <span class="k">for</span> <span class="k">each</span> number <span class="k">in</span> array:
+        <span class="k">if</span> bit of number <span class="o">==</span> <span class="m">0</span>: bucket0.<span class="f">append</span>(number)
+        <span class="k">else</span>: bucket1.<span class="f">append</span>(number)
+    array <span class="o">=</span> bucket0 <span class="o">+</span> bucket1</code></pre></figure>
+
+<p><strong>Remember:</strong> "Bucket by each bit, stable, low to high."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(W · N)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(W)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>O(N)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>High</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>BRAM / LUTs</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-counting-sort">3. Counting Sort</h2>
+<p><strong>Idea:</strong> Count occurrences, prefix-sum for positions, place directly.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>count[<span class="m">0</span>..K<span class="o">-</span><span class="m">1</span>] <span class="o">=</span> <span class="m">0</span>
+<span class="k">for</span> <span class="k">each</span> number <span class="k">in</span> array:
+    count[number] <span class="o">+=</span> <span class="m">1</span>
+
+<span class="k">for</span> i <span class="o">=</span> <span class="m">1</span> <span class="k">to</span> K<span class="o">-</span><span class="m">1</span>:
+    count[i] <span class="o">+=</span> count[i<span class="o">-</span><span class="m">1</span>]     <span class="c">// prefix sum = final position</span>
+
+<span class="k">for</span> <span class="k">each</span> number <span class="k">in</span> array (<span class="k">reverse</span> <span class="k">order</span> <span class="k">for</span> stability):
+    pos <span class="o">=</span> count[number] <span class="o">-</span> <span class="m">1</span>
+    output[pos] <span class="o">=</span> number
+    count[number] <span class="o">-=</span> <span class="m">1</span></code></pre></figure>
+
+<p><strong>Remember:</strong> "Count → accumulate → place."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(N + K)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(N)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>O(K)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>High</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>BRAM</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-odd-even-transposition-sort">4. Odd-Even Transposition Sort</h2>
+<p><strong>Idea:</strong> Bubble sort but alternate comparing odd/even pairs, N passes.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">for</span> pass <span class="o">=</span> <span class="m">1</span> <span class="k">to</span> N:
+    <span class="k">if</span> pass is odd:
+        compare<span class="o">-</span>swap pairs (<span class="m">0</span>,<span class="m">1</span>), (<span class="m">2</span>,<span class="m">3</span>), (<span class="m">4</span>,<span class="m">5</span>), ...
+    <span class="k">else</span>:
+        compare<span class="o">-</span>swap pairs (<span class="m">1</span>,<span class="m">2</span>), (<span class="m">3</span>,<span class="m">4</span>), (<span class="m">5</span>,<span class="m">6</span>), ...</code></pre></figure>
+
+<p><strong>Remember:</strong> "Alternate even/odd pairs, repeat N times."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(N²)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(N)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>None (Registers)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>High</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>LUTs / FFs</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-merge-sort">5. Merge Sort</h2>
+<p><strong>Idea:</strong> Split in half, sort each half, merge back together.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">function</span> <span class="f">merge_sort</span>(a):
+    <span class="k">if</span> <span class="f">length</span>(a) <span class="o">&lt;=</span> <span class="m">1</span>: <span class="k">return</span> a
+    mid <span class="o">=</span> <span class="f">length</span>(a) <span class="o">/</span> <span class="m">2</span>
+    left  <span class="o">=</span> <span class="f">merge_sort</span>(a[<span class="m">0</span>:mid])
+    right <span class="o">=</span> <span class="f">merge_sort</span>(a[mid:end])
+    <span class="k">return</span> <span class="f">merge</span>(left, right)
+
+<span class="k">function</span> <span class="f">merge</span>(left, right):
+    result <span class="o">=</span> []
+    <span class="k">while</span> left <span class="k">and</span> right <span class="k">not</span> <span class="k">empty</span>:
+        result.<span class="f">append</span>(smaller of left[<span class="m">0</span>], right[<span class="m">0</span>])
+    result.<span class="f">append</span>(remaining elements)
+    <span class="k">return</span> result</code></pre></figure>
+
+<p><strong>Remember:</strong> "Split, sort halves, merge."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(N log N)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(N)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>O(N)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>Medium</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>BRAM / FIFOs</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-insertion-sort">6. Insertion Sort</h2>
+<p><strong>Idea:</strong> Grow a sorted section, inserting each new element into its correct place.</p>
+<figure class="code"><figcaption><span>Pseudocode</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">for</span> i <span class="o">=</span> <span class="m">1</span> <span class="k">to</span> N<span class="o">-</span><span class="m">1</span>:
+    key <span class="o">=</span> a[i]
+    j <span class="o">=</span> i <span class="o">-</span> <span class="m">1</span>
+    <span class="k">while</span> j <span class="o">&gt;=</span> <span class="m">0</span> <span class="k">and</span> a[j] <span class="o">&gt;</span> key:
+        a[j<span class="o">+</span><span class="m">1</span>] <span class="o">=</span> a[j]     <span class="c">// shift right</span>
+        j <span class="o">=</span> j <span class="o">-</span> <span class="m">1</span>
+    a[j<span class="o">+</span><span class="m">1</span>] <span class="o">=</span> key</code></pre></figure>
+
+<p><strong>Remember:</strong> "Pick next card, shift bigger cards right, drop it in."</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work Complexity</td>
+<td>O(N²)</td>
+</tr>
+<tr class="even">
+<td>Parallel Depth</td>
+<td>O(N)</td>
+</tr>
+<tr class="odd">
+<td>Memory Overhead</td>
+<td>None (Shift Reg)</td>
+</tr>
+<tr class="even">
+<td>FPGA Parallelism</td>
+<td>Medium (Small N)</td>
+</tr>
+<tr class="odd">
+<td>Primary Resource</td>
+<td>FFs</td>
+</tr>
+<tr class="even">
+<td>FPGA Rating</td>
+<td>⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-comparison-table">Quick Comparison Table</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Work Complexity</th>
+<th>Parallel Depth</th>
+<th>Memory Overhead</th>
+<th>FPGA Parallelism</th>
+<th>Primary Resource</th>
+<th>FPGA Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bitonic / Sorting Network</td>
+<td>O(N log² N)</td>
+<td>O(log² N)</td>
+<td>None (Registers)</td>
+<td>Maximum</td>
+<td>LUTs / FFs</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr class="even">
+<td>Radix Sort</td>
+<td>O(W · N)</td>
+<td>O(W)</td>
+<td>O(N)</td>
+<td>High</td>
+<td>BRAM / LUTs</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr class="odd">
+<td>Counting Sort</td>
+<td>O(N + K)</td>
+<td>O(N)</td>
+<td>O(K)</td>
+<td>High</td>
+<td>BRAM</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+<tr class="even">
+<td>Odd-Even Transposition</td>
+<td>O(N²)</td>
+<td>O(N)</td>
+<td>None (Registers)</td>
+<td>High</td>
+<td>LUTs / FFs</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+<tr class="odd">
+<td>Merge Sort</td>
+<td>O(N log N)</td>
+<td>O(N)</td>
+<td>O(N)</td>
+<td>Medium</td>
+<td>BRAM / FIFOs</td>
+<td>⭐⭐⭐</td>
+</tr>
+<tr class="even">
+<td>Insertion Sort</td>
+<td>O(N²)</td>
+<td>O(N)</td>
+<td>None (Shift Reg)</td>
+<td>Medium (Small N)</td>
+<td>FFs</td>
+<td>⭐⭐⭐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-memory-hooks">Quick Memory Hooks</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bitonic</td>
+<td>"Compare across XOR distance, flip direction by bit"</td>
+</tr>
+<tr class="even">
+<td>Radix</td>
+<td>"Bucket by bit, low to high"</td>
+</tr>
+<tr class="odd">
+<td>Counting</td>
+<td>"Count, accumulate, place"</td>
+</tr>
+<tr class="even">
+<td>Odd-Even</td>
+<td>"Bubble sort with alternating pairs"</td>
+</tr>
+<tr class="odd">
+<td>Merge</td>
+<td>"Divide, conquer, merge"</td>
+</tr>
+<tr class="even">
+<td>Insertion</td>
+<td>"Sorted hand of cards, insert each new card"</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html"><small>Previous</small>FPGA Multi-Port RAM Implementation Summary</a><a class="next" href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html"><small>Next</small>SystemVerilog Quick Reference</a></nav>
+  </main>
+  </div>
+</body>
+</html>

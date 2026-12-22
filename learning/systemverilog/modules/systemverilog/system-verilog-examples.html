@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SystemVerilog Quick Reference: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>SystemVerilog Quick Reference · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details open><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html" aria-current="page">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <span aria-current="page">SystemVerilog Quick Reference</span></nav>
+    <h1>SystemVerilog Quick Reference</h1>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#1-data-types">Data Types</a></li><li><a href="#2-packed-and-unpacked-arrays">Packed and Unpacked Arrays</a></li><li><a href="#3-array-types">Array Types</a></li><li><a href="#4-structs">Structs</a></li><li><a href="#5-unions">Unions</a></li><li><a href="#6-enumerations">Enumerations</a></li><li><a href="#7-typedef">Typedef</a></li><li><a href="#8-casting">Casting</a></li><li><a href="#9-operators">Operators</a></li><li><a href="#10-streaming-operators">Streaming Operators</a></li><li><a href="#11-procedural-blocks">Procedural Blocks</a></li><li><a href="#12-continuous-assignment">Continuous Assignment</a></li><li><a href="#13-blocking-vs-nonblocking">Blocking vs Nonblocking</a></li><li><a href="#14-event-regions">Event Regions</a></li><li><a href="#15-initial-blocks">Initial Blocks</a></li><li><a href="#16-final-block">Final Block</a></li><li><a href="#17-tasks">Tasks</a></li><li><a href="#18-functions">Functions</a></li><li><a href="#19-generate-blocks">Generate Blocks</a></li><li><a href="#20-parameters">Parameters</a></li><li><a href="#21-interfaces">Interfaces</a></li><li><a href="#22-packages">Packages</a></li><li><a href="#23-compilation-units">Compilation Units</a></li><li><a href="#24-clocking-blocks">Clocking Blocks</a></li><li><a href="#25-program-blocks">Program Blocks</a></li><li><a href="#26-assertions">Assertions</a></li><li><a href="#27-covergroups">Covergroups</a></li><li><a href="#28-randomization">Randomization</a></li><li><a href="#29-classes">Classes</a></li><li><a href="#30-polymorphism">Polymorphism</a></li><li><a href="#31-mailbox">Mailbox</a></li><li><a href="#32-semaphore">Semaphore</a></li><li><a href="#33-process-control">Process Control</a></li><li><a href="#34-events">Events</a></li><li><a href="#35-dpi">DPI</a></li><li><a href="#36-constraints">Constraints</a></li><li><a href="#37-built-in-methods">Built-in Methods</a></li><li><a href="#38-strings">Strings</a></li><li><a href="#39-system-functions">System Functions</a></li><li><a href="#40-simulation-control">Simulation Control</a></li><li><a href="#41-compiler-directives">Compiler Directives</a></li><li><a href="#42-macros">Macros</a></li><li><a href="#43-synthesis-constructs">Synthesis Constructs</a></li><li><a href="#44-latch-inference">Latch Inference</a></li><li><a href="#45-fsm-coding">FSM Coding</a></li><li><a href="#46-reset-strategies">Reset Strategies</a></li><li><a href="#47-cdc-coding">CDC Coding</a></li><li><a href="#48-fifos">FIFOs</a></li><li><a href="#49-memories">Memories</a></li><li><a href="#50-arithmetic-rtl">Arithmetic RTL</a></li><li><a href="#51-shift-registers">Shift Registers</a></li><li><a href="#52-counters">Counters</a></li><li><a href="#53-priority-logic">Priority Logic</a></li><li><a href="#54-case-statements">Case Statements</a></li><li><a href="#55-loops">Loops</a></li><li><a href="#56-timing-controls">Timing Controls</a></li><li><a href="#57-assignment-patterns">Assignment Patterns</a></li><li><a href="#58-signed-arithmetic">Signed Arithmetic</a></li><li><a href="#60-bit-manipulation">Bit Manipulation</a></li></ol></details>
+<article>
+
+<h2 id="1-data-types">1. Data Types</h2>
+<h4 id="logic-types">Logic Types</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span>  a<span class="o">;</span>              <span class="c">// (0,1,X,Z), single driver</span>
+<span class="t">bit</span>    b<span class="o">;</span>              <span class="c">// (0,1), no X/Z</span>
+<span class="t">reg</span>    c<span class="o">;</span>              <span class="c">// legacy  (0,1,X,Z)\</span>
+<span class="t">wire</span>   d<span class="o">;</span>              <span class="c">// needs continuous driver, resolves multiple drivers</span>
+<span class="t">tri</span>    e<span class="o">;</span>              <span class="c">// same as wire, emphasizes multiple-driver intent</span>
+
+<span class="c">// ASIC Verification, not synthesizable</span>
+<span class="t">wand</span>   f<span class="o">,</span> g<span class="o">;</span>           <span class="c">// wired-AND</span>
+<span class="t">wor</span>    h<span class="o">,</span> i<span class="o">;</span>           <span class="c">// wired-OR</span>
+<span class="t">supply0</span> gnd<span class="o">;</span>           <span class="c">// constant logic 0 net</span>
+<span class="t">supply1</span> vdd<span class="o">;</span>           <span class="c">// constant logic 1 net (ties to power)</span></code></pre></figure>
+
+<p>Key points:</p>
+<ul>
+<li><p><strong>2-state vs 4-state</strong>: <code><span class="t">bit</span></code>/<code><span class="t">int</span></code> etc. cannot represent X/Z, so they can mask uninitialized-signal or don't-care bugs that <code><span class="t">logic</span></code> would reveal in simulation.</p></li>
+<li><p><strong>Multiple drivers</strong>: only nets (<code><span class="t">wire</span></code>, <code><span class="t">tri</span></code>, <code><span class="t">wand</span></code>, <code><span class="t">wor</span></code>) support multiple drivers; variables (<code><span class="t">logic</span></code>, <code><span class="t">reg</span></code>, <code><span class="t">bit</span></code>) support exactly one procedural/continuous driver at synthesis (multiple always-block drivers is a compile error).</p></li>
+</ul>
+<h4 id="integer-types">Integer Types</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">byte</span>     b1 <span class="o">=</span> <span class="m">8'sd100</span><span class="o">;</span>    <span class="c">// 8-bit signed by default</span>
+<span class="t">shortint</span> s1 <span class="o">=</span> <span class="m">16'sd1000</span><span class="o">;</span>  <span class="c">// 16-bit signed</span>
+<span class="t">int</span>      i1 <span class="o">=</span> <span class="m">32'sd5</span><span class="o">;</span>     <span class="c">// 32-bit signed</span>
+<span class="t">longint</span>  l1 <span class="o">=</span> <span class="m">64'sd5</span><span class="o">;</span>     <span class="c">// 64-bit signed</span>
+<span class="t">integer</span>  i2 <span class="o">=</span> <span class="m">32'd5</span><span class="o">;</span>      <span class="c">// 4-state, 32-bit, signed (legacy Verilog)</span>
+<span class="t">time</span>     t1 <span class="o">=</span> <span class="m">64'd0</span><span class="o">;</span>      <span class="c">// 64-bit unsigned, used with $time</span></code></pre></figure>
+
+<ul>
+<li>All except <code><span class="t">time</span></code> are <strong>signed</strong> by default (unlike <code><span class="t">logic</span></code>/<code><span class="t">reg</span></code> vectors, which are unsigned by default).</li>
+<li>Arithmetic on signed types sign-extends automatically;</li>
+<li>mixing signed/unsigned in an expression forces the whole expression unsigned.</li>
+</ul>
+<h4 id="real-types">Real Types</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">real</span>     r1 <span class="o">=</span> <span class="m">3.14</span><span class="o">;</span>         <span class="c">// double-precision floating point</span>
+<span class="t">shortreal</span> r2 <span class="o">=</span> <span class="m">3.14</span><span class="o">;</span>        <span class="c">// single-precision floating point</span>
+<span class="t">realtime</span> t2 <span class="o">=</span> <span class="m">1.5</span>ns<span class="o">;</span>        <span class="c">// real-valued time</span></code></pre></figure>
+
+<h4 id="string">String</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">string</span> s <span class="o">=</span> <span class="s">"</span><span class="s">hello</span><span class="s">"</span><span class="o">;</span>
+<span class="t">string</span> t <span class="o">=</span> <span class="b">$sformatf</span><span class="o">(</span><span class="s">"</span><span class="s">value=%0d</span><span class="s">"</span><span class="o">,</span> <span class="m">42</span><span class="o">)</span><span class="o">;</span>   <span class="c">// formatting</span>
+<span class="t">int</span>    n <span class="o">=</span> s<span class="o">.</span><span class="f">len</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                      <span class="c">// methods</span>
+s <span class="o">=</span> s<span class="o">.</span><span class="f">toupper</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="2-packed-and-unpacked-arrays">2. Packed and Unpacked Arrays</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Packed: contiguous bits, bit-addressable, appears as a single vector</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> data<span class="o">;</span>
+<span class="k">assign</span> data<span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span> <span class="m">8'hFF</span><span class="o">;</span>
+
+<span class="c">// Unpacked: array of separate elements, each with its own storage</span>
+<span class="t">logic</span> data_arr<span class="o">[</span><span class="m">32</span><span class="o">]</span><span class="o">;</span>
+<span class="k">initial</span> data_arr<span class="o">[</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>
+
+<span class="c">// Mixed: 1024 words, each word packed as 8 bits</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> mem<span class="o">[</span><span class="m">1024</span><span class="o">]</span><span class="o">;</span>
+<span class="k">initial</span> mem<span class="o">[</span><span class="m">3</span><span class="o">]</span> <span class="o">=</span> <span class="m">8'hAB</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="3-array-types">3. Array Types</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Static array — fixed size at compile time</span>
+<span class="t">int</span> static_arr<span class="o">[</span><span class="m">8</span><span class="o">]</span><span class="o">;</span>
+
+<span class="c">// Dynamic array — size set at run time</span>
+<span class="t">int</span> dyn_arr<span class="o">[</span><span class="o">]</span><span class="o">;</span>
+<span class="k">initial</span> dyn_arr <span class="o">=</span> <span class="k">new</span><span class="o">[</span><span class="m">10</span><span class="o">]</span><span class="o">;</span>
+
+<span class="c">// Associative array — sparse, indexed by any key type</span>
+<span class="t">int</span> assoc_arr<span class="o">[</span><span class="t">string</span><span class="o">]</span><span class="o">;</span>
+<span class="k">initial</span> assoc_arr<span class="o">[</span><span class="s">"</span><span class="s">addr0</span><span class="s">"</span><span class="o">]</span> <span class="o">=</span> <span class="m">42</span><span class="o">;</span>
+
+<span class="c">// Queue — dynamically sized, ordered, efficient push/pop</span>
+<span class="t">int</span> q<span class="o">[</span><span class="o">$</span><span class="o">]</span><span class="o">;</span></code></pre></figure>
+
+<h4 id="queue-methods">Queue Methods</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>q<span class="o">.</span><span class="f">push_back</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>            <span class="c">// add to tail</span>
+q<span class="o">.</span><span class="f">push_front</span><span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="o">;</span>           <span class="c">// add to head</span>
+<span class="t">void</span><span class="o">'</span><span class="o">(</span>q<span class="o">.</span><span class="f">pop_back</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span>       <span class="c">// remove from tail</span>
+<span class="t">void</span><span class="o">'</span><span class="o">(</span>q<span class="o">.</span><span class="f">pop_front</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span>      <span class="c">// remove from head</span>
+q<span class="o">.</span><span class="f">insert</span><span class="o">(</span><span class="m">1</span><span class="o">,</span> <span class="m">99</span><span class="o">)</span><span class="o">;</span>           <span class="c">// insert 99 at index 1</span>
+q<span class="o">.</span><span class="f">delete</span><span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="o">;</span>               <span class="c">// remove element at index 0</span>
+<span class="t">int</span> sz <span class="o">=</span> q<span class="o">.</span><span class="f">size</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>         <span class="c">// number of elements</span></code></pre></figure>
+
+<h2 id="4-structs">4. Structs</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Packed struct — behaves like a single vector, good for RTL registers</span>
+<span class="k">typedef</span> <span class="k">struct</span> <span class="k">packed</span> <span class="o">{</span>
+  <span class="t">logic</span>       valid<span class="o">;</span>
+  <span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> data<span class="o">;</span>
+<span class="o">}</span> <span class="t">pkt_packed_t</span><span class="o">;</span>
+
+<span class="c">// Unpacked struct — separate storage per field, common in testbenches</span>
+<span class="k">typedef</span> <span class="k">struct</span> <span class="o">{</span>
+  <span class="t">int</span>         id<span class="o">;</span>
+  <span class="t">string</span>      name<span class="o">;</span>
+<span class="o">}</span> <span class="t">rec_unpacked_t</span><span class="o">;</span>
+
+<span class="c">// Nested struct</span>
+<span class="k">typedef</span> <span class="k">struct</span> <span class="k">packed</span> <span class="o">{</span>
+  <span class="t">logic</span>        valid<span class="o">;</span>
+  <span class="t">pkt_packed_t</span> inner<span class="o">;</span>
+<span class="o">}</span> <span class="t">frame_t</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="5-unions">5. Unions</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Packed union — all members share the same bits, same total width required</span>
+<span class="k">typedef</span> <span class="k">union</span> <span class="k">packed</span> <span class="o">{</span>
+  <span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>      word<span class="o">;</span>
+  <span class="t">logic</span> <span class="o">[</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>  bytes<span class="o">;</span>
+<span class="o">}</span> <span class="t">u32_t</span><span class="o">;</span>
+
+<span class="c">// Tagged union — only one member valid at a time, checked by tag</span>
+<span class="k">typedef</span> <span class="k">union</span> <span class="k">tagged</span> <span class="o">{</span>
+  <span class="t">void</span>   <span class="t">Invalid</span><span class="o">;</span>
+  <span class="t">int</span>    <span class="t">Valid</span><span class="o">;</span>
+<span class="o">}</span> <span class="t">maybe_int_t</span><span class="o">;</span>
+
+<span class="t">maybe_int_t</span> v <span class="o">=</span> <span class="k">tagged</span> <span class="t">Valid</span> <span class="m">42</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="6-enumerations">6. Enumerations</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">IDLE</span><span class="o">,</span> <span class="n">LOAD</span><span class="o">,</span> <span class="n">RUN</span><span class="o">,</span> <span class="n">DONE</span><span class="o">,</span> <span class="n">ERR</span><span class="o">}</span> <span class="t">state_e</span><span class="o">;</span>
+<span class="t">state_e</span> st <span class="o">=</span> <span class="n">IDLE</span><span class="o">;</span></code></pre></figure>
+
+<h4 id="methods">Methods</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">state_e</span> s1 <span class="o">=</span> st<span class="o">.</span><span class="f">first</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>       <span class="c">// first value in enum (IDLE)</span>
+<span class="t">state_e</span> s2 <span class="o">=</span> st<span class="o">.</span><span class="f">last</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>        <span class="c">// last value in enum (ERR)</span>
+<span class="t">state_e</span> s3 <span class="o">=</span> st<span class="o">.</span><span class="f">next</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>        <span class="c">// next value after current</span>
+<span class="t">state_e</span> s4 <span class="o">=</span> st<span class="o">.</span><span class="f">prev</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>        <span class="c">// previous value before current</span>
+<span class="t">string</span>  nm <span class="o">=</span> st<span class="o">.</span><span class="f">name</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>        <span class="c">// string name of current value, e.g. "IDLE"</span></code></pre></figure>
+
+<h4 id="encoding">Encoding</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">BIN_A</span><span class="o">=</span><span class="m">2'b00</span><span class="o">,</span> <span class="n">BIN_B</span><span class="o">=</span><span class="m">2'b01</span><span class="o">,</span> <span class="n">BIN_C</span><span class="o">=</span><span class="m">2'b10</span><span class="o">}</span> <span class="t">binary_e</span><span class="o">;</span>   <span class="c">// Binary</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">GRAY_A</span><span class="o">=</span><span class="m">2'b00</span><span class="o">,</span> <span class="n">GRAY_B</span><span class="o">=</span><span class="m">2'b01</span><span class="o">,</span> <span class="n">GRAY_C</span><span class="o">=</span><span class="m">2'b11</span><span class="o">}</span> <span class="t">gray_e</span><span class="o">;</span>  <span class="c">// Gray</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">OH_A</span><span class="o">=</span><span class="m">3'b001</span><span class="o">,</span> <span class="n">OH_B</span><span class="o">=</span><span class="m">3'b010</span><span class="o">,</span> <span class="n">OH_C</span><span class="o">=</span><span class="m">3'b100</span><span class="o">}</span> <span class="t">onehot_e</span><span class="o">;</span>   <span class="c">// One-hot</span></code></pre></figure>
+
+<h2 id="7-typedef">7. Typedef</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">typedef</span> <span class="t">logic</span> <span class="o">[</span><span class="m">15</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="t">word16_t</span><span class="o">;</span>             <span class="c">// simple typedef</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> <span class="k">packed</span> <span class="o">{</span>
+  <span class="t">word16_t</span> hi<span class="o">;</span>
+  <span class="t">word16_t</span> lo<span class="o">;</span>
+<span class="o">}</span> <span class="t">dword_t</span><span class="o">;</span>                                  <span class="c">// nested typedef, uses word16_t</span></code></pre></figure>
+
+<h2 id="8-casting">8. Casting</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">int</span> i <span class="o">=</span> <span class="o">-</span><span class="m">1</span><span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> u1 <span class="o">=</span> <span class="m">8</span><span class="o">'</span><span class="o">(</span>i<span class="o">)</span><span class="o">;</span>              <span class="c">// Static cast: truncate to 8 bits</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> raw <span class="o">=</span> <span class="m">2'b11</span><span class="o">;</span>
+<span class="t">state_e</span>     st<span class="o">;</span>
+<span class="k">if</span> <span class="o">(</span><span class="b">$cast</span><span class="o">(</span>st<span class="o">,</span> raw<span class="o">)</span><span class="o">)</span>                  <span class="c">// $cast: runtime-checked cast, returns 0/1 on fail/success</span>
+  <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">cast ok: %s</span><span class="s">"</span><span class="o">,</span> st<span class="o">.</span><span class="f">name</span><span class="o">(</span><span class="o">)</span><span class="o">)</span><span class="o">;</span>
+
+<span class="t">int</span>   si <span class="o">=</span> <span class="t">signed</span><span class="o">'</span><span class="o">(</span>u1<span class="o">)</span><span class="o">;</span>              <span class="c">// Signed casting</span>
+<span class="t">int</span>   ui <span class="o">=</span> <span class="t">unsigned</span><span class="o">'</span><span class="o">(</span>si<span class="o">)</span><span class="o">;</span>            <span class="c">// Unsigned casting</span></code></pre></figure>
+
+<h2 id="9-operators">9. Operators</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>a <span class="o">+</span> b<span class="o">;</span> a <span class="o">-</span> b<span class="o">;</span> a <span class="o">*</span> b<span class="o">;</span> a <span class="o">/</span> b<span class="o">;</span> a <span class="o">%</span> b<span class="o">;</span>                 <span class="c">// Arithmetic</span>
+a <span class="o">&amp;</span><span class="o">&amp;</span> b<span class="o">;</span> a <span class="o">|</span><span class="o">|</span> b<span class="o">;</span> <span class="o">!</span>a<span class="o">;</span>                                <span class="c">// Logical</span>
+a <span class="o">&amp;</span> b<span class="o">;</span> a <span class="o">|</span> b<span class="o">;</span> a <span class="o">^</span> b<span class="o">;</span> <span class="o">~</span>a<span class="o">;</span>                           <span class="c">// Bitwise</span>
+<span class="o">&amp;</span>a<span class="o">;</span> <span class="o">|</span>a<span class="o">;</span> <span class="o">^</span>a<span class="o">;</span>                                        <span class="c">// Reduction (AND/OR/XOR of all bits)</span>
+a <span class="o">&lt;</span><span class="o">&lt;</span> <span class="m">2</span><span class="o">;</span> a <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">2</span><span class="o">;</span>                                    <span class="c">// Shift (logical)</span>
+a <span class="o">&gt;</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">2</span><span class="o">;</span>                                           <span class="c">// Arithmetic shift (sign-preserving)</span>
+<span class="o">{</span><span class="o">&lt;</span><span class="o">&lt;</span><span class="o">{</span>a<span class="o">}</span><span class="o">}</span><span class="o">;</span>                                           <span class="c">// Streaming operator</span>
+<span class="o">{</span>a<span class="o">,</span> b<span class="o">}</span><span class="o">;</span>                                            <span class="c">// Concatenation</span>
+<span class="o">{</span><span class="m">3</span><span class="o">{</span>a<span class="o">}</span><span class="o">}</span><span class="o">;</span>                                            <span class="c">// Replication</span>
+a <span class="k">inside</span> <span class="o">{</span><span class="m">1</span><span class="o">,</span><span class="m">2</span><span class="o">,</span><span class="o">[</span><span class="m">5</span><span class="o">:</span><span class="m">10</span><span class="o">]</span><span class="o">}</span><span class="o">;</span>                             <span class="c">// Inside operator</span>
+a <span class="o">=</span><span class="o">=</span><span class="o">?</span> b<span class="o">;</span>                                           <span class="c">// Wildcard equality (X/Z as don't-care)</span>
+a <span class="o">=</span><span class="o">=</span><span class="o">=</span> b<span class="o">;</span>                                           <span class="c">// Case equality (exact incl. X/Z)</span></code></pre></figure>
+
+<p><strong>Precedence (high to low, key ones):</strong> <code><span class="o">!</span></code>, <code><span class="o">~</span></code> (unary) → <code><span class="o">*</span></code>, <code><span class="o">/</span></code>, <code><span class="o">%</span></code> → <code><span class="o">+</span></code>, <code><span class="o">-</span></code> → <code><span class="o">&lt;</span><span class="o">&lt;</span></code>, <code><span class="o">&gt;</span><span class="o">&gt;</span></code>, <code><span class="o">&gt;</span><span class="o">&gt;</span><span class="o">&gt;</span></code> → <code><span class="o">&lt;</span></code>, <code><span class="o">&lt;</span><span class="o">=</span></code>, <code><span class="o">&gt;</span></code>, <code><span class="o">&gt;</span><span class="o">=</span></code> → <code><span class="o">=</span><span class="o">=</span></code>, <code><span class="o">!</span><span class="o">=</span></code>, <code><span class="o">=</span><span class="o">=</span><span class="o">=</span></code>, <code><span class="o">!</span><span class="o">=</span><span class="o">=</span></code> → <code><span class="o">&amp;</span></code> → <code><span class="o">^</span></code>, <code><span class="o">^</span><span class="o">~</span></code> → <code><span class="o">|</span></code> → <code><span class="o">&amp;</span><span class="o">&amp;</span></code> → <code><span class="o">|</span><span class="o">|</span></code> → <code><span class="o">?</span><span class="o">:</span></code> (ternary, right-associative).</p>
+<h2 id="10-streaming-operators">10. Streaming Operators</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> data <span class="o">=</span> <span class="m">32'h11223344</span><span class="o">;</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> endian_swap<span class="o">;</span>
+<span class="k">assign</span> endian_swap <span class="o">=</span> <span class="o">{</span><span class="o">&lt;</span><span class="o">&lt;</span><span class="m">8</span><span class="o">{</span>data<span class="o">}</span><span class="o">}</span><span class="o">;</span>           <span class="c">// Endian conversion: reverses byte order -&gt; 44332211</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> packed_bytes<span class="o">[</span><span class="m">4</span><span class="o">]</span><span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> packed_result<span class="o">;</span>
+<span class="k">assign</span> packed_result <span class="o">=</span> <span class="o">{</span><span class="o">&lt;</span><span class="o">&lt;</span><span class="o">{</span>packed_bytes<span class="o">}</span><span class="o">}</span><span class="o">;</span>  <span class="c">// Packing an unpacked array into a vector</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> byte_swapped<span class="o">;</span>
+<span class="k">assign</span> byte_swapped <span class="o">=</span> <span class="o">{</span><span class="o">&lt;</span><span class="o">&lt;</span><span class="m">8</span><span class="o">{</span>data<span class="o">}</span><span class="o">}</span><span class="o">;</span>          <span class="c">// Byte swapping (same idiom as endian conversion)</span></code></pre></figure>
+
+<h2 id="11-procedural-blocks">11. Procedural Blocks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>   <span class="c">// general-purpose (legacy style)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> q <span class="o">&lt;</span><span class="o">=</span> <span class="m">0</span><span class="o">;</span> <span class="k">else</span> q <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span>
+
+<span class="k">always_comb</span>                               <span class="c">// combinational, auto-sensitivity, tool-checked</span>
+  y <span class="o">=</span> a <span class="o">&amp;</span> b<span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>                   <span class="c">// sequential, synthesizer expects a flop</span>
+  q <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span>
+
+<span class="k">always_latch</span>                                <span class="c">// intentional level-sensitive latch</span>
+  <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> q_latch <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span></code></pre></figure>
+
+<p><strong>Why <code><span class="k">always_ff</span></code> exists:</strong> it tells both the simulator and the synthesis tool that this block must synthesize to a flip-flop</p>
+<h2 id="12-continuous-assignment">12. Continuous Assignment</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> y <span class="o">=</span> a <span class="o">&amp;</span> b<span class="o">;</span>                       <span class="c">// basic assign</span>
+
+<span class="t">wire</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> bus<span class="o">;</span>
+<span class="k">assign</span> bus <span class="o">=</span> drv0_en <span class="o">?</span> data0 <span class="o">:</span> <span class="m">8'bz</span><span class="o">;</span>    <span class="c">// Multiple drivers on one wire...</span>
+<span class="k">assign</span> bus <span class="o">=</span> drv1_en <span class="o">?</span> data1 <span class="o">:</span> <span class="m">8'bz</span><span class="o">;</span>    <span class="c">// ...resolved by the simulator (X if both drive)</span>
+
+<span class="k">assign</span> bus <span class="o">=</span> oe <span class="o">?</span> data <span class="o">:</span> <span class="m">8'bz</span><span class="o">;</span>          <span class="c">// Tri-state driver using assign</span></code></pre></figure>
+
+<h2 id="13-blocking-vs-nonblocking">13. Blocking vs Nonblocking</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Blocking (=): executes immediately, in program order</span>
+<span class="k">always_comb</span> <span class="k">begin</span>
+  tmp1 <span class="o">=</span> a <span class="o">+</span> b<span class="o">;</span>
+  tmp2 <span class="o">=</span> tmp1 <span class="o">*</span> <span class="m">2</span><span class="o">;</span>   <span class="c">// sees updated tmp1</span>
+<span class="k">end</span>
+
+<span class="c">// Nonblocking (&lt;=): schedules update for end of time step (NBA region)</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+  a <span class="o">&lt;</span><span class="o">=</span> b<span class="o">;</span>   <span class="c">// a gets b's *old* value simultaneously with next line</span>
+  b <span class="o">&lt;</span><span class="o">=</span> a<span class="o">;</span>   <span class="c">// classic swap idiom — works correctly only with &lt;=</span>
+<span class="k">end</span></code></pre></figure>
+
+<ul>
+<li><strong>Simulation scheduling</strong>: blocking assigns execute and retire in the Active region immediately; nonblocking assigns sample RHS in Active region but only update LHS in the later NBA region.</li>
+<li><strong>Race conditions</strong>: mixing blocking/nonblocking on the same signal across blocks, or using blocking for sequential logic, causes order-dependent (racy) results.</li>
+</ul>
+<h2 id="14-event-regions">14. Event Regions</h2>
+<figure class="code"><figcaption><span>Text</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>Preponed   -&gt; sample values for $strobe/testbench right before clock edge
+Active     -&gt; execute blocking assigns, continuous assigns, evaluate RHS of NBAs
+Inactive   -&gt; #0 delayed assigns execute here
+NBA        -&gt; nonblocking assignment updates actually committed here
+Observed   -&gt; assertions evaluated here (property/sequence sampling)
+Reactive   -&gt; program blocks / testbench reactive logic runs here
+Postponed  -&gt; $strobe, $monitor display here, after all updates in the time step</code></pre></figure>
+
+<p>Understanding this explains why <code><span class="b">$monitor</span></code>/<code><span class="b">$strobe</span></code> show final settled values (Postponed region) while a plain <code><span class="b">$display</span></code> right after an NBA assign shows the <em>old</em> value (Active region, before NBA commits).</p>
+<h2 id="15-initial-blocks">15. Initial Blocks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">initial</span> <span class="k">begin</span>
+  clk <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+  rst_n <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+  <span class="o">#</span><span class="m">10</span> rst_n <span class="o">=</span> <span class="m">1</span><span class="o">;</span>   <span class="c">// Simulation only — models testbench stimulus/reset sequencing</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="16-final-block">16. Final Block</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">final</span> <span class="k">begin</span>
+  <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Total errors: %0d</span><span class="s">"</span><span class="o">,</span> error_count<span class="o">)</span><span class="o">;</span>   <span class="c">// Cleanup / final report at end of sim</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="17-tasks">17. Tasks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">task</span> <span class="k">automatic</span> <span class="f">add</span><span class="o">(</span><span class="k">input</span> <span class="t">int</span> a<span class="o">,</span> <span class="k">input</span> <span class="t">int</span> b<span class="o">,</span> <span class="k">output</span> <span class="t">int</span> sum<span class="o">)</span><span class="o">;</span>  <span class="c">// Automatic: reentrant, own stack frame</span>
+  sum <span class="o">=</span> a <span class="o">+</span> b<span class="o">;</span>
+<span class="k">endtask</span>
+
+<span class="k">task</span> <span class="k">static</span> <span class="f">counter_task</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                     <span class="c">// Static: single shared storage across calls</span>
+  <span class="k">static</span> <span class="t">int</span> count <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+  count<span class="o">+</span><span class="o">+</span><span class="o">;</span>
+<span class="k">endtask</span>
+
+<span class="k">task</span> <span class="f">show_ref</span><span class="o">(</span><span class="k">ref</span> <span class="t">int</span> val<span class="o">)</span><span class="o">;</span>          <span class="c">// Ref: pass by reference, callee can modify caller's var directly</span>
+  val <span class="o">=</span> val <span class="o">+</span> <span class="m">1</span><span class="o">;</span>
+<span class="k">endtask</span>
+
+<span class="k">task</span> <span class="f">io_task</span><span class="o">(</span><span class="k">input</span> <span class="t">logic</span> a<span class="o">,</span> <span class="k">output</span> <span class="t">logic</span> b<span class="o">,</span> <span class="k">inout</span> <span class="t">logic</span> c<span class="o">)</span><span class="o">;</span>   <span class="c">// Input/Output/Inout</span>
+  b <span class="o">=</span> a<span class="o">;</span>
+  c <span class="o">=</span> c <span class="o">^</span> a<span class="o">;</span>
+<span class="k">endtask</span>
+
+<span class="k">task</span> <span class="f">void_style</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                     <span class="c">// Void task: no return value (all tasks are inherently void)</span>
+  <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">no return value</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>
+<span class="k">endtask</span></code></pre></figure>
+
+<h2 id="18-functions">18. Functions</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">function</span> <span class="k">automatic</span> <span class="t">int</span> <span class="f">add</span><span class="o">(</span><span class="t">int</span> a<span class="o">,</span> <span class="t">int</span> b<span class="o">)</span><span class="o">;</span>   <span class="c">// Automatic: reentrant/recursive-safe</span>
+  <span class="k">return</span> a <span class="o">+</span> b<span class="o">;</span>
+<span class="k">endfunction</span>
+
+<span class="k">function</span> <span class="k">automatic</span> <span class="t">int</span> <span class="f">fact</span><span class="o">(</span><span class="t">int</span> n<span class="o">)</span><span class="o">;</span>          <span class="c">// Recursive</span>
+  fact <span class="o">=</span> <span class="o">(</span>n <span class="o">&lt;</span><span class="o">=</span> <span class="m">1</span><span class="o">)</span> <span class="o">?</span> <span class="m">1</span> <span class="o">:</span> n <span class="o">*</span> <span class="f">fact</span><span class="o">(</span>n<span class="o">-</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>
+<span class="k">endfunction</span>
+
+<span class="k">function</span> <span class="t">bit</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="f">get_byte</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                <span class="c">// Return types: any packed/unpacked type</span>
+  <span class="k">return</span> <span class="m">8'hFF</span><span class="o">;</span>
+<span class="k">endfunction</span></code></pre></figure>
+
+<p><strong>Restrictions:</strong> functions cannot contain time-consuming statements (<code><span class="o">#</span>delay</code>, <code><span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span></code>, <code><span class="k">wait</span></code>), must return in zero simulation time, and (unless void) must have exactly one return value assigned via the function name or <code><span class="k">return</span></code>.</p>
+<h2 id="19-generate-blocks">19. Generate Blocks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">genvar</span> i<span class="o">;</span>
+<span class="k">generate</span>
+  <span class="k">for</span> <span class="o">(</span>i <span class="o">=</span> <span class="m">0</span><span class="o">;</span> i <span class="o">&lt;</span> <span class="m">4</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> gen_for       <span class="c">// for-generate</span>
+    adder <span class="f">u_add</span> <span class="o">(</span><span class="o">.</span><span class="f">a</span><span class="o">(</span>a<span class="o">[</span>i<span class="o">]</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="f">b</span><span class="o">(</span>b<span class="o">[</span>i<span class="o">]</span><span class="o">)</span><span class="o">,</span> <span class="o">.</span><span class="f">sum</span><span class="o">(</span>sum<span class="o">[</span>i<span class="o">]</span><span class="o">)</span><span class="o">)</span><span class="o">;</span>
+  <span class="k">end</span>
+
+  <span class="k">if</span> <span class="o">(</span><span class="n">WIDTH</span> <span class="o">=</span><span class="o">=</span> <span class="m">32</span><span class="o">)</span> <span class="k">begin</span> <span class="o">:</span> gen_if                <span class="c">// if-generate</span>
+    wide_mult <span class="f">u_mult</span> <span class="o">(</span><span class="o">.</span><span class="o">*</span><span class="o">)</span><span class="o">;</span>
+  <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> <span class="o">:</span> gen_if_else
+    narrow_mult <span class="f">u_mult</span> <span class="o">(</span><span class="o">.</span><span class="o">*</span><span class="o">)</span><span class="o">;</span>
+  <span class="k">end</span>
+
+  <span class="k">case</span> <span class="o">(</span><span class="n">MODE</span><span class="o">)</span>                                     <span class="c">// case-generate</span>
+    <span class="m">0</span><span class="o">:</span> <span class="k">begin</span> <span class="o">:</span> gen_case0 fast_path  <span class="f">u_dp</span><span class="o">(</span><span class="o">.</span><span class="o">*</span><span class="o">)</span><span class="o">;</span> <span class="k">end</span>
+    <span class="m">1</span><span class="o">:</span> <span class="k">begin</span> <span class="o">:</span> gen_case1 slow_path  <span class="f">u_dp</span><span class="o">(</span><span class="o">.</span><span class="o">*</span><span class="o">)</span><span class="o">;</span> <span class="k">end</span>
+  <span class="k">endcase</span>
+<span class="k">endgenerate</span></code></pre></figure>
+
+<h2 id="20-parameters">20. Parameters</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">module</span> <span class="f">fifo</span> <span class="o">#</span><span class="o">(</span>
+  <span class="k">parameter</span>  <span class="n">DEPTH</span> <span class="o">=</span> <span class="m">16</span><span class="o">,</span>                     <span class="c">// parameter: overridable at instantiation</span>
+  <span class="k">localparam</span> <span class="n">AW</span>    <span class="o">=</span> <span class="b">$clog2</span><span class="o">(</span><span class="n">DEPTH</span><span class="o">)</span>           <span class="c">// localparam: derived, not overridable</span>
+<span class="o">)</span> <span class="o">(</span><span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="o">)</span><span class="o">;</span>
+<span class="k">endmodule</span>
+
+<span class="k">module</span> <span class="f">generic</span> <span class="o">#</span><span class="o">(</span><span class="k">parameter</span> <span class="t">type</span> T <span class="o">=</span> <span class="t">int</span><span class="o">)</span> <span class="o">(</span>   <span class="c">// type parameter</span>
+  <span class="k">input</span>  T data_in<span class="o">,</span>
+  <span class="k">output</span> T data_out
+<span class="o">)</span><span class="o">;</span>
+<span class="k">endmodule</span></code></pre></figure>
+
+<h2 id="21-interfaces">21. Interfaces</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">interface</span> <span class="f">axi_if</span> <span class="o">#</span><span class="o">(</span><span class="k">parameter</span> <span class="n">DW</span> <span class="o">=</span> <span class="m">32</span><span class="o">)</span><span class="o">;</span>      <span class="c">// Parameterized interface</span>
+  <span class="t">logic</span>          valid<span class="o">,</span> ready<span class="o">;</span>
+  <span class="t">logic</span> <span class="o">[</span><span class="n">DW</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> data<span class="o">;</span>
+
+  <span class="k">modport</span> <span class="f">master</span> <span class="o">(</span><span class="k">output</span> valid<span class="o">,</span> <span class="k">input</span> ready<span class="o">,</span> <span class="k">output</span> data<span class="o">)</span><span class="o">;</span>  <span class="c">// Modports</span>
+  <span class="k">modport</span> <span class="f">slave</span>  <span class="o">(</span><span class="k">input</span> valid<span class="o">,</span> <span class="k">output</span> ready<span class="o">,</span> <span class="k">input</span> data<span class="o">)</span><span class="o">;</span>
+
+  <span class="k">clocking</span> cb <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span><span class="o">;</span>                                <span class="c">// Clocking block inside interface</span>
+    <span class="k">output</span> valid<span class="o">,</span> data<span class="o">;</span>
+    <span class="k">input</span>  ready<span class="o">;</span>
+  <span class="k">endclocking</span>
+<span class="k">endinterface</span>
+
+<span class="k">module</span> <span class="f">top</span><span class="o">(</span>axi_if<span class="o">.</span>master m_if<span class="o">)</span><span class="o">;</span>   <span class="c">// module port using a modport</span>
+<span class="k">endmodule</span>
+
+<span class="c">// Virtual interface — used to reference an interface instance from a class</span>
+<span class="k">class</span> <span class="t">Driver</span><span class="o">;</span>
+  <span class="k">virtual</span> axi_if vif<span class="o">;</span>
+  <span class="k">task</span> <span class="f">drive</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+    vif<span class="o">.</span>master<span class="o">.</span>valid <span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>
+  <span class="k">endtask</span>
+<span class="k">endclass</span></code></pre></figure>
+
+<h2 id="22-packages">22. Packages</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">package</span> <span class="f">types_pkg</span><span class="o">;</span>
+  <span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span>A<span class="o">,</span> B<span class="o">,</span> C<span class="o">}</span> <span class="t">sel_e</span><span class="o">;</span>
+  <span class="k">parameter</span> <span class="t">int</span> <span class="n">WIDTH</span> <span class="o">=</span> <span class="m">8</span><span class="o">;</span>
+<span class="k">endpackage</span>
+
+<span class="k">module</span> <span class="f">top</span><span class="o">;</span>
+  <span class="k">import</span> types_pkg<span class="o">:</span><span class="o">:</span><span class="o">*</span><span class="o">;</span>          <span class="c">// Import — bring all package items into scope</span>
+  <span class="t">sel_e</span> s<span class="o">;</span>
+  <span class="t">logic</span> <span class="o">[</span>types_pkg<span class="o">:</span><span class="o">:</span><span class="n">WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> data<span class="o">;</span>  <span class="c">// Scope resolution operator ::</span>
+<span class="k">endmodule</span>
+
+<span class="k">package</span> <span class="f">util_pkg</span><span class="o">;</span>
+  <span class="k">export</span> types_pkg<span class="o">:</span><span class="o">:</span><span class="o">*</span><span class="o">;</span>          <span class="c">// Export — re-export another package's items</span>
+<span class="k">endpackage</span></code></pre></figure>
+
+<h2 id="23-compilation-units">23. Compilation Units</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// file_a.sv</span>
+<span class="t">int</span> shared_var<span class="o">;</span>              <span class="c">// declared in $unit scope of this compilation unit</span>
+
+<span class="c">// file_b.sv (same compilation unit, e.g. compiled together in one invocation)</span>
+<span class="k">initial</span> <span class="b">$display</span><span class="o">(</span>shared_var<span class="o">)</span><span class="o">;</span>  <span class="c">// visible without import if same compilation unit;</span>
+                                <span class="c">// NOT visible if file_b is compiled as a separate unit</span></code></pre></figure>
+
+<h2 id="24-clocking-blocks">24. Clocking Blocks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">clocking</span> cb <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span><span class="o">;</span>
+  <span class="k">default</span> <span class="k">input</span> <span class="o">#</span><span class="m">1</span>step <span class="k">output</span> <span class="o">#</span><span class="m">2</span>ns<span class="o">;</span>   <span class="c">// Skew: input sampled 1 step before edge,</span>
+                                        <span class="c">// output driven 2ns after edge</span>
+  <span class="k">input</span>  ready<span class="o">;</span>                        <span class="c">// Sampling — read-only view of DUT signal</span>
+  <span class="k">output</span> valid<span class="o">,</span> data<span class="o">;</span>                  <span class="c">// Driving  — synchronized drive to DUT</span>
+<span class="k">endclocking</span>
+
+<span class="k">initial</span> <span class="k">begin</span>
+  cb<span class="o">.</span>valid <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>    <span class="c">// driven through clocking block, avoids races</span>
+  <span class="k">if</span> <span class="o">(</span>cb<span class="o">.</span>ready<span class="o">)</span> <span class="o">.</span><span class="o">.</span><span class="o">.</span>     <span class="c">// sampled through clocking block</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="25-program-blocks">25. Program Blocks</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">program</span> <span class="k">automatic</span> <span class="f">test</span><span class="o">(</span><span class="k">input</span> clk<span class="o">,</span> <span class="k">output</span> <span class="t">logic</span> req<span class="o">)</span><span class="o">;</span>
+  <span class="k">initial</span> <span class="k">begin</span>
+    req <span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>   <span class="c">// Mostly verification: runs in Reactive region,</span>
+  <span class="k">end</span>              <span class="c">// guarantees testbench code sees stable, settled DUT values</span>
+<span class="k">endprogram</span></code></pre></figure>
+
+<p><strong>Purpose:</strong> program blocks separate testbench execution from DUT execution using the Reactive/Re-Inactive scheduling regions, eliminating many race conditions between testbench and design.</p>
+<h2 id="26-assertions">26. Assertions</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Immediate assertion — checked like a procedural if, in zero time</span>
+<span class="k">always_comb</span>
+  <span class="k">assert</span> <span class="o">(</span>sel <span class="o">&lt;</span> <span class="m">4</span><span class="o">)</span> <span class="k">else</span> <span class="b">$error</span><span class="o">(</span><span class="s">"</span><span class="s">sel out of range</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Concurrent assertion — checked over clocked time using a property</span>
+<span class="k">property</span> p_req_ack<span class="o">;</span>
+  <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">disable</span> <span class="k">iff</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span>             <span class="c">// disable iff</span>
+    req <span class="o">|</span><span class="o">-</span><span class="o">&gt;</span> <span class="o">#</span><span class="o">#</span><span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="o">]</span> ack<span class="o">;</span>                            <span class="c">// implication</span>
+<span class="k">endproperty</span>
+<span class="k">assert</span> <span class="k">property</span> <span class="o">(</span>p_req_ack<span class="o">)</span><span class="o">;</span>
+
+<span class="k">sequence</span> seq_burst<span class="o">;</span>
+  req <span class="o">#</span><span class="o">#</span><span class="m">1</span> <span class="o">(</span>data <span class="k">throughout</span> ready<span class="o">[</span><span class="o">-</span><span class="o">&gt;</span><span class="m">1</span><span class="o">]</span><span class="o">)</span><span class="o">;</span>              <span class="c">// throughout</span>
+<span class="k">endsequence</span>
+
+<span class="k">property</span> p_within<span class="o">;</span>
+  ack <span class="k">within</span> <span class="o">(</span>req <span class="o">#</span><span class="o">#</span><span class="m">1</span> grant<span class="o">)</span><span class="o">;</span>                         <span class="c">// within</span>
+<span class="k">endproperty</span>
+
+<span class="k">property</span> p_intersect<span class="o">;</span>
+  <span class="o">(</span>req<span class="o">[</span><span class="o">*</span><span class="m">3</span><span class="o">]</span><span class="o">)</span> <span class="k">intersect</span> <span class="o">(</span>grant <span class="o">#</span><span class="o">#</span><span class="m">2</span> done<span class="o">)</span><span class="o">;</span>                 <span class="c">// intersect</span>
+<span class="k">endproperty</span>
+
+<span class="k">property</span> p_ended<span class="o">;</span>
+  seq_burst<span class="o">.</span>ended <span class="o">|</span><span class="o">-</span><span class="o">&gt;</span> done<span class="o">;</span>                              <span class="c">// ended</span>
+<span class="k">endproperty</span></code></pre></figure>
+
+<h2 id="27-covergroups">27. Covergroups</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">covergroup</span> <span class="f">cg</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span><span class="o">;</span>
+  <span class="k">coverpoint</span> opcode <span class="o">{</span>                     <span class="c">// Coverpoint</span>
+    <span class="k">bins</span> add <span class="o">=</span> <span class="o">{</span><span class="m">4'h0</span><span class="o">}</span><span class="o">;</span>                     <span class="c">// Bins</span>
+    <span class="k">bins</span> sub <span class="o">=</span> <span class="o">{</span><span class="m">4'h1</span><span class="o">}</span><span class="o">;</span>
+    <span class="k">bins</span> others<span class="o">[</span><span class="o">]</span> <span class="o">=</span> <span class="o">{</span><span class="o">[</span><span class="m">4'h2</span><span class="o">:</span><span class="m">4'hD</span><span class="o">]</span><span class="o">}</span><span class="o">;</span>
+    <span class="k">ignore_bins</span> reserved <span class="o">=</span> <span class="o">{</span><span class="m">4'hE</span><span class="o">}</span><span class="o">;</span>          <span class="c">// Ignore bins</span>
+    <span class="k">illegal_bins</span> bad <span class="o">=</span> <span class="o">{</span><span class="m">4'hF</span><span class="o">}</span><span class="o">;</span>               <span class="c">// Illegal bins</span>
+  <span class="o">}</span>
+  <span class="k">coverpoint</span> mode<span class="o">;</span>
+  <span class="k">cross</span> opcode<span class="o">,</span> mode<span class="o">;</span>                        <span class="c">// Cross</span>
+<span class="k">endgroup</span></code></pre></figure>
+
+<h2 id="28-randomization">28. Randomization</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="t">Pkt</span><span class="o">;</span>
+  <span class="k">rand</span>  <span class="t">bit</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> addr<span class="o">;</span>     <span class="c">// rand: standard random var</span>
+  <span class="k">randc</span> <span class="t">bit</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> chan<span class="o">;</span>     <span class="c">// randc: cyclic, no repeat until all values used</span>
+
+  <span class="k">constraint</span> c_addr <span class="o">{</span> addr <span class="k">inside</span> <span class="o">{</span><span class="o">[</span><span class="m">0</span><span class="o">:</span><span class="m">127</span><span class="o">]</span><span class="o">}</span><span class="o">;</span> <span class="o">}</span>             <span class="c">// Constraints</span>
+  <span class="k">constraint</span> c_soft <span class="o">{</span> <span class="k">soft</span> addr <span class="o">=</span><span class="o">=</span> <span class="m">8'd10</span><span class="o">;</span> <span class="o">}</span>                 <span class="c">// Soft constraints</span>
+  <span class="k">constraint</span> c_order <span class="o">{</span> <span class="k">solve</span> chan <span class="k">before</span> addr<span class="o">;</span> <span class="o">}</span>             <span class="c">// Solve before</span>
+  <span class="k">constraint</span> c_dist  <span class="o">{</span> addr <span class="k">dist</span> <span class="o">{</span><span class="m">0</span><span class="o">:</span><span class="o">=</span><span class="m">1</span><span class="o">,</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">127</span><span class="o">]</span><span class="o">:</span><span class="o">/</span><span class="m">1</span><span class="o">}</span><span class="o">;</span> <span class="o">}</span>        <span class="c">// Distribution</span>
+
+<span class="k">endclass</span>
+
+<span class="t">Pkt</span> p <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+p<span class="o">.</span><span class="f">randomize</span><span class="o">(</span><span class="o">)</span> <span class="k">with</span> <span class="o">{</span> addr <span class="o">=</span><span class="o">=</span> <span class="m">8'd5</span><span class="o">;</span> <span class="o">}</span><span class="o">;</span>   <span class="c">// Inline constraint</span></code></pre></figure>
+
+<h2 id="29-classes">29. Classes</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="t">Base</span><span class="o">;</span>
+  <span class="t">int</span> id<span class="o">;</span>
+  <span class="k">function</span> <span class="k">new</span><span class="o">(</span><span class="t">int</span> id_in<span class="o">)</span><span class="o">;</span>            <span class="c">// Constructor</span>
+    id <span class="o">=</span> id_in<span class="o">;</span>
+  <span class="k">endfunction</span>
+  <span class="k">virtual</span> <span class="k">function</span> <span class="t">void</span> <span class="f">show</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>       <span class="c">// Virtual method</span>
+    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Base id=%0d</span><span class="s">"</span><span class="o">,</span> id<span class="o">)</span><span class="o">;</span>
+  <span class="k">endfunction</span>
+  <span class="k">static</span> <span class="k">function</span> <span class="t">void</span> <span class="f">hello</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>        <span class="c">// Static method</span>
+    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Static Base method</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>
+  <span class="k">endfunction</span>
+<span class="k">endclass</span>
+
+<span class="k">virtual</span> <span class="k">class</span> <span class="t">AbstractShape</span><span class="o">;</span>            <span class="c">// Pure virtual (abstract) method</span>
+  <span class="k">pure</span> <span class="k">virtual</span> <span class="k">function</span> <span class="t">real</span> <span class="f">area</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">endclass</span>
+
+<span class="k">class</span> <span class="t">Derived</span> <span class="k">extends</span> <span class="t">Base</span><span class="o">;</span>             <span class="c">// Inheritance</span>
+  <span class="k">function</span> <span class="k">new</span><span class="o">(</span><span class="t">int</span> id_in<span class="o">)</span><span class="o">;</span> <span class="k">super</span><span class="o">.</span><span class="k">new</span><span class="o">(</span>id_in<span class="o">)</span><span class="o">;</span> <span class="k">endfunction</span>
+  <span class="k">virtual</span> <span class="k">function</span> <span class="t">void</span> <span class="f">show</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>          <span class="c">// Virtual dispatch override</span>
+    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Derived id=%0d</span><span class="s">"</span><span class="o">,</span> id<span class="o">)</span><span class="o">;</span>
+  <span class="k">endfunction</span>
+<span class="k">endclass</span>
+
+<span class="t">Base</span> h1 <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>          <span class="c">// Handle</span>
+<span class="t">Derived</span> obj1 <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">2</span><span class="o">)</span><span class="o">;</span>     <span class="c">// Object</span>
+
+<span class="t">Derived</span> obj2 <span class="o">=</span> <span class="k">new</span> obj1<span class="o">;</span>   <span class="c">// Shallow copy (copies handles for nested objects)</span>
+<span class="k">function</span> <span class="t">Derived</span> <span class="f">deep_copy</span><span class="o">(</span><span class="t">Derived</span> src<span class="o">)</span><span class="o">;</span>   <span class="c">// Deep copy — manual field-by-field copy</span>
+  <span class="t">Derived</span> d <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+  d<span class="o">.</span>id <span class="o">=</span> src<span class="o">.</span>id<span class="o">;</span>
+  <span class="k">return</span> d<span class="o">;</span>
+<span class="k">endfunction</span></code></pre></figure>
+
+<h2 id="30-polymorphism">30. Polymorphism</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">Base</span>   b<span class="o">;</span>
+<span class="t">Derived</span> d <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">5</span><span class="o">)</span><span class="o">;</span>
+b <span class="o">=</span> d<span class="o">;</span>              <span class="c">// Upcasting — always safe, implicit</span>
+b<span class="o">.</span><span class="f">show</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>           <span class="c">// Virtual dispatch -&gt; calls Derived::show()</span>
+
+<span class="t">Derived</span> d2<span class="o">;</span>
+<span class="k">if</span> <span class="o">(</span><span class="b">$cast</span><span class="o">(</span>d2<span class="o">,</span> b<span class="o">)</span><span class="o">)</span>    <span class="c">// Downcasting — needs explicit $cast, may fail</span>
+  d2<span class="o">.</span><span class="f">show</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="31-mailbox">31. Mailbox</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>mailbox <span class="o">#</span><span class="o">(</span><span class="t">int</span><span class="o">)</span> mbx <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>  <span class="c">// bounded mailbox, capacity 1</span>
+
+<span class="k">initial</span> mbx<span class="o">.</span><span class="f">put</span><span class="o">(</span><span class="m">42</span><span class="o">)</span><span class="o">;</span>           <span class="c">// Blocking put (waits if full)</span>
+<span class="k">initial</span> <span class="k">begin</span>
+  <span class="t">int</span> v<span class="o">;</span>
+  mbx<span class="o">.</span><span class="f">get</span><span class="o">(</span>v<span class="o">)</span><span class="o">;</span>                   <span class="c">// Blocking get (waits if empty)</span>
+<span class="k">end</span>
+
+<span class="k">initial</span> <span class="k">begin</span>
+  <span class="t">int</span> v2<span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span>mbx<span class="o">.</span><span class="f">try_get</span><span class="o">(</span>v2<span class="o">)</span><span class="o">)</span>           <span class="c">// Nonblocking get — returns immediately</span>
+    <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">got %0d</span><span class="s">"</span><span class="o">,</span> v2<span class="o">)</span><span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="32-semaphore">32. Semaphore</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code>semaphore sem <span class="o">=</span> <span class="k">new</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>    <span class="c">// Mutual exclusion — 1 key available</span>
+<span class="k">initial</span> <span class="k">begin</span>
+  sem<span class="o">.</span><span class="f">get</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>               <span class="c">// acquire the key</span>
+  <span class="c">// critical section: only one process here at a time</span>
+  sem<span class="o">.</span><span class="f">put</span><span class="o">(</span><span class="m">1</span><span class="o">)</span><span class="o">;</span>                <span class="c">// release the key</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="33-process-control">33. Process Control</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">fork</span>
+  <span class="f">task_a</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+  <span class="f">task_b</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">join</span>          <span class="c">// fork...join     — waits for ALL branches to finish</span>
+
+<span class="k">fork</span>
+  <span class="f">task_c</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+  <span class="f">task_d</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">join_any</span>      <span class="c">// join_any        — waits for ANY one branch to finish</span>
+
+<span class="k">fork</span>
+  <span class="t">task_e</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">join_none</span>     <span class="c">// join_none       — doesn't wait, continues immediately</span>
+
+<span class="k">fork</span>
+  <span class="f">task_f</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">join_any</span>
+<span class="k">disable</span> <span class="k">fork</span><span class="o">;</span>  <span class="c">// disable fork — kill all remaining unfinished forked processes</span>
+
+<span class="k">fork</span>
+  <span class="f">task_g</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>
+<span class="k">join_none</span>
+<span class="k">wait</span> <span class="k">fork</span><span class="o">;</span>      <span class="c">// wait fork — wait for all previously forked (join_none) processes</span>
+
+process pid <span class="o">=</span> process<span class="o">:</span><span class="o">:</span><span class="f">self</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>  <span class="c">// process class — introspect/control current process</span>
+pid<span class="o">.</span><span class="f">suspend</span><span class="o">(</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="34-events">34. Events</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">event</span> done_ev<span class="o">;</span>
+<span class="k">initial</span> <span class="k">begin</span>
+  <span class="o">-</span><span class="o">&gt;</span> done_ev<span class="o">;</span>                    <span class="c">// -&gt; trigger, blocking-region trigger</span>
+  <span class="o">-</span><span class="o">&gt;</span><span class="o">&gt;</span> done_ev<span class="o">;</span>                   <span class="c">// -&gt;&gt; nonblocking trigger, scheduled for NBA region</span>
+  <span class="o">@</span><span class="o">(</span>done_ev<span class="o">.</span>triggered<span class="o">)</span><span class="o">;</span>          <span class="c">// event.triggered — safe repeated wait, no missed trigger</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="35-dpi">35. DPI</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> "<span class="n">DPI</span><span class="o">-</span>C<span class="s">"</span><span class="s"> function int c_add(int a, int b);  // Import — call C function from SV</span>
+<span class="k">export</span> <span class="s">"</span><span class="s">DPI-C</span><span class="s">"</span> <span class="k">function</span> sv_callback<span class="o">;</span>                <span class="c">// Export — let C call back into SV</span>
+
+<span class="k">function</span> <span class="t">int</span> <span class="f">sv_callback</span><span class="o">(</span><span class="t">int</span> x<span class="o">)</span><span class="o">;</span>
+  <span class="k">return</span> x <span class="o">*</span> <span class="m">2</span><span class="o">;</span>
+<span class="k">endfunction</span></code></pre></figure>
+
+<p><strong>C interface:</strong> the imported C function must be compiled/linked (e.g. via <code>xrun</code>, <code>vcs</code>, or <code>vsim</code> DPI-C flags) against a C source that defines <code><span class="t">int</span> <span class="f">c_add</span><span class="o">(</span><span class="t">int</span> a<span class="o">,</span> <span class="t">int</span> b<span class="o">)</span></code>.</p>
+<h2 id="36-constraints">36. Constraints</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">class</span> <span class="t">Frame</span><span class="o">;</span>
+  <span class="k">rand</span> <span class="t">int</span> len<span class="o">;</span>
+  <span class="k">rand</span> <span class="t">int</span> addr<span class="o">[</span><span class="m">4</span><span class="o">]</span><span class="o">;</span>
+  <span class="k">constraint</span> c_unique <span class="o">{</span> <span class="k">unique</span> <span class="o">{</span>addr<span class="o">}</span><span class="o">;</span> <span class="o">}</span>                          <span class="c">// Unique</span>
+  <span class="k">constraint</span> c_inside <span class="o">{</span> len <span class="k">inside</span> <span class="o">{</span><span class="o">[</span><span class="m">64</span><span class="o">:</span><span class="m">1518</span><span class="o">]</span><span class="o">}</span><span class="o">;</span> <span class="o">}</span>                  <span class="c">// Inside</span>
+  <span class="k">constraint</span> c_dist   <span class="o">{</span> len <span class="k">dist</span> <span class="o">{</span><span class="m">64</span><span class="o">:</span><span class="o">=</span><span class="m">50</span><span class="o">,</span> <span class="o">[</span><span class="m">65</span><span class="o">:</span><span class="m">1517</span><span class="o">]</span><span class="o">:</span><span class="o">/</span><span class="m">50</span><span class="o">}</span><span class="o">;</span> <span class="o">}</span>          <span class="c">// Dist</span>
+  <span class="k">constraint</span> c_impl   <span class="o">{</span> <span class="o">(</span>len <span class="o">&gt;</span> <span class="m">1000</span><span class="o">)</span> <span class="o">-</span><span class="o">&gt;</span> addr<span class="o">[</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="o">;</span> <span class="o">}</span>               <span class="c">// Implication</span>
+  <span class="k">constraint</span> c_foreach<span class="o">{</span> <span class="k">foreach</span> <span class="o">(</span>addr<span class="o">[</span>i<span class="o">]</span><span class="o">)</span> addr<span class="o">[</span>i<span class="o">]</span> <span class="k">inside</span> <span class="o">{</span><span class="o">[</span><span class="m">0</span><span class="o">:</span><span class="m">255</span><span class="o">]</span><span class="o">}</span><span class="o">;</span> <span class="o">}</span>  <span class="c">// foreach</span>
+  <span class="k">constraint</span> c_if     <span class="o">{</span> <span class="k">if</span> <span class="o">(</span>len <span class="o">&gt;</span> <span class="m">500</span><span class="o">)</span> addr<span class="o">[</span><span class="m">0</span><span class="o">]</span> <span class="o">&gt;</span> <span class="m">100</span><span class="o">;</span> <span class="k">else</span> addr<span class="o">[</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span> <span class="m">0</span><span class="o">;</span> <span class="o">}</span> <span class="c">// if</span>
+  <span class="k">constraint</span> c_soft   <span class="o">{</span> <span class="k">soft</span> len <span class="o">=</span><span class="o">=</span> <span class="m">64</span><span class="o">;</span> <span class="o">}</span>                            <span class="c">// Soft</span>
+<span class="k">endclass</span></code></pre></figure>
+
+<h2 id="37-built-in-methods">37. Built-in Methods</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">int</span> arr<span class="o">[</span><span class="m">5</span><span class="o">]</span> <span class="o">=</span> <span class="o">'</span><span class="o">{</span><span class="m">5</span><span class="o">,</span><span class="m">3</span><span class="o">,</span><span class="m">4</span><span class="o">,</span><span class="m">1</span><span class="o">,</span><span class="m">2</span><span class="o">}</span><span class="o">;</span>
+<span class="t">int</span> idx<span class="o">[</span><span class="o">$</span><span class="o">]</span> <span class="o">=</span> arr<span class="o">.</span><span class="f">find</span><span class="o">(</span>x<span class="o">)</span> <span class="k">with</span> <span class="o">(</span>x <span class="o">&gt;</span> <span class="m">3</span><span class="o">)</span><span class="o">;</span>        <span class="c">// find</span>
+<span class="t">int</span> fidx<span class="o">[</span><span class="o">$</span><span class="o">]</span> <span class="o">=</span> arr<span class="o">.</span><span class="f">find_first</span><span class="o">(</span>x<span class="o">)</span> <span class="k">with</span> <span class="o">(</span>x <span class="o">=</span><span class="o">=</span> <span class="m">4</span><span class="o">)</span><span class="o">;</span> <span class="c">// find_first</span>
+arr<span class="o">.</span><span class="f">sort</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                     <span class="c">// sort</span>
+arr<span class="o">.</span><span class="f">shuffle</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                   <span class="c">// shuffle</span>
+<span class="t">int</span> s <span class="o">=</span> arr<span class="o">.</span><span class="f">sum</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                <span class="c">// sum</span>
+<span class="t">int</span> p <span class="o">=</span> arr<span class="o">.</span><span class="f">product</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                             <span class="c">// product</span>
+<span class="t">int</span> x1 <span class="o">=</span> arr<span class="o">.</span><span class="k">xor</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                  <span class="c">// xor</span>
+<span class="t">int</span> a1 <span class="o">=</span> arr<span class="o">.</span><span class="k">and</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                   <span class="c">// and</span>
+<span class="t">int</span> o1 <span class="o">=</span> arr<span class="o">.</span><span class="k">or</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                     <span class="c">// or</span>
+arr <span class="o">=</span> arr<span class="o">.</span><span class="k">unique</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                     <span class="c">// unique</span>
+arr<span class="o">.</span><span class="f">reverse</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>                                           <span class="c">// reverse</span></code></pre></figure>
+
+<h2 id="38-strings">38. Strings</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">string</span> s <span class="o">=</span> <span class="s">"</span><span class="s">Hello World</span><span class="s">"</span><span class="o">;</span>
+<span class="t">int</span>    l  <span class="o">=</span> s<span class="o">.</span><span class="f">len</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>               <span class="c">// len</span>
+<span class="t">string</span> sub <span class="o">=</span> s<span class="o">.</span><span class="f">substr</span><span class="o">(</span><span class="m">0</span><span class="o">,</span><span class="m">4</span><span class="o">)</span><span class="o">;</span>         <span class="c">// substr -&gt; "Hello"</span>
+<span class="t">string</span> up  <span class="o">=</span> s<span class="o">.</span><span class="f">toupper</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>            <span class="c">// toupper</span>
+<span class="t">string</span> lo  <span class="o">=</span> s<span class="o">.</span><span class="f">tolower</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>             <span class="c">// tolower</span>
+<span class="t">int</span>    c   <span class="o">=</span> s<span class="o">.</span><span class="f">compare</span><span class="o">(</span><span class="s">"</span><span class="s">Hello</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>       <span class="c">// compare -&gt; 0 if equal</span></code></pre></figure>
+
+<h2 id="39-system-functions">39. System Functions</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">value=%0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span>                 <span class="c">// $display</span>
+<span class="b">$write</span><span class="o">(</span><span class="s">"</span><span class="s">no newline: %0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span>              <span class="c">// $write</span>
+<span class="k">initial</span> <span class="b">$monitor</span><span class="o">(</span><span class="s">"</span><span class="s">t=%0t x=%0d</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span>  <span class="c">// $monitor</span>
+<span class="k">initial</span> <span class="b">$strobe</span><span class="o">(</span><span class="s">"</span><span class="s">settled x=%0d</span><span class="s">"</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span>         <span class="c">// $strobe</span>
+
+<span class="t">int</span> fd <span class="o">=</span> <span class="b">$fopen</span><span class="o">(</span><span class="s">"</span><span class="s">out.txt</span><span class="s">"</span><span class="o">,</span> <span class="s">"</span><span class="s">w</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>              <span class="c">// $fopen</span>
+<span class="t">int</span> r  <span class="o">=</span> <span class="b">$fscanf</span><span class="o">(</span>fd<span class="o">,</span> <span class="s">"</span><span class="s">%d</span><span class="s">"</span><span class="o">,</span> x<span class="o">)</span><span class="o">;</span>                 <span class="c">// $fscanf</span>
+<span class="k">initial</span> <span class="b">$readmemh</span><span class="o">(</span><span class="s">"</span><span class="s">init.hex</span><span class="s">"</span><span class="o">,</span> mem<span class="o">)</span><span class="o">;</span>             <span class="c">// $readmemh</span>
+<span class="k">initial</span> <span class="b">$readmemb</span><span class="o">(</span><span class="s">"</span><span class="s">init.bin</span><span class="s">"</span><span class="o">,</span> mem<span class="o">)</span><span class="o">;</span>              <span class="c">// $readmemb</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> r1 <span class="o">=</span> <span class="b">$random</span><span class="o">;</span>                          <span class="c">// $random</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> r2 <span class="o">=</span> <span class="b">$urandom</span><span class="o">;</span>                          <span class="c">// $urandom</span>
+<span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">%0t %0t</span><span class="s">"</span><span class="o">,</span> <span class="b">$time</span><span class="o">,</span> <span class="b">$realtime</span><span class="o">)</span><span class="o">;</span>               <span class="c">// $time, $realtime</span></code></pre></figure>
+
+<h2 id="40-simulation-control">40. Simulation Control</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">if</span> <span class="o">(</span>fatal_error<span class="o">)</span> <span class="b">$finish</span><span class="o">;</span>   <span class="c">// finish — end simulation, exit code 0</span>
+<span class="k">if</span> <span class="o">(</span>pause_now<span class="o">)</span>   <span class="b">$stop</span><span class="o">;</span>      <span class="c">// stop   — suspend simulation, return control to interactive shell</span>
+<span class="k">if</span> <span class="o">(</span>abort_now<span class="o">)</span>   <span class="b">$exit</span><span class="o">;</span>       <span class="c">// exit   — terminate immediately (in program blocks)</span></code></pre></figure>
+
+<h2 id="41-compiler-directives">41. Compiler Directives</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="p">`define</span><span class="p"> WIDTH 8</span>
+<span class="p">`ifdef</span> <span class="n">SIM_ONLY</span>
+  <span class="k">initial</span> <span class="b">$display</span><span class="o">(</span><span class="s">"</span><span class="s">Simulation-only code</span><span class="s">"</span><span class="o">)</span><span class="o">;</span>
+<span class="p">`elsif</span> <span class="n">SYNTH_ONLY</span>
+  <span class="c">// synthesis-specific code</span>
+<span class="p">`endif</span>
+<span class="p">`ifndef</span> <span class="n">WIDTH</span>
+  <span class="p">`define</span> <span class="n">WIDTH</span> <span class="m">32</span>
+<span class="p">`endif</span>
+<span class="p">`include</span> <span class="s">"</span><span class="s">types_pkg.sv</span><span class="s">"</span>
+<span class="p">`timescale</span> <span class="m">1</span>ns<span class="o">/</span><span class="m">1</span>ps
+<span class="p">`default_nettype</span> none      <span class="c">// forces explicit net declarations, catches typos</span>
+<span class="p">`resetall</span>                   <span class="c">// resets all compiler directives to defaults</span></code></pre></figure>
+
+<h2 id="42-macros">42. Macros</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="p">`define</span><span class="p"> MAX(a,b) ((a) &gt; (b) ? (a) : (b))        </span><span class="c">// Arguments</span>
+<span class="p">`define</span><span class="p"> PRINT2(a,b) \</span>
+<span class="p">  $display("a=%0d", a); \</span>
+<span class="p">  $display("b=%0d", b);                          </span><span class="c">// Multiline (line-continuation backslash)</span>
+
+<span class="p">`define</span><span class="p"> STRINGIFY(x) `"x`"                         </span><span class="c">// Stringification</span>
+<span class="t">string</span> name <span class="o">=</span> <span class="p">`STRINGIFY</span><span class="o">(</span>hello<span class="o">)</span><span class="o">;</span>                    <span class="c">// -&gt; "hello"</span>
+
+<span class="p">`define</span><span class="p"> CONCAT(a,b) a``b                              </span><span class="c">// Token concatenation</span>
+<span class="t">int</span> <span class="p">`CONCAT</span><span class="o">(</span>my<span class="o">,</span><span class="t">Var</span><span class="o">)</span> <span class="o">=</span> <span class="m">5</span><span class="o">;</span>                               <span class="c">// -&gt; int myVar = 5;</span></code></pre></figure>
+
+<h2 id="43-synthesis-constructs">43. Synthesis Constructs</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Synthesizable</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span> <span class="k">else</span> q <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span>
+
+<span class="c">// NOT synthesizable</span>
+<span class="k">initial</span> <span class="o">#</span><span class="m">10</span> rst <span class="o">=</span> <span class="m">1</span><span class="o">;</span>         <span class="c">// delays in synthesizable logic</span>
+<span class="k">always</span> <span class="o">#</span><span class="m">5</span> clk <span class="o">=</span> <span class="o">~</span>clk<span class="o">;</span>         <span class="c">// clock generation via delay</span>
+<span class="k">task</span> <span class="k">automatic</span> <span class="f">wait_ns</span><span class="o">(</span><span class="o">)</span><span class="o">;</span>      <span class="c">// tasks with real-time delays</span>
+  <span class="o">#</span><span class="m">10</span><span class="o">;</span>
+<span class="k">endtask</span></code></pre></figure>
+
+<p>Know what's synthesizable (<code><span class="k">always_ff</span></code>/<code><span class="k">always_comb</span></code>, <code><span class="k">generate</span></code>, <code><span class="k">case</span></code>/<code><span class="k">if</span></code>, packed arrays) vs not (delays <code><span class="o">#</span></code>, <code><span class="k">initial</span></code> procedural stimulus, <code><span class="k">fork</span><span class="o">/</span><span class="k">join</span></code> in most flows, dynamic memory allocation like <code><span class="k">new</span><span class="o">[</span><span class="o">]</span></code>, classes, mailboxes, semaphores).</p>
+<h2 id="44-latch-inference">44. Latch Inference</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Missing else -&gt; latch on y</span>
+<span class="k">always_comb</span>
+  <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> y <span class="o">=</span> a<span class="o">;</span>          <span class="c">// no else -&gt; y must "remember" -&gt; latch inferred</span>
+
+<span class="c">// Incomplete assignment in case -&gt; latch on y</span>
+<span class="k">always_comb</span>
+  <span class="k">case</span> <span class="o">(</span>sel<span class="o">)</span>
+    <span class="m">2'b00</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+    <span class="m">2'b01</span><span class="o">:</span> y <span class="o">=</span> b<span class="o">;</span>
+    <span class="c">// missing 2'b10, 2'b11, and no default -&gt; latch inferred</span>
+  <span class="k">endcase</span>
+
+<span class="c">// Correct always_comb — full assignment on every path avoids the latch</span>
+<span class="k">always_comb</span> <span class="k">begin</span>
+  y <span class="o">=</span> <span class="m">'0</span><span class="o">;</span>                  <span class="c">// default assignment</span>
+  <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> y <span class="o">=</span> a<span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="45-fsm-coding">45. FSM Coding</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// One-process FSM (combined state + output logic)</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span> <span class="k">begin</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> state <span class="o">&lt;</span><span class="o">=</span> <span class="n">IDLE</span><span class="o">;</span>
+  <span class="k">else</span> <span class="k">case</span> <span class="o">(</span>state<span class="o">)</span>
+    IDLE: <span class="k">if</span> <span class="o">(</span>start<span class="o">)</span> state <span class="o">&lt;</span><span class="o">=</span> <span class="n">RUN</span><span class="o">;</span>
+    RUN:  <span class="k">if</span> <span class="o">(</span>done<span class="o">)</span>  state <span class="o">&lt;</span><span class="o">=</span> <span class="n">IDLE</span><span class="o">;</span>
+  <span class="k">endcase</span>
+<span class="k">end</span>
+
+<span class="c">// Two-process FSM (state register + next-state combinational)</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> state <span class="o">&lt;</span><span class="o">=</span> <span class="n">IDLE</span><span class="o">;</span> <span class="k">else</span> state <span class="o">&lt;</span><span class="o">=</span> next_state<span class="o">;</span>
+
+<span class="k">always_comb</span> <span class="k">begin</span>
+  next_state <span class="o">=</span> state<span class="o">;</span>
+  <span class="k">case</span> <span class="o">(</span>state<span class="o">)</span>
+    IDLE: <span class="k">if</span> <span class="o">(</span>start<span class="o">)</span> next_state <span class="o">=</span> <span class="n">RUN</span><span class="o">;</span>
+    RUN:  <span class="k">if</span> <span class="o">(</span>done<span class="o">)</span>  next_state <span class="o">=</span> <span class="n">IDLE</span><span class="o">;</span>
+  <span class="k">endcase</span>
+<span class="k">end</span>
+
+<span class="c">// Three-process FSM (state reg + next-state comb + output comb)</span>
+<span class="k">always_comb</span> <span class="k">begin</span>
+  out <span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span>
+  <span class="k">case</span> <span class="o">(</span>state<span class="o">)</span>
+    RUN: out <span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span>
+  <span class="k">endcase</span>
+<span class="k">end</span></code></pre></figure>
+
+<h4 id="enum-encoding-for-fsm-state">Enum encoding for FSM state</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">S_IDLE</span><span class="o">=</span><span class="m">2'b00</span><span class="o">,</span> <span class="n">S_RUN</span><span class="o">=</span><span class="m">2'b01</span><span class="o">,</span> <span class="n">S_DONE</span><span class="o">=</span><span class="m">2'b10</span><span class="o">}</span> <span class="t">bin_state_e</span><span class="o">;</span>      <span class="c">// Binary</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">G_IDLE</span><span class="o">=</span><span class="m">2'b00</span><span class="o">,</span> <span class="n">G_RUN</span><span class="o">=</span><span class="m">2'b01</span><span class="o">,</span> <span class="n">G_DONE</span><span class="o">=</span><span class="m">2'b11</span><span class="o">}</span> <span class="t">gray_state_e</span><span class="o">;</span>     <span class="c">// Gray</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="t">logic</span> <span class="o">[</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">{</span><span class="n">O_IDLE</span><span class="o">=</span><span class="m">3'b001</span><span class="o">,</span><span class="n">O_RUN</span><span class="o">=</span><span class="m">3'b010</span><span class="o">,</span><span class="n">O_DONE</span><span class="o">=</span><span class="m">3'b100</span><span class="o">}</span> <span class="t">onehot_state_e</span><span class="o">;</span>  <span class="c">// One-hot</span></code></pre></figure>
+
+<h4 id="safe-fsm">Safe FSM</h4>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always_comb</span> <span class="k">begin</span>
+  next_state <span class="o">=</span> <span class="n">S_IDLE</span><span class="o">;</span>               <span class="c">// default recovery</span>
+  <span class="k">unique</span> <span class="k">case</span> <span class="o">(</span>state<span class="o">)</span>
+    S_IDLE: next_state <span class="o">=</span> start <span class="o">?</span> <span class="n">S_RUN</span> <span class="o">:</span> <span class="n">S_IDLE</span><span class="o">;</span>
+    S_RUN:  next_state <span class="o">=</span> done  <span class="o">?</span> S_DONE: <span class="n">S_RUN</span><span class="o">;</span>
+    S_DONE: next_state <span class="o">=</span> <span class="n">S_IDLE</span><span class="o">;</span>
+    <span class="k">default</span><span class="o">:</span> next_state <span class="o">=</span> <span class="n">S_IDLE</span><span class="o">;</span>    <span class="c">// catches illegal/unreachable states</span>
+  <span class="k">endcase</span>
+<span class="k">end</span></code></pre></figure>
+
+<h2 id="46-reset-strategies">46. Reset Strategies</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Synchronous reset</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span> <span class="k">else</span> q <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span>
+
+<span class="c">// Asynchronous reset</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> q <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span> <span class="k">else</span> q <span class="o">&lt;</span><span class="o">=</span> d<span class="o">;</span>
+
+<span class="c">// Reset synchronizer (async assert, sync deassert)</span>
+<span class="t">logic</span> rst_meta<span class="o">,</span> rst_sync_n<span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n_async<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n_async<span class="o">)</span> <span class="o">{</span>rst_sync_n<span class="o">,</span> rst_meta<span class="o">}</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">2'b00</span><span class="o">;</span>
+  <span class="k">else</span>               <span class="o">{</span>rst_sync_n<span class="o">,</span> rst_meta<span class="o">}</span> <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>rst_meta<span class="o">,</span> <span class="m">1'b1</span><span class="o">}</span><span class="o">;</span>
+<span class="c">// Reset release is now synchronous to clk, eliminating recovery/removal timing issues</span></code></pre></figure>
+
+<h2 id="47-cdc-coding">47. CDC Coding</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Two-flop synchronizer</span>
+<span class="t">logic</span> sync1<span class="o">,</span> sync2<span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clkB<span class="o">)</span> <span class="k">begin</span>
+  sync1 <span class="o">&lt;</span><span class="o">=</span> async_sig<span class="o">;</span>
+  sync2 <span class="o">&lt;</span><span class="o">=</span> sync1<span class="o">;</span>
+<span class="k">end</span>
+
+<span class="c">// Pulse synchronizer (toggle + double-flop + edge detect)</span>
+<span class="t">logic</span> toggle_a<span class="o">,</span> sync_b1<span class="o">,</span> sync_b2<span class="o">,</span> sync_b3<span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clkA<span class="o">)</span> <span class="k">if</span> <span class="o">(</span>pulse_in<span class="o">)</span> toggle_a <span class="o">&lt;</span><span class="o">=</span> <span class="o">~</span>toggle_a<span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clkB<span class="o">)</span> <span class="o">{</span>sync_b3<span class="o">,</span> sync_b2<span class="o">,</span> sync_b1<span class="o">}</span> <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>sync_b2<span class="o">,</span> sync_b1<span class="o">,</span> toggle_a<span class="o">}</span><span class="o">;</span>
+<span class="t">wire</span> pulse_out <span class="o">=</span> sync_b2 <span class="o">^</span> sync_b3<span class="o">;</span>
+
+<span class="c">// Gray code pointer for CDC-safe counters</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> bin_ptr<span class="o">,</span> gray_ptr<span class="o">;</span>
+<span class="k">assign</span> gray_ptr <span class="o">=</span> bin_ptr <span class="o">^</span> <span class="o">(</span>bin_ptr <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Handshake (req/ack) across clock domains</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clkA<span class="o">)</span> <span class="k">if</span> <span class="o">(</span>start<span class="o">)</span> req <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">;</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>ack_sync<span class="o">)</span> req <span class="o">&lt;</span><span class="o">=</span> <span class="m">1'b0</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="48-fifos">48. FIFOs</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="o">[</span>AW:<span class="m">0</span><span class="o">]</span> wptr_bin<span class="o">,</span> rptr_bin<span class="o">;</span>
+<span class="t">logic</span> <span class="o">[</span>AW:<span class="m">0</span><span class="o">]</span> wptr_gray<span class="o">,</span> rptr_gray<span class="o">;</span>          <span class="c">// Gray pointers for safe CDC</span>
+
+<span class="k">assign</span> wptr_gray <span class="o">=</span> wptr_bin <span class="o">^</span> <span class="o">(</span>wptr_bin <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span><span class="o">;</span>   <span class="c">// Pointers</span>
+<span class="k">assign</span> rptr_gray <span class="o">=</span> rptr_bin <span class="o">^</span> <span class="o">(</span>rptr_bin <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span><span class="o">;</span>
+
+<span class="k">assign</span> full  <span class="o">=</span> <span class="o">(</span>wptr_gray <span class="o">=</span><span class="o">=</span> <span class="o">{</span><span class="o">~</span>rptr_gray_sync<span class="o">[</span>AW:<span class="n">AW</span><span class="o">-</span><span class="m">1</span><span class="o">]</span><span class="o">,</span> rptr_gray_sync<span class="o">[</span><span class="n">AW</span><span class="o">-</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">}</span><span class="o">)</span><span class="o">;</span>  <span class="c">// Full</span>
+<span class="k">assign</span> empty <span class="o">=</span> <span class="o">(</span>rptr_gray <span class="o">=</span><span class="o">=</span> wptr_gray_sync<span class="o">)</span><span class="o">;</span>                                       <span class="c">// Empty</span>
+
+<span class="k">assign</span> almost_full  <span class="o">=</span> <span class="o">(</span>fifo_count <span class="o">&gt;</span><span class="o">=</span> <span class="n">ALMOST_FULL_THRESH</span><span class="o">)</span><span class="o">;</span>    <span class="c">// Almost full</span>
+<span class="k">assign</span> almost_empty <span class="o">=</span> <span class="o">(</span>fifo_count <span class="o">&lt;</span><span class="o">=</span> <span class="n">ALMOST_EMPTY_THRESH</span><span class="o">)</span><span class="o">;</span>   <span class="c">// Almost empty</span></code></pre></figure>
+
+<h2 id="49-memories">49. Memories</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Single-port RAM</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> spram<span class="o">[</span><span class="m">256</span><span class="o">]</span><span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span>we<span class="o">)</span> spram<span class="o">[</span>addr<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata<span class="o">;</span>
+  <span class="k">else</span>    rdata <span class="o">&lt;</span><span class="o">=</span> spram<span class="o">[</span>addr<span class="o">]</span><span class="o">;</span>
+
+<span class="c">// Dual-port RAM</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> dpram<span class="o">[</span><span class="m">256</span><span class="o">]</span><span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">if</span> <span class="o">(</span>we_a<span class="o">)</span> dpram<span class="o">[</span>addr_a<span class="o">]</span> <span class="o">&lt;</span><span class="o">=</span> wdata_a<span class="o">;</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> rdata_b <span class="o">&lt;</span><span class="o">=</span> dpram<span class="o">[</span>addr_b<span class="o">]</span><span class="o">;</span>
+
+<span class="c">// ROM (initialized, read-only)</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rom<span class="o">[</span><span class="m">16</span><span class="o">]</span><span class="o">;</span>
+<span class="k">initial</span> <span class="b">$readmemh</span><span class="o">(</span><span class="s">"</span><span class="s">rom_init.hex</span><span class="s">"</span><span class="o">,</span> rom<span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> rdata_rom <span class="o">=</span> rom<span class="o">[</span>addr<span class="o">]</span><span class="o">;</span></code></pre></figure>
+
+<p><strong>Inference:</strong> synthesis tools infer BRAM when the array is unpacked, indexed with a registered address, and there's no combinational read-during-write conflict; adding extra logic in the read path (e.g., byte-enables done wrong) can break inference and fall back to LUTRAM or flops.</p>
+<h2 id="50-arithmetic-rtl">50. Arithmetic RTL</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="o">[</span><span class="m">8</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> sum<span class="o">;</span>           <span class="c">// Adder, extra bit avoids overflow</span>
+<span class="k">assign</span> sum <span class="o">=</span> a <span class="o">+</span> b<span class="o">;</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">15</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> product<span class="o">;</span>       <span class="c">// Multiplier (often maps to DSP block)</span>
+<span class="k">assign</span> product <span class="o">=</span> a8 <span class="o">*</span> b8<span class="o">;</span>
+
+<span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> quotient<span class="o">,</span> remainder<span class="o">;</span>  <span class="c">// Divider (rarely single-cycle in RTL; usually FSM-based)</span>
+<span class="k">assign</span> quotient  <span class="o">=</span> a8 <span class="o">/</span> b8<span class="o">;</span>
+<span class="k">assign</span> remainder <span class="o">=</span> a8 <span class="o">%</span> b8<span class="o">;</span>
+
+<span class="c">// DSP inference example: single-cycle MAC pattern maps to DSP48/DSP slice</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  acc <span class="o">&lt;</span><span class="o">=</span> acc <span class="o">+</span> <span class="o">(</span>a8 <span class="o">*</span> b8<span class="o">)</span><span class="o">;</span>
+
+<span class="c">// Saturation vs plain overflow</span>
+<span class="t">logic</span> <span class="t">signed</span> <span class="o">[</span><span class="m">8</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> wide_sum <span class="o">=</span> <span class="b">$signed</span><span class="o">(</span>a8<span class="o">)</span> <span class="o">+</span> <span class="b">$signed</span><span class="o">(</span>b8<span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> sat_sum <span class="o">=</span> <span class="o">(</span>wide_sum <span class="o">&gt;</span> <span class="m">127</span><span class="o">)</span> <span class="o">?</span> <span class="m">8'sd127</span> <span class="o">:</span>
+                  <span class="o">(</span>wide_sum <span class="o">&lt;</span> <span class="o">-</span><span class="m">128</span><span class="o">)</span> <span class="o">?</span> <span class="o">-</span><span class="m">8'sd128</span> <span class="o">:</span> wide_sum<span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="51-shift-registers">51. Shift Registers</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Serial shift register</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> shreg <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>shreg<span class="o">[</span><span class="m">6</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> serial_in<span class="o">}</span><span class="o">;</span>
+
+<span class="c">// Parallel load shift register</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span>load<span class="o">)</span> shreg <span class="o">&lt;</span><span class="o">=</span> data_in<span class="o">;</span>
+  <span class="k">else</span>      shreg <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>shreg<span class="o">[</span><span class="m">6</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> <span class="m">1'b0</span><span class="o">}</span><span class="o">;</span>
+
+<span class="c">// Rotate</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> shreg <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>shreg<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> shreg<span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">1</span><span class="o">]</span><span class="o">}</span><span class="o">;</span>
+
+<span class="c">// Barrel shifter (combinational, arbitrary shift amount in one step)</span>
+<span class="k">assign</span> barrel_out <span class="o">=</span> data <span class="o">&lt;</span><span class="o">&lt;</span> shift_amt<span class="o">;</span></code></pre></figure>
+
+<h2 id="52-counters">52. Counters</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>             <span class="c">// Up counter</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> cnt <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> cnt <span class="o">&lt;</span><span class="o">=</span> cnt <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span>               <span class="c">// Down counter</span>
+  <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span> cnt <span class="o">&lt;</span><span class="o">=</span> <span class="m">'1</span><span class="o">;</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span>en<span class="o">)</span> cnt <span class="o">&lt;</span><span class="o">=</span> cnt <span class="o">-</span> <span class="m">1'b1</span><span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>                                  <span class="c">// Gray counter</span>
+  gray_cnt <span class="o">&lt;</span><span class="o">=</span> <span class="o">(</span>bin_cnt<span class="o">+</span><span class="m">1</span><span class="o">)</span> <span class="o">^</span> <span class="o">(</span><span class="o">(</span>bin_cnt<span class="o">+</span><span class="m">1</span><span class="o">)</span> <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span><span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>                                    <span class="c">// Ring counter</span>
+  ring <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>ring<span class="o">[</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> ring<span class="o">[</span><span class="m">3</span><span class="o">]</span><span class="o">}</span><span class="o">;</span>
+
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>                                      <span class="c">// Johnson counter</span>
+  johnson <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>johnson<span class="o">[</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> <span class="o">~</span>johnson<span class="o">[</span><span class="m">3</span><span class="o">]</span><span class="o">}</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="53-priority-logic">53. Priority Logic</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Priority encoder</span>
+<span class="k">always_comb</span> <span class="k">begin</span>
+  grant <span class="o">=</span> <span class="m">'0</span><span class="o">;</span>
+  <span class="k">priority</span> <span class="k">casez</span> <span class="o">(</span>req<span class="o">)</span>
+    <span class="m">4'b???1</span><span class="o">:</span> grant <span class="o">=</span> <span class="m">4'b0001</span><span class="o">;</span>
+    <span class="m">4'b??10</span><span class="o">:</span> grant <span class="o">=</span> <span class="m">4'b0010</span><span class="o">;</span>
+    <span class="m">4'b?100</span><span class="o">:</span> grant <span class="o">=</span> <span class="m">4'b0100</span><span class="o">;</span>
+    <span class="m">4'b1000</span><span class="o">:</span> grant <span class="o">=</span> <span class="m">4'b1000</span><span class="o">;</span>
+  <span class="k">endcase</span>
+<span class="k">end</span>
+
+<span class="c">// Arbiter (fixed priority)</span>
+<span class="k">assign</span> grant <span class="o">=</span> req <span class="o">&amp;</span> <span class="o">(</span><span class="o">~</span>req <span class="o">+</span> <span class="m">1'b1</span><span class="o">)</span><span class="o">;</span>   <span class="c">// isolates lowest-priority set bit</span>
+
+<span class="c">// Round-robin arbiter (rotating priority mask)</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  <span class="k">if</span> <span class="o">(</span>grant <span class="o">!</span><span class="o">=</span> <span class="m">'0</span><span class="o">)</span> last_grant <span class="o">&lt;</span><span class="o">=</span> grant<span class="o">;</span>
+<span class="k">assign</span> masked_req  <span class="o">=</span> req <span class="o">&amp;</span> <span class="o">~</span><span class="o">(</span><span class="o">(</span>last_grant <span class="o">&lt;</span><span class="o">&lt;</span> <span class="m">1</span><span class="o">)</span> <span class="o">-</span> <span class="m">1'b1</span><span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> grant_final <span class="o">=</span> <span class="o">(</span>masked_req <span class="o">!</span><span class="o">=</span> <span class="m">0</span><span class="o">)</span> <span class="o">?</span> <span class="o">(</span>masked_req <span class="o">&amp;</span> <span class="o">-</span>masked_req<span class="o">)</span> <span class="o">:</span> <span class="o">(</span>req <span class="o">&amp;</span> <span class="o">-</span>req<span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="54-case-statements">54. Case Statements</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">case</span> <span class="o">(</span>sel<span class="o">)</span>                          <span class="c">// case — exact match, X/Z must match exactly</span>
+  <span class="m">2'b00</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+  <span class="m">2'b01</span><span class="o">:</span> y <span class="o">=</span> b<span class="o">;</span>
+  <span class="k">default</span><span class="o">:</span> y <span class="o">=</span> <span class="m">'0</span><span class="o">;</span>
+<span class="k">endcase</span>
+
+<span class="k">casez</span> <span class="o">(</span>sel<span class="o">)</span>                          <span class="c">// casez — treats Z (and ?) as don't-care</span>
+  <span class="m">4'b1???</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+  <span class="m">4'b01??</span><span class="o">:</span> y <span class="o">=</span> b<span class="o">;</span>
+<span class="k">endcase</span>
+
+<span class="k">casex</span> <span class="o">(</span>sel<span class="o">)</span>                           <span class="c">// casex — treats X and Z as don't-care (riskier)</span>
+  <span class="m">4'b1xxx</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+<span class="k">endcase</span>
+
+<span class="k">unique</span> <span class="k">case</span> <span class="o">(</span>sel<span class="o">)</span>                      <span class="c">// unique — tool checks exactly one branch matches</span>
+  <span class="m">2'b00</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+  <span class="m">2'b01</span><span class="o">:</span> y <span class="o">=</span> b<span class="o">;</span>
+<span class="k">endcase</span>
+
+<span class="k">priority</span> <span class="k">case</span> <span class="o">(</span>sel<span class="o">)</span>                     <span class="c">// priority — tool checks at least one matches,</span>
+  <span class="m">2'b00</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>                            <span class="c">// evaluated in priority order</span>
+  <span class="m">2'b01</span><span class="o">:</span> y <span class="o">=</span> b<span class="o">;</span>
+<span class="k">endcase</span>
+
+<span class="k">unique0</span> <span class="k">case</span> <span class="o">(</span>sel<span class="o">)</span>                        <span class="c">// unique0 — like unique, but zero matches is legal</span>
+  <span class="m">2'b00</span><span class="o">:</span> y <span class="o">=</span> a<span class="o">;</span>
+<span class="k">endcase</span></code></pre></figure>
+
+<p><strong>Synthesis implications:</strong> <code><span class="k">casex</span></code> can silently treat unknown/uninitialized X values as don't-care during simulation, hiding bugs that later show up as X-optimism mismatches in synthesis; <code><span class="k">unique</span></code>/<code><span class="k">priority</span></code> add tool-checked assertions against latch inference and overlapping-case bugs.</p>
+<h2 id="55-loops">55. Loops</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">for</span> <span class="o">(</span><span class="t">int</span> i <span class="o">=</span> <span class="m">0</span><span class="o">;</span> i <span class="o">&lt;</span> <span class="m">8</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">)</span> parity <span class="o">^</span><span class="o">=</span> data<span class="o">[</span>i<span class="o">]</span><span class="o">;</span>      <span class="c">// for</span>
+
+<span class="t">int</span> i <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+<span class="k">while</span> <span class="o">(</span>i <span class="o">&lt;</span> <span class="m">8</span><span class="o">)</span> <span class="k">begin</span> parity <span class="o">^</span><span class="o">=</span> data<span class="o">[</span>i<span class="o">]</span><span class="o">;</span> i<span class="o">+</span><span class="o">+</span><span class="o">;</span> <span class="k">end</span>       <span class="c">// while</span>
+
+<span class="k">repeat</span> <span class="o">(</span><span class="m">8</span><span class="o">)</span> <span class="k">begin</span> parity <span class="o">^</span><span class="o">=</span> data<span class="o">[</span>cnt<span class="o">]</span><span class="o">;</span> cnt<span class="o">+</span><span class="o">+</span><span class="o">;</span> <span class="k">end</span>        <span class="c">// repeat</span>
+
+<span class="k">initial</span> <span class="k">forever</span> <span class="o">#</span><span class="m">5</span> clk <span class="o">=</span> <span class="o">~</span>clk<span class="o">;</span>                            <span class="c">// forever</span>
+
+<span class="t">int</span> j <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+<span class="k">do</span> <span class="k">begin</span> parity <span class="o">^</span><span class="o">=</span> data<span class="o">[</span>j<span class="o">]</span><span class="o">;</span> j<span class="o">+</span><span class="o">+</span><span class="o">;</span> <span class="k">end</span> <span class="k">while</span> <span class="o">(</span>j <span class="o">&lt;</span> <span class="m">8</span><span class="o">)</span><span class="o">;</span>         <span class="c">// do while</span>
+
+<span class="k">foreach</span> <span class="o">(</span>data<span class="o">[</span>k<span class="o">]</span><span class="o">)</span> parity <span class="o">^</span><span class="o">=</span> data<span class="o">[</span>k<span class="o">]</span><span class="o">;</span>                          <span class="c">// foreach</span></code></pre></figure>
+
+<h2 id="56-timing-controls">56. Timing Controls</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span><span class="o">;</span>              <span class="c">// @ — wait for event</span>
+<span class="k">wait</span> <span class="o">(</span>ready <span class="o">=</span><span class="o">=</span> <span class="m">1'b1</span><span class="o">)</span><span class="o">;</span>         <span class="c">// wait — wait for level condition</span>
+<span class="k">repeat</span> <span class="o">(</span><span class="m">4</span><span class="o">)</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span><span class="o">;</span>     <span class="c">// repeat — wait N clock edges</span>
+<span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="o">;</span>      <span class="c">// posedge</span>
+<span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">negedge</span> clk<span class="o">)</span> <span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="o">;</span>       <span class="c">// negedge</span>
+<span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk <span class="k">iff</span> en<span class="o">)</span> <span class="o">.</span><span class="o">.</span><span class="o">.</span><span class="o">;</span> <span class="c">// iff — conditional/qualified clocking</span></code></pre></figure>
+
+<h2 id="57-assignment-patterns">57. Assignment Patterns</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="o">[</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> bytes<span class="o">;</span>
+<span class="k">assign</span> bytes <span class="o">=</span> <span class="o">'</span><span class="o">{</span><span class="k">default</span><span class="o">:</span> <span class="m">8'h00</span><span class="o">}</span><span class="o">;</span>                 <span class="c">// default</span>
+<span class="k">assign</span> bytes <span class="o">=</span> <span class="o">'</span><span class="o">{</span><span class="m">0</span><span class="o">:</span><span class="m">8'hAA</span><span class="o">,</span> <span class="m">1</span><span class="o">:</span><span class="m">8'hBB</span><span class="o">,</span> <span class="k">default</span><span class="o">:</span><span class="m">8'h00</span><span class="o">}</span><span class="o">;</span> <span class="c">// named assignment</span>
+<span class="t">logic</span> <span class="o">[</span><span class="m">3</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> rep <span class="o">=</span> <span class="o">'</span><span class="o">{</span><span class="m">4</span><span class="o">{</span><span class="m">1'b1</span><span class="o">}</span><span class="o">}</span><span class="o">;</span>                       <span class="c">// Replication in assignment pattern</span></code></pre></figure>
+
+<h2 id="58-signed-arithmetic">58. Signed Arithmetic</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="t">signed</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>  a <span class="o">=</span> <span class="o">-</span><span class="m">8'sd5</span><span class="o">;</span>
+<span class="t">logic</span> <span class="t">signed</span> <span class="o">[</span><span class="m">15</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> ext <span class="o">=</span> <span class="o">{</span><span class="o">{</span><span class="m">8</span><span class="o">{</span>a<span class="o">[</span><span class="m">7</span><span class="o">]</span><span class="o">}</span><span class="o">}</span><span class="o">,</span> a<span class="o">}</span><span class="o">;</span>    <span class="c">// Extension (sign extension)</span>
+
+<span class="t">int</span>   si <span class="o">=</span> <span class="t">signed</span><span class="o">'</span><span class="o">(</span>unsigned_val<span class="o">)</span><span class="o">;</span>              <span class="c">// Casting</span>
+<span class="t">logic</span> <span class="t">signed</span> <span class="o">[</span><span class="m">8</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> sum9 <span class="o">=</span> <span class="b">$signed</span><span class="o">(</span>a<span class="o">)</span> <span class="o">+</span> <span class="b">$signed</span><span class="o">(</span>b<span class="o">)</span><span class="o">;</span>  <span class="c">// Overflow avoided with extra bit</span>
+<span class="t">logic</span> <span class="t">signed</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span>  ashr <span class="o">=</span> a <span class="o">&gt;</span><span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">;</span>              <span class="c">// Arithmetic shift (sign-preserving)</span></code></pre></figure>
+
+<h2 id="60-bit-manipulation">60. Bit Manipulation</h2>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">logic</span> <span class="o">[</span><span class="m">7</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> masked <span class="o">=</span> data <span class="o">&amp;</span> <span class="m">8'h0F</span><span class="o">;</span>                 <span class="c">// Masking</span>
+
+<span class="t">logic</span> parity_bit<span class="o">;</span>
+<span class="k">assign</span> parity_bit <span class="o">=</span> <span class="o">^</span>data<span class="o">;</span>                          <span class="c">// Reduction (XOR reduce for parity)</span>
+
+<span class="k">function</span> <span class="k">automatic</span> <span class="t">int</span> <span class="f">popcount</span><span class="o">(</span><span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> v<span class="o">)</span><span class="o">;</span>     <span class="c">// Population count</span>
+  popcount <span class="o">=</span> <span class="m">0</span><span class="o">;</span>
+  <span class="k">foreach</span> <span class="o">(</span>v<span class="o">[</span>i<span class="o">]</span><span class="o">)</span> popcount <span class="o">+</span><span class="o">=</span> v<span class="o">[</span>i<span class="o">]</span><span class="o">;</span>
+<span class="k">endfunction</span>
+
+<span class="k">function</span> <span class="k">automatic</span> <span class="t">int</span> <span class="f">lead_zero</span><span class="o">(</span><span class="t">logic</span> <span class="o">[</span><span class="m">31</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> v<span class="o">)</span><span class="o">;</span>      <span class="c">// Leading zero detection</span>
+  <span class="k">for</span> <span class="o">(</span><span class="t">int</span> i <span class="o">=</span> <span class="m">31</span><span class="o">;</span> i <span class="o">&gt;</span><span class="o">=</span> <span class="m">0</span><span class="o">;</span> i<span class="o">-</span><span class="o">-</span><span class="o">)</span>
+    <span class="k">if</span> <span class="o">(</span>v<span class="o">[</span>i<span class="o">]</span><span class="o">)</span> <span class="k">return</span> <span class="m">31</span> <span class="o">-</span> i<span class="o">;</span>
+  <span class="k">return</span> <span class="m">32</span><span class="o">;</span>
+<span class="k">endfunction</span>
+
+<span class="c">// CRC concept — LFSR-style shift with polynomial XOR feedback</span>
+<span class="k">always_ff</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span>
+  crc <span class="o">&lt;</span><span class="o">=</span> <span class="o">{</span>crc<span class="o">[</span><span class="m">6</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">,</span> <span class="m">1'b0</span><span class="o">}</span> <span class="o">^</span> <span class="o">(</span>crc<span class="o">[</span><span class="m">7</span><span class="o">]</span> <span class="o">?</span> <span class="n">POLY</span> <span class="o">:</span> <span class="m">8'h00</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/modules/sorting/sorting-algorithm.html"><small>Previous</small>Sorting Algorithms Reference (FPGA-Oriented)</a><a class="next" href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html"><small>Next</small>Writing Stylish SystemVerilog in Interviews</a></nav>
+  </main>
+  </div>
+</body>
+</html>

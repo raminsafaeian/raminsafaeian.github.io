@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RTL FIFO Implementation Strategies and Timing Closure: SystemVerilog learning notes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learning/learning.css">
+  <script src="/learning/learning.js" defer></script>
+  <title>RTL FIFO Implementation Strategies and Timing Closure · Learning · Ramin Safaeian</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+          <details class="submenu">
+            <summary>Learning <span aria-hidden="true">+</span></summary>
+            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
+            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
+          </details>
+          <details class="submenu">
+            <summary>Spec <span aria-hidden="true">+</span></summary>
+            <details class="submenu">
+              <summary>Ethernet <span aria-hidden="true">+</span></summary>
+              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
+            </details>
+          </details>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="learn">
+  <details class="side" open><summary>SystemVerilog contents</summary><nav aria-label="SystemVerilog pages"><a class="root" href="/learning/systemverilog/">SystemVerilog</a><ul><li><a href="/learning/systemverilog/00-summary-tables.html">SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>Language</summary><a class="all" href="/learning/systemverilog/language/">Overview</a><ul><li><a href="/learning/systemverilog/language/class-pure-virtual-function.html">Class pure virtual function</a></li><li><a href="/learning/systemverilog/language/class-variable-scope.html">Class variable scope</a></li><li><a href="/learning/systemverilog/language/cross-coverage.html">Cross coverage</a></li><li><a href="/learning/systemverilog/language/events-waits.html">Events waits</a></li><li><a href="/learning/systemverilog/language/full-options-coverage-constraints.html">Full options coverage constraints</a></li><li><a href="/learning/systemverilog/language/randomize-function.html">Randomize function</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/learning/systemverilog/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/learning/systemverilog/modules/adder/">Overview</a><ul><li><a href="/learning/systemverilog/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details open><summary>FIFO</summary><a class="all" href="/learning/systemverilog/modules/fifo/">Overview</a><ul><li><a href="/learning/systemverilog/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/learning/systemverilog/modules/fifo/fifo-types.html" aria-current="page">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/learning/systemverilog/modules/sorting/">Overview</a><ul><li><a href="/learning/systemverilog/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details><summary>SystemVerilog</summary><a class="all" href="/learning/systemverilog/modules/systemverilog/">Overview</a><ul><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-examples.html">SystemVerilog Quick Reference</a></li><li><a href="/learning/systemverilog/modules/systemverilog/system-verilog-style-guide.html">Writing Stylish SystemVerilog in Interviews</a></li></ul></details></li></ul></details></li><li><details><summary>Teach with Example</summary><a class="all" href="/learning/systemverilog/teach-with-example/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/00-course-overview.html">00 SystemVerilog by Example: Course Overview</a></li><li><a href="/learning/systemverilog/teach-with-example/00-summary-tables.html">00 SystemVerilog Summary Tables: Synthesis vs Simulation</a></li><li><details><summary>01 Fundamentals</summary><a class="all" href="/learning/systemverilog/teach-with-example/01-fundamentals/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/01-hello-basics.html">01 Hello World and the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/02-data-types.html">02 Data Types: 2-state, 4-state, Signed and Unsigned</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/03-operators.html">03 Operators</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/04-packed-unpacked-arrays.html">04 Packed and Unpacked Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/05-dynamic-arrays.html">05 Dynamic Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/06-queues.html">06 Queues</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/07-associative-arrays.html">07 Associative Arrays</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/08-array-methods.html">08 Array Methods</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/09-strings.html">09 Strings</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/10-enums.html">10 Enumerated Types</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/11-struct-union-typedef.html">11 Structures, Unions and typedef</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/12-procedural-control.html">12 Procedural Control Flow</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions.html">13 Tasks and Functions</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/13-tasks-functions-part2.html">13 Example 13 (part 2): Tasks and Functions - Lifetime and Advanced Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/14-lifetime-static-automatic.html">14 Variable Lifetime: static vs automatic</a></li><li><a href="/learning/systemverilog/teach-with-example/01-fundamentals/15-timing-events.html">15 Timing Controls, Triggers and Events</a></li></ul></details></li><li><details><summary>02 Concurrency &amp; Structures</summary><a class="all" href="/learning/systemverilog/teach-with-example/02-concurrency-structures/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/16-fork-join.html">16 Parallel Processes: fork / join</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/17-mailbox-semaphore.html">17 Inter-process Communication: mailbox and semaphore</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/18-packages.html">18 Packages and Scope</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/19-interfaces-modports.html">19 Interfaces and Modports</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/20-clocking-blocks-program.html">20 Clocking Blocks and Program Blocks</a></li><li><a href="/learning/systemverilog/teach-with-example/02-concurrency-structures/37-process-control.html">37 Fine-grained Process Control and final Blocks</a></li></ul></details></li><li><details><summary>03 OOP</summary><a class="all" href="/learning/systemverilog/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/03-oop/21-class-basics.html">21 Classes: the Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/22-inheritance-polymorphism.html">22 Inheritance and Polymorphism</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/23-abstract-static-cast.html">23 Abstract Classes, Static Members and $cast</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/24-copy-shallow-deep.html">24 Copying Objects: Handle, Shallow and Deep Copy</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/25-parameterized-classes.html">25 Parameterized Classes</a></li><li><a href="/learning/systemverilog/teach-with-example/03-oop/36-interface-classes.html">36 Interface Classes</a></li></ul></details></li><li><details><summary>04 Utilities</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-utilities/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-utilities/32-system-tasks-file-io.html">32 System Tasks, File I/O and Command-line Arguments</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/33-macros-directives.html">33 Macros and Compiler Directives</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/34-parameters-generate.html">34 Parameters and Generate Constructs</a></li><li><a href="/learning/systemverilog/teach-with-example/04-utilities/35-dpi-c.html">35 DPI-C: Calling C from SystemVerilog</a></li></ul></details></li><li><details><summary>04 Verification</summary><a class="all" href="/learning/systemverilog/teach-with-example/04-verification/">Overview</a><ul><li><a href="/learning/systemverilog/teach-with-example/04-verification/26-randomization-basics.html">26 Randomization Basics</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/27-constraints-advanced.html">27 Advanced Constraints</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/28-functional-coverage.html">28 Functional Coverage</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/29-immediate-assertions.html">29 Immediate Assertions</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/30-concurrent-assertions.html">30 Concurrent Assertions (SVA)</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/31-virtual-interface-testbench.html">31 Virtual Interfaces and a Layered Testbench</a></li><li><a href="/learning/systemverilog/teach-with-example/04-verification/38-bind-checker.html">38 bind and let: Attaching Checkers to a Design</a></li></ul></details></li><li><a href="/learning/systemverilog/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/learning/systemverilog/modules/fifo/">FIFO</a> <span aria-hidden="true">/</span> <span aria-current="page">RTL FIFO Implementation Strategies and Timing Closure</span></nav>
+    <h1>RTL FIFO Implementation Strategies and Timing Closure</h1>
+<article>
+
+<p>This document summarizes the main FIFO implementation architectures for ASIC-oriented RTL design, with emphasis on the trade-offs that affect timing closure, latency, area, power, and clock-domain crossing.</p>
+<h2 id="1-clock-domain-relationship">1. Clock Domain Relationship</h2>
+<h3 id="1-1-synchronous-fifo">1.1 Synchronous FIFO</h3>
+<ul>
+<li>Binary pointers and direct pointer comparison can be used.</li>
+<li>No CDC synchronization</li>
+</ul>
+<h3 id="1-2-asynchronous-fifo">1.2 Asynchronous FIFO</h3>
+<ul>
+<li>Independent write and read pointers</li>
+<li>Pointers are converted to Gray code before CDC</li>
+<li>Two or more flip-flop stages for cross pointer synchronization.</li>
+</ul>
+<h3 id="1-3-mesochronous-or-rational-ratio-fifo">1.3 Mesochronous or Rational-Ratio FIFO</h3>
+<ul>
+<li>same frequency with an unknown phase or an integer frequency ratio.</li>
+<li>potentially provide lower latency than a fully asynchronous FIFO</li>
+</ul>
+<h2 id="2-storage-architecture">2. Storage Architecture</h2>
+<h3 id="2-1-flip-flop-array">2.1 Flip-Flop Array</h3>
+<p>Data is stored directly in registers.</p>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>zero-cycle combinational reads.</li>
+<li>Convenient for shallow FWFT FIFOs.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Area and power increase rapidly with depth and width.</li>
+<li>Read muxing becomes expensive as depth increases.</li>
+<li>Large mux trees and fanout can become timing bottlenecks.</li>
+</ul>
+<h3 id="2-2-single-port-sram">2.2 Single-Port SRAM</h3>
+<p>A single memory port must be shared between reads and writes.</p>
+<h3 id="2-3-dual-port-or-two-port-sram">2.3 Dual-Port or Two-Port SRAM</h3>
+<h3 id="2-5-shift-register-fifo">2.5 Shift-Register FIFO</h3>
+<h2 id="3-pointer-and-occupancy-representation">3. Pointer and Occupancy Representation</h2>
+<h3 id="3-1-binary-pointers">3.1 Binary Pointers</h3>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span>wr_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>full<span class="o">)</span>
+        wr_ptr <span class="o">&lt;</span><span class="o">=</span> wr_ptr <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span>
+
+    <span class="k">if</span> <span class="o">(</span>rd_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>empty<span class="o">)</span>
+        rd_ptr <span class="o">&lt;</span><span class="o">=</span> rd_ptr <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<h3 id="3-2-gray-code-pointers">3.2 Gray-Code Pointers</h3>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">wire</span> <span class="o">[</span>ADDR_WIDTH:<span class="m">0</span><span class="o">]</span> wr_ptr_gray <span class="o">=</span>
+    <span class="o">(</span>wr_ptr_bin <span class="o">&gt;</span><span class="o">&gt;</span> <span class="m">1</span><span class="o">)</span> <span class="o">^</span> wr_ptr_bin<span class="o">;</span></code></pre></figure>
+
+<h3 id="3-3-one-hot-or-johnson-counters">3.3 One-Hot or Johnson Counters</h3>
+<h3 id="3-4-occupancy-counter">3.4 Occupancy Counter</h3>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">case</span> <span class="o">(</span><span class="o">{</span>wr_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>full<span class="o">,</span> rd_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>empty<span class="o">}</span><span class="o">)</span>
+        <span class="m">2'b10</span><span class="o">:</span> count <span class="o">&lt;</span><span class="o">=</span> count <span class="o">+</span> <span class="m">1'b1</span><span class="o">;</span>
+        <span class="m">2'b01</span><span class="o">:</span> count <span class="o">&lt;</span><span class="o">=</span> count <span class="o">-</span> <span class="m">1'b1</span><span class="o">;</span>
+        <span class="k">default</span><span class="o">:</span> count <span class="o">&lt;</span><span class="o">=</span> count<span class="o">;</span>
+    <span class="k">endcase</span>
+<span class="k">end</span>
+
+<span class="k">assign</span> almost_full  <span class="o">=</span> <span class="o">(</span>count <span class="o">&gt;</span><span class="o">=</span> <span class="n">AF_THRESHOLD</span><span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> almost_empty <span class="o">=</span> <span class="o">(</span>count <span class="o">&lt;</span><span class="o">=</span> <span class="n">AE_THRESHOLD</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h2 id="4-output-timing-behavior">4. Output Timing Behavior</h2>
+<h3 id="4-1-standard-fifo">4.1 Standard FIFO</h3>
+<p>SRAM one or more read latency LUT and registers zero read latency</p>
+<h3 id="4-2-first-word-fall-through-fwft-show-ahead">4.2 First-Word-Fall-Through (FWFT) / Show-Ahead</h3>
+<p>For SRAM-based FIFOs, FWFT often requires bypass logic:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> bypass <span class="o">=</span> wr_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>wr_ptr <span class="o">=</span><span class="o">=</span> rd_ptr<span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> empty<span class="o">;</span>
+<span class="k">assign</span> dout   <span class="o">=</span> bypass <span class="o">?</span> din <span class="o">:</span> ram_dout<span class="o">;</span></code></pre></figure>
+
+<h3 id="4-3-registered-fwft">4.3 Registered FWFT</h3>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    bypass_r <span class="o">&lt;</span><span class="o">=</span> wr_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">(</span>wr_ptr <span class="o">=</span><span class="o">=</span> rd_ptr<span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span> empty<span class="o">;</span>
+    din_r    <span class="o">&lt;</span><span class="o">=</span> din<span class="o">;</span>
+<span class="k">end</span>
+
+<span class="k">assign</span> dout <span class="o">=</span> bypass_r <span class="o">?</span> din_r <span class="o">:</span> ram_dout<span class="o">;</span></code></pre></figure>
+
+<h2 id="5-full-and-empty-flag-generation">5. Full and Empty Flag Generation</h2>
+<p>The most timing-sensitive part of a high-frequency FIFO.</p>
+<h3 id="5-1-direct-pointer-comparison">5.1 Direct Pointer Comparison</h3>
+<p>For a synchronous FIFO:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> empty <span class="o">=</span> <span class="o">(</span>wr_ptr <span class="o">=</span><span class="o">=</span> rd_ptr<span class="o">)</span><span class="o">;</span>
+
+<span class="k">assign</span> full <span class="o">=</span>
+    <span class="o">(</span>wr_ptr<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span> <span class="o">!</span><span class="o">=</span> rd_ptr<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span><span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span>
+    <span class="o">(</span>wr_ptr<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span> rd_ptr<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<h3 id="5-2-look-ahead-or-speculative-flags">5.2 Look-Ahead or Speculative Flags</h3>
+<p>calculate the next state in advance and register the resulting flags.</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="t">wire</span> <span class="o">[</span>ADDR_WIDTH:<span class="m">0</span><span class="o">]</span> wr_ptr_next <span class="o">=</span> wr_ptr <span class="o">+</span> wr_en<span class="o">;</span>
+<span class="t">wire</span> <span class="o">[</span>ADDR_WIDTH:<span class="m">0</span><span class="o">]</span> rd_ptr_next <span class="o">=</span> rd_ptr <span class="o">+</span> rd_en<span class="o">;</span>
+
+<span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> clk<span class="o">)</span> <span class="k">begin</span>
+    empty_r <span class="o">&lt;</span><span class="o">=</span> <span class="o">(</span>wr_ptr_next <span class="o">=</span><span class="o">=</span> rd_ptr_next<span class="o">)</span><span class="o">;</span>
+
+    full_r <span class="o">&lt;</span><span class="o">=</span>
+        <span class="o">(</span>wr_ptr_next<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span> <span class="o">!</span><span class="o">=</span> rd_ptr_next<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span><span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span>
+        <span class="o">(</span>wr_ptr_next<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span>
+         rd_ptr_next<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<p>In practice, the implementation should calculate the next pointers using the <strong>accepted</strong> read and write operations, for example <code>wr_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>full</code> and <code>rd_en <span class="o">&amp;</span><span class="o">&amp;</span> <span class="o">!</span>empty</code>, rather than raw enables.</p>
+<h3 id="5-3-programmable-almost-full-and-almost-empty">5.3 Programmable Almost-Full and Almost-Empty</h3>
+<p>These are most naturally generated using an occupancy count:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> almost_full  <span class="o">=</span> <span class="o">(</span>count <span class="o">&gt;</span><span class="o">=</span> <span class="n">AF_THRESHOLD</span><span class="o">)</span><span class="o">;</span>
+<span class="k">assign</span> almost_empty <span class="o">=</span> <span class="o">(</span>count <span class="o">&lt;</span><span class="o">=</span> <span class="n">AE_THRESHOLD</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<p>This is often simpler than reconstructing occupancy from wrapped pointers.</p>
+<h2 id="6-asynchronous-fifo-cdc-architecture">6. Asynchronous FIFO CDC Architecture</h2>
+<p>The standard asynchronous FIFO architecture consists of:</p>
+<ol type="1">
+<li>A binary write pointer in the write domain.</li>
+<li>A Gray-coded write pointer synchronized into the read domain.</li>
+<li>A binary read pointer in the read domain.</li>
+<li>A Gray-coded read pointer synchronized into the write domain.</li>
+<li>Local binary pointers used for memory addressing.</li>
+<li>Gray-pointer comparison used for empty/full detection.</li>
+</ol>
+<h3 id="pointer-synchronization">Pointer Synchronization</h3>
+<p>Example synchronization of the write pointer into the read clock domain:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">always</span> <span class="o">@</span><span class="o">(</span><span class="k">posedge</span> rd_clk <span class="k">or</span> <span class="k">negedge</span> rst_n<span class="o">)</span> <span class="k">begin</span>
+    <span class="k">if</span> <span class="o">(</span><span class="o">!</span>rst_n<span class="o">)</span>
+        <span class="o">{</span>wr_ptr_gray_rd2<span class="o">,</span> wr_ptr_gray_rd1<span class="o">}</span> <span class="o">&lt;</span><span class="o">=</span> <span class="m">'0</span><span class="o">;</span>
+    <span class="k">else</span>
+        <span class="o">{</span>wr_ptr_gray_rd2<span class="o">,</span> wr_ptr_gray_rd1<span class="o">}</span> <span class="o">&lt;</span><span class="o">=</span>
+            <span class="o">{</span>wr_ptr_gray_rd1<span class="o">,</span> wr_ptr_gray<span class="o">}</span><span class="o">;</span>
+<span class="k">end</span></code></pre></figure>
+
+<p>Two synchronizer stages are commonly used as a baseline. Additional stages can improve MTBF but increase the delay before the receiving domain observes pointer movement.</p>
+<h3 id="gray-domain-empty-detection">Gray-Domain Empty Detection</h3>
+<p>Empty can be determined directly using Gray-coded pointers:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> empty <span class="o">=</span>
+    <span class="o">(</span>rd_ptr_gray <span class="o">=</span><span class="o">=</span> wr_ptr_gray_rd2<span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<p>This avoids placing Gray-to-binary conversion in the flag path.</p>
+<h3 id="gray-domain-full-detection">Gray-Domain Full Detection</h3>
+<p>The standard Gray-code full condition uses the synchronized read pointer with its upper wrap bits inverted:</p>
+<figure class="code"><figcaption><span>SystemVerilog</span><button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0"><code><span class="k">assign</span> full <span class="o">=</span>
+    <span class="o">(</span>wr_ptr_gray<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span>   <span class="o">!</span><span class="o">=</span> rd_ptr_gray_wr2<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">]</span><span class="o">)</span>   <span class="o">&amp;</span><span class="o">&amp;</span>
+    <span class="o">(</span>wr_ptr_gray<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">]</span> <span class="o">!</span><span class="o">=</span> rd_ptr_gray_wr2<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">1</span><span class="o">]</span><span class="o">)</span> <span class="o">&amp;</span><span class="o">&amp;</span>
+    <span class="o">(</span>wr_ptr_gray<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span> <span class="o">=</span><span class="o">=</span>
+     rd_ptr_gray_wr2<span class="o">[</span><span class="n">ADDR_WIDTH</span><span class="o">-</span><span class="m">2</span><span class="o">:</span><span class="m">0</span><span class="o">]</span><span class="o">)</span><span class="o">;</span></code></pre></figure>
+
+<p>In a complete implementation, the comparison is normally performed against the <strong>next Gray-coded write pointer</strong> to generate a predictive full flag.</p>
+<p>This technique allows full detection without converting synchronized Gray pointers back to binary.</p>
+<h2 id="7-alternatives-to-a-conventional-circular-fifo">7. Alternatives to a Conventional Circular FIFO</h2>
+<h3 id="7-1-elastic-or-bubble-pipeline">7.1 Elastic or Bubble Pipeline</h3>
+<p>Each pipeline stage carries data and a valid state.</p>
+<p>Stages advance depending on downstream availability.</p>
+<p>This architecture is well suited to regular NoC and systolic pipelines</p>
+<h2 id="9-recommended-design-approach">9. Recommended Design Approach</h2>
+<p>For a high-performance FIFO, the architecture should generally be selected in this order:</p>
+<ol type="1">
+<li><p><strong>Determine the clock relationship.</strong></p>
+<ul>
+<li>Same clock → synchronous FIFO.</li>
+<li>Independent clocks → asynchronous FIFO.</li>
+</ul></li>
+<li><p><strong>Select the storage implementation based on depth and throughput.</strong></p>
+<ul>
+<li>Shallow → registers or LUTRAM.</li>
+<li>Deep → SRAM.</li>
+<li>Minimal elasticity → skid buffer.</li>
+</ul></li>
+<li><p><strong>Choose output semantics.</strong></p>
+<ul>
+<li>Standard registered read for maximum timing margin.</li>
+<li>FWFT only when its latency benefit is required.</li>
+</ul></li>
+<li><p><strong>Optimize flag generation independently from the data path.</strong></p>
+<ul>
+<li>Use predictive next-state calculations.</li>
+<li>Register flags when required.</li>
+<li>Use Gray-domain comparison for asynchronous FIFOs.</li>
+</ul></li>
+</ol>
+</article>
+<nav class="pager" aria-label="Previous and next"><a class="prev" href="/learning/systemverilog/modules/fifo/async-sync-fifo.html"><small>Previous</small>Async / Sync FIFO</a><a class="next" href="/learning/systemverilog/modules/fifo/multi-port-ram-summary.html"><small>Next</small>FPGA Multi-Port RAM Implementation Summary</a></nav>
+  </main>
+  </div>
+</body>
+</html>
