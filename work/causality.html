@@ -24,12 +24,37 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scr
 </style>
 </head>
 <body>
+<div id="site-top">
+<template shadowrootmode="open">
+<link rel="stylesheet" href="/styles.css">
+<style>
+* { box-sizing: border-box; }
+:host { --paper: #f3f0e8; --ink: #171713; --line: rgba(23, 23, 19, .18); --lime: #d4ff38; display: flow-root; position: relative; z-index: 100; color: #171713; background: #f3f0e8; font: 16px/normal Arial, Helvetica, sans-serif; }
+@media print { :host { display: none; } }
+</style>
+<header class="site-header">
+    <a class="brand" href="/">Home</a>
+    <div class="menus">
+      <details class="work-menu" name="site-menu">
+        <summary>Content <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="Content">
+          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+      <details class="work-menu" name="site-menu">
+        <summary>About me <span aria-hidden="true">+</span></summary>
+        <nav class="menu-panel" aria-label="About me">
+          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+</template>
+</div>
 
 <style>
 header{background:var(--ink);color:var(--bg)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:48px;padding-bottom:48px}
-.home-link{display:inline-block;margin:0 0 16px;color:inherit;text-decoration:none;font-size:14px;font-weight:500;opacity:.8}
-.home-link:hover,.home-link:focus-visible{opacity:1;text-decoration:underline}
 header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.35em}
 .meta{opacity:.75;font-size:15px;margin-bottom:22px}
 .lede{font-size:18px;opacity:.92}
@@ -44,7 +69,6 @@ header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.35em}
 <header>
 <div class="wrap">
 <div>
-<a class="home-link" href="/">← Ramin Safaeian</a>
 <h1>Fast causal orientation learning in directed acyclic graphs</h1>
 <div class="meta">Ramin Safaeian · Saber Salehkaleybar · Mahmoud Tabandeh<br>International Journal of Approximate Reasoning, vol. 153 (2023), pp. 49–86</div>
 <p class="lede">Many causal discovery tasks keep re-running Meek rules to work out which edge directions follow from the ones already known. This paper turns the rules into functions that can be split up, cached and combined. That makes orientation up to about 25,000 times faster on large graphs, and it also gives the first lower bound on how many edges a single intervention will orient.</p>
