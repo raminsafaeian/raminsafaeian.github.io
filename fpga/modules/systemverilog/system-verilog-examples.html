@@ -5,52 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="SystemVerilog Quick Reference: FPGA design notes.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/learning/learning.css?v=089d7b5c">
-  <script src="/learning/learning.js?v=b9cccc41" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
+  <link rel="stylesheet" href="/learning/learning.css?v=aa819f17">
+  <script src="/learning/learning.js?v=a26ea5a5" defer></script>
   <title>SystemVerilog Quick Reference · FPGA · Ramin Safaeian</title>
   <script src="/visitors.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/">Home</a>
-    <div class="menus">
-      <details class="work-menu" name="site-menu">
-        <summary>Content <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="Content">
-          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
-          <details class="submenu">
-            <summary>FPGA <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>CDC <span aria-hidden="true">+</span></summary>
-              <a href="/fpga/cdc/clock-data-muxing.html">Clock Data Muxing <span aria-hidden="true">↗</span></a>
-            </details>
-            <a href="/fpga/modules/">Modules <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Learning <span aria-hidden="true">+</span></summary>
-            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
-            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Spec <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>Ethernet <span aria-hidden="true">+</span></summary>
-              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
-            </details>
-          </details>
-        </nav>
-      </details>
-      <details class="work-menu" name="site-menu">
-        <summary>About me <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="About me">
-          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
-        </nav>
-      </details>
-    </div>
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/fpga/" aria-current="true">FPGA</a>
+      <a href="/learning/">Learning</a>
+      <a href="/spec/">Spec</a>
+      <a href="/work/causality.html">Causality</a>
+      <a href="/private/resume.html">CV</a>
+    </nav>
   </header>
+  <nav class="subtabs" aria-label="FPGA"><a href="/fpga/cdc/">CDC</a><a href="/fpga/modules/" aria-current="true">Modules</a></nav>
   <div class="learn">
-  <details class="side" open><summary>FPGA contents</summary><nav aria-label="FPGA pages"><a class="root" href="/fpga/">FPGA</a><ul><li><details><summary>CDC</summary><a class="all" href="/fpga/cdc/">Overview</a><ul><li><a href="/fpga/cdc/clock-data-muxing.html">Clock Data Muxing</a></li></ul></details></li><li><details open><summary>Modules</summary><a class="all" href="/fpga/modules/">Overview</a><ul><li><details><summary>Adder</summary><a class="all" href="/fpga/modules/adder/">Overview</a><ul><li><a href="/fpga/modules/adder/adder-carry-logic.html">Digital Arithmetic Components: Adder Architectures in RTL</a></li></ul></details></li><li><details><summary>FIFO</summary><a class="all" href="/fpga/modules/fifo/">Overview</a><ul><li><a href="/fpga/modules/fifo/async-sync-fifo.html">Async / Sync FIFO</a></li><li><a href="/fpga/modules/fifo/fifo-types.html">RTL FIFO Implementation Strategies and Timing Closure</a></li><li><a href="/fpga/modules/fifo/multi-port-ram-summary.html">FPGA Multi-Port RAM Implementation Summary</a></li></ul></details></li><li><details><summary>Sorting</summary><a class="all" href="/fpga/modules/sorting/">Overview</a><ul><li><a href="/fpga/modules/sorting/sorting-algorithm.html">Sorting Algorithms Reference (FPGA-Oriented)</a></li></ul></details></li><li><details open><summary>SystemVerilog</summary><a class="all" href="/fpga/modules/systemverilog/">Overview</a><ul><li><a href="/fpga/modules/systemverilog/system-verilog-examples.html" aria-current="page">SystemVerilog Quick Reference</a></li></ul></details></li></ul></details></li></ul></nav></details>
+  <nav class="side" aria-label="Pages in SystemVerilog"><a class="up" href="/fpga/modules/">← Modules</a><a class="folder" href="/fpga/modules/systemverilog/">SystemVerilog</a><ul><li><a href="/fpga/modules/systemverilog/system-verilog-examples.html" aria-current="page">SystemVerilog Quick Reference</a></li></ul></nav>
   <main>
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/fpga/">FPGA</a> <span aria-hidden="true">/</span> <a href="/fpga/modules/">Modules</a> <span aria-hidden="true">/</span> <a href="/fpga/modules/systemverilog/">SystemVerilog</a> <span aria-hidden="true">/</span> <span aria-current="page">SystemVerilog Quick Reference</span></nav>
     <h1>SystemVerilog Quick Reference</h1>

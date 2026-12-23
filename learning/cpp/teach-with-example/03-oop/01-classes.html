@@ -5,52 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Classes &amp; Encapsulation: C++ learning notes.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/learning/learning.css?v=089d7b5c">
-  <script src="/learning/learning.js?v=b9cccc41" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
+  <link rel="stylesheet" href="/learning/learning.css?v=aa819f17">
+  <script src="/learning/learning.js?v=a26ea5a5" defer></script>
   <title>Classes &amp; Encapsulation · Learning · Ramin Safaeian</title>
   <script src="/visitors.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/">Home</a>
-    <div class="menus">
-      <details class="work-menu" name="site-menu">
-        <summary>Content <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="Content">
-          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
-          <details class="submenu">
-            <summary>FPGA <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>CDC <span aria-hidden="true">+</span></summary>
-              <a href="/fpga/cdc/clock-data-muxing.html">Clock Data Muxing <span aria-hidden="true">↗</span></a>
-            </details>
-            <a href="/fpga/modules/">Modules <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Learning <span aria-hidden="true">+</span></summary>
-            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
-            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Spec <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>Ethernet <span aria-hidden="true">+</span></summary>
-              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
-            </details>
-          </details>
-        </nav>
-      </details>
-      <details class="work-menu" name="site-menu">
-        <summary>About me <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="About me">
-          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
-        </nav>
-      </details>
-    </div>
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/fpga/">FPGA</a>
+      <a href="/learning/" aria-current="true">Learning</a>
+      <a href="/spec/">Spec</a>
+      <a href="/work/causality.html">Causality</a>
+      <a href="/private/resume.html">CV</a>
+    </nav>
   </header>
+  <nav class="subtabs" aria-label="Learning"><a href="/learning/cpp/" aria-current="true">C++</a><a href="/learning/systemverilog/">SystemVerilog</a></nav>
   <div class="learn">
-  <details class="side" open><summary>C++ contents</summary><nav aria-label="C++ pages"><a class="root" href="/learning/cpp/">C++</a><ul><li><details open><summary>Teach with Example</summary><a class="all" href="/learning/cpp/teach-with-example/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/00-start-here.html">00 C++ Taught by Example</a></li><li><details><summary>01 Basics</summary><a class="all" href="/learning/cpp/teach-with-example/01-basics/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/01-basics/01-hello-io.html">01 Hello World &amp; Console I/O</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/02-variables-types.html">02 Variables &amp; Fundamental Types</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/03-operators.html">03 Operators &amp; Expressions</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/04-control-flow.html">04 Control Flow: if, switch, ternary</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/05-loops.html">05 Loops</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/06-arrays-strings.html">06 Arrays &amp; Strings</a></li><li><a href="/learning/cpp/teach-with-example/01-basics/07-enums-structs.html">07 Enums &amp; Structs</a></li></ul></details></li><li><details><summary>02 Functions &amp; Memory</summary><a class="all" href="/learning/cpp/teach-with-example/02-functions-memory/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/02-functions-memory/01-functions.html">01 Functions</a></li><li><a href="/learning/cpp/teach-with-example/02-functions-memory/02-recursion.html">02 Recursion</a></li><li><a href="/learning/cpp/teach-with-example/02-functions-memory/03-pointers-references.html">03 Pointers &amp; References</a></li><li><a href="/learning/cpp/teach-with-example/02-functions-memory/04-scope-namespaces.html">04 Scope, Lifetime &amp; Namespaces</a></li><li><a href="/learning/cpp/teach-with-example/02-functions-memory/05-dynamic-memory.html">05 Dynamic Memory: new &amp; delete</a></li><li><a href="/learning/cpp/teach-with-example/02-functions-memory/06-smart-pointers.html">06 Smart Pointers</a></li></ul></details></li><li><details open><summary>03 OOP</summary><a class="all" href="/learning/cpp/teach-with-example/03-oop/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/03-oop/01-classes.html" aria-current="page">01 Classes &amp; Encapsulation</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/02-ctor-dtor-raii.html">02 Constructors, Destructors &amp; RAII</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/03-copy-semantics.html">03 Copy Semantics &amp; the Rule of Three</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/04-move-semantics.html">04 Move Semantics &amp; the Rule of Five</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/05-operator-overloading.html">05 Operator Overloading</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/06-inheritance.html">06 Inheritance</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/07-polymorphism.html">07 Runtime Polymorphism (virtual)</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/08-static-friend-nested.html">08 Static Members, Friends &amp; Special Members</a></li></ul></details></li><li><details><summary>04 Templates</summary><a class="all" href="/learning/cpp/teach-with-example/04-templates/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/04-templates/01-function-templates.html">01 Function Templates</a></li><li><a href="/learning/cpp/teach-with-example/04-templates/02-class-templates.html">02 Class Templates</a></li><li><a href="/learning/cpp/teach-with-example/04-templates/03-specialization-variadic.html">03 Template Specialization &amp; Variadic Templates</a></li><li><a href="/learning/cpp/teach-with-example/04-templates/04-concepts.html">04 Concepts (C++20)</a></li></ul></details></li><li><details><summary>05 STL</summary><a class="all" href="/learning/cpp/teach-with-example/05-stl/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/05-stl/01-vector.html">01 std::vector</a></li><li><a href="/learning/cpp/teach-with-example/05-stl/02-associative-containers.html">02 Maps &amp; Sets</a></li><li><a href="/learning/cpp/teach-with-example/05-stl/03-sequence-adaptors.html">03 deque, list, stack, queue, priority_queue &amp; tuple</a></li><li><a href="/learning/cpp/teach-with-example/05-stl/04-iterators.html">04 Iterators</a></li><li><a href="/learning/cpp/teach-with-example/05-stl/05-algorithms.html">05 STL Algorithms</a></li><li><a href="/learning/cpp/teach-with-example/05-stl/06-lambdas-functional.html">06 Lambdas &amp; Function Objects</a></li></ul></details></li><li><details><summary>06 Modern</summary><a class="all" href="/learning/cpp/teach-with-example/06-modern/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/06-modern/01-casts-const-correctness.html">01 Casts &amp; Const Correctness</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/02-exceptions.html">02 Exceptions &amp; Error Handling</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/03-optional-variant-any.html">03 std::optional, std::variant &amp; std::any</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/04-string-view-format.html">04 std::string_view, std::format &amp; Literals</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/05-constexpr-consteval.html">05 Compile-Time Programming: constexpr, consteval, constinit</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/06-type-traits-if-constexpr.html">06 Type Traits &amp; if constexpr</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/07-ranges.html">07 Ranges &amp; Views (C++20)</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/08-spaceship-comparisons.html">08 Three-Way Comparison &lt;=&gt; (C++20)</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/09-file-io-streams.html">09 Files, String Streams &amp; &lt;filesystem&gt;</a></li><li><a href="/learning/cpp/teach-with-example/06-modern/10-chrono-random.html">10 Time (&lt;chrono&gt;) &amp; Random Numbers (&lt;random&gt;)</a></li></ul></details></li><li><details><summary>07 Concurrency</summary><a class="all" href="/learning/cpp/teach-with-example/07-concurrency/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/07-concurrency/01-threads-mutex.html">01 Threads &amp; Mutexes</a></li><li><a href="/learning/cpp/teach-with-example/07-concurrency/02-atomic-async-future.html">02 Atomics, async &amp; futures</a></li><li><a href="/learning/cpp/teach-with-example/07-concurrency/03-condition-variable.html">03 Condition Variables: Producer-Consumer</a></li></ul></details></li><li><details><summary>08 Advanced</summary><a class="all" href="/learning/cpp/teach-with-example/08-advanced/">Overview</a><ul><li><a href="/learning/cpp/teach-with-example/08-advanced/01-perfect-forwarding.html">01 Perfect Forwarding</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/02-crtp-static-polymorphism.html">02 CRTP &amp; Static Polymorphism</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/03-bits-preprocessor.html">03 Bit Manipulation &amp; the Preprocessor</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/04-type-erasure-pimpl.html">04 Type Erasure &amp; the Pimpl Idiom</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/05-custom-iterator.html">05 Writing a Custom Iterator</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/06-coroutines-generator.html">06 Coroutines: a Lazy Generator (C++20)</a></li><li><a href="/learning/cpp/teach-with-example/08-advanced/07-undefined-behavior-tools.html">07 Undefined Behaviour &amp; Safety Tools</a></li></ul></details></li><li><a href="/learning/cpp/teach-with-example/run-all-sh.html">run_all.sh</a></li></ul></details></li></ul></nav></details>
+  <nav class="side" aria-label="Pages in 03 OOP"><a class="up" href="/learning/cpp/teach-with-example/">← Teach with Example</a><a class="folder" href="/learning/cpp/teach-with-example/03-oop/">03 OOP</a><ul><li><a href="/learning/cpp/teach-with-example/03-oop/01-classes.html" aria-current="page">01 Classes &amp; Encapsulation</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/02-ctor-dtor-raii.html">02 Constructors, Destructors &amp; RAII</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/03-copy-semantics.html">03 Copy Semantics &amp; the Rule of Three</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/04-move-semantics.html">04 Move Semantics &amp; the Rule of Five</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/05-operator-overloading.html">05 Operator Overloading</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/06-inheritance.html">06 Inheritance</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/07-polymorphism.html">07 Runtime Polymorphism (virtual)</a></li><li><a href="/learning/cpp/teach-with-example/03-oop/08-static-friend-nested.html">08 Static Members, Friends &amp; Special Members</a></li></ul></nav>
   <main>
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learning/">Learning</a> <span aria-hidden="true">/</span> <a href="/learning/cpp/">C++</a> <span aria-hidden="true">/</span> <a href="/learning/cpp/teach-with-example/">Teach with Example</a> <span aria-hidden="true">/</span> <a href="/learning/cpp/teach-with-example/03-oop/">03 OOP</a> <span aria-hidden="true">/</span> <span aria-current="page">Classes &amp; Encapsulation</span></nav>
     <p class="kicker">Part 3 · Object-Oriented Programming  ·  Lesson 14 of 51</p>

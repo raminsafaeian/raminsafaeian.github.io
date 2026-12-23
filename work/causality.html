@@ -27,48 +27,21 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scr
 <body>
 <div id="site-top">
 <template shadowrootmode="open">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
 <style>
 * { box-sizing: border-box; }
 :host { --paper: #f3f0e8; --ink: #171713; --line: rgba(23, 23, 19, .18); --lime: #d4ff38; display: flow-root; position: relative; z-index: 100; color: #171713; background: #f3f0e8; font: 16px/normal Arial, Helvetica, sans-serif; }
 @media print { :host { display: none; } }
 </style>
 <header class="site-header">
-    <a class="brand" href="/">Home</a>
-    <div class="menus">
-      <details class="work-menu" name="site-menu">
-        <summary>Content <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="Content">
-          <a href="/work/causality.html">Causality <span aria-hidden="true">↗</span></a>
-          <details class="submenu">
-            <summary>FPGA <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>CDC <span aria-hidden="true">+</span></summary>
-              <a href="/fpga/cdc/clock-data-muxing.html">Clock Data Muxing <span aria-hidden="true">↗</span></a>
-            </details>
-            <a href="/fpga/modules/">Modules <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Learning <span aria-hidden="true">+</span></summary>
-            <a href="/learning/cpp/">C++ <span aria-hidden="true">↗</span></a>
-            <a href="/learning/systemverilog/">SystemVerilog <span aria-hidden="true">↗</span></a>
-          </details>
-          <details class="submenu">
-            <summary>Spec <span aria-hidden="true">+</span></summary>
-            <details class="submenu">
-              <summary>Ethernet <span aria-hidden="true">+</span></summary>
-              <a href="https://github.com/raminsafaeian/private-pages/blob/main/ethernet/pcs-clauses.md">PCS clauses <span aria-hidden="true">↗</span></a>
-            </details>
-          </details>
-        </nav>
-      </details>
-      <details class="work-menu" name="site-menu">
-        <summary>About me <span aria-hidden="true">+</span></summary>
-        <nav class="menu-panel" aria-label="About me">
-          <a href="/private/resume.html">CV <span aria-hidden="true">↗</span></a>
-        </nav>
-      </details>
-    </div>
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/fpga/">FPGA</a>
+      <a href="/learning/">Learning</a>
+      <a href="/spec/">Spec</a>
+      <a href="/work/causality.html" aria-current="true">Causality</a>
+      <a href="/private/resume.html">CV</a>
+    </nav>
   </header>
 </template>
 </div>

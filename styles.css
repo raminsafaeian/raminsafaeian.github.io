@@ -24,73 +24,61 @@ body {
 a { color: inherit; text-decoration: none; }
 
 /* The home page is empty: leave room so the visitor count sits at the bottom of the window. */
-main[aria-label="Home"] { min-height: calc(100vh - 141px); }
+main[aria-label="Home"] { min-height: calc(100vh - 126px); }
 
+/* Main tabs: the same row on every page. */
 .site-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  height: 84px;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 5vw;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0 5vw;
   border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  font-size: 15px;
-  font-weight: 750;
-  letter-spacing: -.03em;
-}
-
-.menus { display: flex; gap: 28px; }
-
-.work-menu { position: relative; }
-
-.work-menu summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  list-style: none;
-  font-size: 14px;
-}
-
-.work-menu summary::-webkit-details-marker { display: none; }
-.work-menu summary span { color: #77766f; transition: transform .2s ease; }
-.work-menu[open] > summary span,
-.submenu[open] > summary span { transform: rotate(45deg); }
-
-.menu-panel {
-  position: absolute;
-  top: calc(100% + 17px);
-  right: 0;
-  width: 220px;
-  padding: 8px;
-  border: 1px solid var(--line);
   background: var(--paper);
-  box-shadow: 0 12px 30px rgba(23, 23, 19, .08);
 }
 
-.menu-panel a {
+.tabs,
+.subtabs {
   display: flex;
-  justify-content: space-between;
-  padding: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar,
+.subtabs::-webkit-scrollbar { display: none; }
+
+.tabs { height: 68px; align-items: center; gap: 6px; margin-left: -16px; }
+
+.tabs a {
+  flex: none;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  transition: background .15s ease;
+}
+
+.tabs a:hover { background: rgba(23, 23, 19, .08); }
+.tabs a[aria-current] { color: var(--paper); background: var(--ink); }
+
+/* Second row: the parts of the open section. */
+.subtabs { gap: 28px; padding: 0 5vw; border-bottom: 1px solid var(--line); }
+
+.subtabs a {
+  flex: none;
+  padding: 15px 0 12px;
+  border-bottom: 3px solid transparent;
+  color: #5f5e57;
   font-size: 14px;
+  font-weight: 600;
 }
 
-.menu-panel a:hover,
-.menu-panel a:focus-visible { background: var(--lime); }
+.subtabs a:hover { color: var(--ink); }
+.subtabs a[aria-current] { border-color: var(--orange); color: var(--ink); }
 
-.menu-panel .submenu summary {
-  justify-content: space-between;
-  padding: 14px;
-}
-
-.menu-panel .submenu summary:hover,
-.menu-panel .submenu summary:focus-visible { background: var(--lime); }
-.submenu > a,
-.submenu > .submenu { margin-left: 14px; }
+.tabs a:focus-visible,
+.subtabs a:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 
 .project {
   width: min(1400px, 90vw);
@@ -214,10 +202,10 @@ main[aria-label="Home"] { min-height: calc(100vh - 141px); }
 .project-footer a:hover { text-decoration: underline; }
 
 @media (max-width: 600px) {
-  .site-header { height: 72px; margin: 0 20px; }
-  .menus { gap: 20px; }
-  .work-menu { position: static; }
-  .menu-panel { top: 100%; }
+  .site-header { padding: 0 12px; }
+  .tabs { height: 60px; justify-content: space-between; gap: 0; margin: 0; }
+  .tabs a { padding: 13px 9px; font-size: 14px; }
+  .subtabs { padding: 0 20px; }
   .project { width: calc(100% - 40px); padding-top: 64px; }
   .project h1 { margin-bottom: 34px; }
   .project-art { min-height: 80vw; }
