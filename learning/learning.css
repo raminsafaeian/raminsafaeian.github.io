@@ -103,3 +103,14 @@
 .mux-grid figcaption { padding: 8px 0 0; color: #3a7d1c; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
 .mux-grid svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) { .mux-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* captioned circuit sketches */
+.sketch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 24px; }
+.sketch-grid figure { margin: 0; padding: 16px 18px; border: 1px solid var(--line); background: #fff; }
+.sketch-grid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.learn .sketch-grid h3 { margin: 0; }
+.sketch-grid svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 10px auto; }
+.sketch-grid figcaption { max-width: 60ch; color: #67665f; font-size: 15px; line-height: 1.5; }
+.sketch-key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+.sketch-key i { display: inline-block; width: 26px; height: 5px; margin-right: 7px; vertical-align: middle; }
+@media (max-width: 900px) { .sketch-grid { grid-template-columns: minmax(0, 1fr); } }
