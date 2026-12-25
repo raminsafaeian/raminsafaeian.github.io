@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ask Ramin Safaeian for a copy of the CV.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
+  <title>CV · Ramin Safaeian</title>
+  <script src="/visitors.js" defer></script>
+  <style>
+    .request { width: min(420px, 90vw); min-height: calc(82vh - 126px); margin: 18vh auto 0; }
+    .request h1 { margin: 0 0 12px; font-size: 40px; letter-spacing: -.05em; }
+    .request p { margin: 0 0 24px; line-height: 1.5; }
+    .request label { display: block; margin-bottom: 8px; font-size: 14px; }
+    .request input[type="email"], .request button { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #171713; border-radius: 0; font: inherit; color: #171713; background: transparent; }
+    .request button { margin-top: 12px; background: #d4ff38; cursor: pointer; }
+    .request button:disabled { opacity: .6; cursor: default; }
+    .request #m { min-height: 1.5em; margin: 14px 0 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/fpga/">FPGA</a>
+      <a href="/learning/">Learning</a>
+      <a href="/spec/">Spec</a>
+      <a href="/work/causality.html">Causality</a>
+      <a href="/cv/" aria-current="true">CV</a>
+    </nav>
+  </header>
+  <main class="request">
+    <h1>Request my CV</h1>
+    <p>Leave your email and I'll send it to you.</p>
+    <form id="f" action="https://api.web3forms.com/submit" method="post">
+      <!-- Web3Forms' public form key: it stands in for the inbox address, which must not appear here. -->
+      <input type="hidden" name="access_key" value="091bea77-50e5-4909-949a-d2a51a72710a">
+      <input type="hidden" name="subject" value="CV request from your website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="e">Your email</label>
+      <input id="e" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <button>Request CV</button>
+      <p id="m" role="status"></p>
+    </form>
+  </main>
+  <script>
+  (() => {
+    const f = document.getElementById("f"), m = document.getElementById("m"), b = f.querySelector("button");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (b.disabled) return;
+      b.disabled = true;
+      m.textContent = "Sending…";
+      try {
+        const res = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+        if (!res.ok || !(await res.json()).success) throw 0;
+        f.reset();
+        m.textContent = "Thanks, your request was sent. I'll reply by email.";
+      } catch { m.textContent = "Your request wasn't sent. Please try again in a few minutes."; }
+      b.disabled = false;
+    });
+  })();
+  </script>
+</body>
+</html>
