@@ -1,39 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Fast causal orientation learning in DAGs</title>
-<meta name="claude:search" content="An illustrated extended summary of the paper Fast Causal Orientation Learning in Directed Acyclic Graphs (IJAR 2023). It walks through Meek rules, Meek functions, the dynamic-programming method, the intervention lower bound and the experimental speedups, with diagrams, bar charts and links to the paper and code. Reads like a research poster or paper digest.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf3);--mute:light-dark(#555c66,#9aa3af);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f7fa,#151a22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}
-h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px;line-height:1.25}
-p{margin:0 0 1em;max-width:70ch}a{color:var(--blue)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
-.math{font-style:italic;font-family:"Times New Roman",serif;font-size:1.08em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<script src="/visitors.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
+  <link rel="stylesheet" href="/learning/learning.css?v=921d152b">
+  <script src="/learning/learning.js?v=a26ea5a5" defer></script>
+  <title>Fast causal orientation learning in DAGs</title>
+  <meta name="claude:search" content="An illustrated extended summary of the paper Fast Causal Orientation Learning in Directed Acyclic Graphs (IJAR 2023). It walks through Meek rules, Meek functions, the dynamic-programming method, the intervention lower bound and the experimental speedups, with diagrams, bar charts and links to the paper and code. Reads like a research poster or paper digest.">
+  <style>
+/* Only what this page adds to the shared theme. */
+.learn article { container-type: inline-size; }
+.learn section { scroll-margin-top: 72px; }
+.learn article p { max-width: 74ch; }
+.learn article .note { margin: 12px 0 14px; color: #67665f; font-size: 13.5px; }
+.side .folder { padding-bottom: 4px; }
+.toc { display: none; }
+.math, .eq { font-family: "Times New Roman", serif; font-size: 1.08em; font-style: italic; }
+.meta { margin: 0 0 20px; color: #67665f; font-size: 14px; line-height: 1.55; }
+.lede { max-width: 74ch; margin: 0; font-size: 18px; line-height: 1.55; }
+.links { padding: 24px 0 32px; }
+.links a { background: #fffdf8; font-weight: 600; }
+.learn .diagram svg { max-width: 620px; min-width: 0; height: auto; margin: 0 auto; }
+
+.two, .dp, .lbg, .res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.two h3, .lbg h3, .res h3 { margin-top: 0; }
+.res .note + h3 { margin-top: 28px; }
+.tl, .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.props, .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.tl div, .rule, .props > div, .dpfig { padding: 16px; border: 1px solid var(--line); background: #fffdf8; }
+.rule { background: #fff; }
+.learn article :is(.tl, .rule, .props, .apps) p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.learn :is(.rule, .props, .apps) h3 { margin: 0 0 8px; font-size: 17px; }
+.tl b { display: block; margin-bottom: 8px; font-size: 25px; line-height: 1.1; letter-spacing: -.03em; }
+.tl div:first-child { background: var(--lime); }
+.rule svg { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+.eq { margin: 0 0 8px; font-size: 18px; }
+.apps div { padding: 18px; background: var(--violet); }
+.apps div:nth-child(2) { background: var(--lime); }
+.apps div:nth-child(3) { background: var(--orange); }
+
+.steps div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.steps div:first-child { padding-top: 0; }
+.steps i { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 14px; font-style: normal; font-weight: 700; }
+.learn article .steps p { margin: 4px 0 0; }
+
+.cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.cells span { display: grid; aspect-ratio: 1.6; place-items: center; background: #e9e4d6; color: #5f5e57; font-size: 12px; font-weight: 600; transition: background .4s; }
+.dpk { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13.5px; }
+.dpk b { display: inline-block; width: 12px; height: 12px; margin-right: 6px; background: #e9e4d6; vertical-align: -1px; }
+.cells .on, .dpk .on { background: var(--violet); color: var(--ink); }
+.cells .hit, .dpk .hit { background: var(--lime); color: var(--ink); }
+
+.acc { display: grid; gap: 12px; }
+.acc div { display: grid; grid-template-columns: 100px minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 14.5px; }
+.acc .bar { height: 16px; background: #e9e4d6; }
+.acc .bar i { display: block; height: 100%; background: var(--violet); }
+.acc b { text-align: right; }
+.bars { display: grid; gap: 12px; }
+.grp { margin-top: 8px; font-size: 14.5px; font-weight: 700; }
+.br { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14.5px; }
+.learn .br .t { color: var(--ink); position: relative; height: 28px; background: #e9e4d6; }
+.br .t i { position: absolute; inset: 0 auto 0 0; }
+.br .t span { position: absolute; top: 50%; left: 8px; transform: translateY(-50%); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+
+.learn article .cards { margin: 0 0 24px; padding: 0; }
+.learn article .cards li { margin: 0; }
+.learn article .cards a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; text-decoration: none; }
+.cards strong, .cards span { max-width: 100%; overflow-wrap: anywhere; }
+
+@container (max-width: 760px) {
+  .two, .dp, .lbg, .res { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tl, .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .props, .apps { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 400px) {
+  .rules, .br { grid-template-columns: minmax(0, 1fr); }
+  .br { gap: 4px; }
+  .tl b { font-size: 21px; }
+}
+@media (max-width: 900px) { .toc { display: block; } }
+@media (prefers-reduced-motion: reduce) { .cells span { transition: none; } }
+@media print { .site-header, .side, .toc { display: none; } }
+  </style>
+  <script src="/visitors.js" defer></script>
 </head>
 <body>
-<div id="site-top">
-<template shadowrootmode="open">
-<link rel="stylesheet" href="/styles.css?v=cd4bbcb6">
-<style>
-* { box-sizing: border-box; }
-:host { --paper: #f3f0e8; --ink: #171713; --line: rgba(23, 23, 19, .18); --lime: #d4ff38; display: flow-root; position: relative; z-index: 100; color: #171713; background: #f3f0e8; font: 16px/normal Arial, Helvetica, sans-serif; }
-@media print { :host { display: none; } }
-</style>
-<header class="site-header">
+  <header class="site-header">
     <nav class="tabs" aria-label="Main">
       <a href="/">Home</a>
       <a href="/fpga/">FPGA</a>
@@ -43,74 +97,30 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scr
       <a href="/cv/">CV</a>
     </nav>
   </header>
-</template>
-</div>
-
-<style>
-header{background:var(--ink);color:var(--bg)}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:48px;padding-bottom:48px}
-header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.35em}
-.meta{opacity:.75;font-size:15px;margin-bottom:22px}
-.lede{font-size:18px;opacity:.92}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;background:var(--red)}
-.btn.b{background:var(--blue)}.btn.g{background:var(--green)}
-.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-#hero{width:100%;height:auto;display:block}
-.cap{font-size:13.5px;opacity:.75;margin-top:8px}
-@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header>
-<div class="wrap">
-<div>
-<h1>Fast causal orientation learning in directed acyclic graphs</h1>
-<div class="meta">Ramin Safaeian · Saber Salehkaleybar · Mahmoud Tabandeh<br>International Journal of Approximate Reasoning, vol. 153 (2023), pp. 49–86</div>
-<p class="lede">Many causal discovery tasks keep re-running Meek rules to work out which edge directions follow from the ones already known. This paper turns the rules into functions that can be split up, cached and combined. That makes orientation up to about 25,000 times faster on large graphs, and it also gives the first lower bound on how many edges a single intervention will orient.</p>
-<div class="btns">
-<a class="btn" href="https://www.sciencedirect.com/science/article/abs/pii/S0888613X22001918">ScienceDirect (journal)</a>
-<a class="btn b" href="https://arxiv.org/abs/2205.13919">arXiv preprint (free)</a>
-<a class="btn g" href="https://github.com/raminsafaeian/COLD">Code on GitHub</a>
-</div>
-</div>
-<div>
-<svg id="hero" viewBox="0 0 520 400" role="img" aria-label="Causal graph where a few known directions propagate to orient further edges">
+  <div class="learn">
+  <nav class="side" aria-label="On this page"><a class="folder" href="#top">Causality</a><ul><li><a href="#tldr">In short</a></li><li><a href="#problem">Problem</a></li><li><a href="#meek">Meek rules</a></li><li><a href="#functions">Meek functions</a></li><li><a href="#dp">Dynamic programming</a></li><li><a href="#lb">Lower bound</a></li><li><a href="#consistency">Consistency</a></li><li><a href="#apps">Applications</a></li><li><a href="#results">Results</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#links">Links and citation</a></li></ul></nav>
+  <main id="top">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Causality</span></nav>
+    <h1>Fast causal orientation learning in directed acyclic graphs</h1>
+    <p class="meta">Ramin Safaeian · Saber Salehkaleybar · Mahmoud Tabandeh<br>International Journal of Approximate Reasoning, vol. 153 (2023), pp. 49–86</p>
+    <p class="lede">Many causal discovery tasks keep re-running Meek rules to work out which edge directions follow from the ones already known. This paper turns the rules into functions that can be split up, cached and combined. That makes orientation up to about 25,000 times faster on large graphs, and it also gives the first lower bound on how many edges a single intervention will orient.</p>
+    <div class="project-links links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0888613X22001918">ScienceDirect (journal)</a><a href="https://arxiv.org/abs/2205.13919">arXiv preprint (free)</a><a href="https://github.com/raminsafaeian/COLD">Code on GitHub</a></div>
+    <details class="toc"><summary>On this page</summary><ol><li><a href="#tldr">In short</a></li><li><a href="#problem">Problem</a></li><li><a href="#meek">Meek rules</a></li><li><a href="#functions">Meek functions</a></li><li><a href="#dp">Dynamic programming</a></li><li><a href="#lb">Lower bound</a></li><li><a href="#consistency">Consistency</a></li><li><a href="#apps">Applications</a></li><li><a href="#results">Results</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#links">Links and citation</a></li></ol></details>
+<article>
+<figure class="diagram"><svg id="hero" style="background:#fff;color:#171713" viewBox="0 0 520 400" role="img" aria-label="Causal graph where a few known directions propagate to orient further edges">
 <defs>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d8bff"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e6261f"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b62b8"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8321f"/></marker>
 </defs>
 <g id="edges"></g><g id="nodes"></g>
-<g font-size="13" font-family="Figtree" fill="currentColor">
-<rect x="16" y="356" width="22" height="4" fill="#4d8bff"/><text x="44" y="362">known (v-structure or intervention)</text>
-<rect x="290" y="356" width="22" height="4" fill="#e6261f"/><text x="318" y="362">inferred by Meek functions</text>
+<g font-size="13" fill="currentColor">
+<rect x="16" y="356" width="22" height="4" fill="#0b62b8"/><text x="44" y="362">known (v-structure or intervention)</text>
+<rect x="290" y="356" width="22" height="4" fill="#c8321f"/><text x="318" y="362">inferred by Meek functions</text>
 <rect x="16" y="380" width="22" height="2" fill="currentColor" opacity=".4"/><text x="44" y="385" opacity=".8">still undirected</text>
 </g>
-</svg>
-<div class="cap">Animated: known directions (blue) spread step by step into new orientations (red).</div>
-</div>
-</div>
-</header>
+</svg><figcaption>Animated: known directions (blue) spread step by step into new orientations (red).</figcaption></figure>
 
-<style>
-.nav{position:static;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
-.nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
-.nav a:hover{background:var(--panel)}
-@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
-</style>
-<nav class="nav"><div class="scroll">
-<a href="#tldr">In short</a><a href="#problem">Problem</a><a href="#meek">Meek rules</a><a href="#functions">Meek functions</a><a href="#dp">Dynamic programming</a><a href="#lb">Lower bound</a><a href="#consistency">Consistency</a><a href="#apps">Applications</a><a href="#results">Results</a><a href="#conclusion">Conclusion</a><a href="#links">Links and citation</a>
-</div></nav>
-
-<style>
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px}
-.tl div{padding:18px 18px 4px;border-top:6px solid}
-.tl div:nth-child(1){border-color:var(--red)}.tl div:nth-child(2){border-color:var(--blue)}.tl div:nth-child(3){border-color:var(--amber)}.tl div:nth-child(4){border-color:var(--green)}
-.tl b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:6px}
-.tl p{font-size:15px;color:var(--mute)}
-@media(max-width:820px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.tl{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="tldr"><div class="wrap">
+<section id="tldr">
 <h2>Same orientations, found thousands of times faster</h2>
 <p>The method is called COLD. It gives exactly the output that repeatedly applying Meek rules would give, but finds it far more cheaply. It does this by breaking the work into small reusable pieces, using algebraic properties of the rules.</p>
 <div class="tl">
@@ -119,54 +129,31 @@ header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.35em}
 <div><b>96–99.96%</b><p>How often the new lower bound exactly equals the true number of edges oriented</p></div>
 <div><b>2.9×</b><p>Faster Markov-equivalence-class counting than MemoMAMO (1.8× vs LazyCount)</p></div>
 </div>
-</div></section>
+</section>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;gap:0}
-.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.steps i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
-.steps p{margin:0}
-</style>
-<section id="problem"><div class="wrap two">
-<div>
+<section id="problem">
 <h2>Causal orientation learning (COL): given some known directions, which other directions must follow?</h2>
+<div class="two">
+<div>
 <p>A causal model is a directed acyclic graph (DAG). An edge <span class="math">X → Y</span> means <span class="math">X</span> directly causes <span class="math">Y</span>. Observational data alone only pins the graph down to a <em>Markov equivalence class</em> (MEC). That class is summarised by the <em>essential graph</em>, a chain graph whose undirected parts (chain components) are chordal.</p>
 <p>Interventions and v-structures reveal some directions. Others then follow logically, because any new direction must create neither a directed cycle nor a new v-structure. The authors call this inference step <strong>causal orientation learning</strong>.</p>
 <p>COL is not run once. It sits inside the inner loops of essential-graph recovery, MEC-size counting and experiment design. A single task may solve thousands of COL instances on nearly identical graphs, so applying Meek rules naively becomes the bottleneck.</p>
 </div>
 <div class="steps">
-<div><i style="background:var(--blue)">1</i><p><strong>Skeleton and v-structures</strong> come from data (for example, the PC algorithm).</p></div>
-<div><i style="background:var(--red)">2</i><p><strong>Meek rules</strong> orient everything they force. This gives the essential graph.</p></div>
-<div><i style="background:var(--amber)">3</i><p><strong>An intervention</strong> on a node orients its incident edges, and Meek rules then propagate them again.</p></div>
-<div><i style="background:var(--green)">4</i><p><strong>Experiment design</strong> asks which node to intervene on so as to orient the most edges. Answering that means running step 3 for every candidate.</p></div>
+<div><i>1</i><p><strong>Skeleton and v-structures</strong> come from data (for example, the PC algorithm).</p></div>
+<div><i>2</i><p><strong>Meek rules</strong> orient everything they force. This gives the essential graph.</p></div>
+<div><i>3</i><p><strong>An intervention</strong> on a node orients its incident edges, and Meek rules then propagate them again.</p></div>
+<div><i>4</i><p><strong>Experiment design</strong> asks which node to intervene on so as to orient the most edges. Answering that means running step 3 for every candidate.</p></div>
 </div>
 </div></section>
 
-<style>
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
-.rule{background:var(--panel);padding:16px;border-radius:12px}
-.rule svg{width:100%;height:auto;display:block;margin-bottom:8px}
-.rule p{font-size:14.5px;margin:0}
-@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.rules{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="meek"><div class="wrap">
+<section id="meek">
 <h2>The four Meek rules are local patterns that force a direction</h2>
 <p>Meek (1995) showed these four rules are sound and complete: applied until nothing changes, they orient exactly the edges shared by every DAG in the class. The paper uses each rule's matching sub-graph, called its <em>candidate sub-graph</em>. For rules 1–3 that is the usual pattern; for rule 4 it is slightly different. The dashed red arrow is the direction each rule infers.</p>
 <div class="rules" id="rules"></div>
-</div></section>
+</section>
 
-<style>
-.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
-.props div{border-left:5px solid var(--blue);padding:4px 0 4px 16px}
-.props div:nth-child(3n+2){border-color:var(--red)}.props div:nth-child(3n){border-color:var(--amber)}
-.props p{font-size:15px;color:var(--mute);margin:0}
-.eq{font-family:"Times New Roman",serif;font-style:italic;font-size:19px;margin:4px 0 6px;color:var(--ink)}
-@media(max-width:820px){.props{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="functions"><div class="wrap">
+<section id="functions">
 <h2>Meek functions turn rules into algebra that can be split and recombined</h2>
 <p>A <strong>Meek function</strong> <span class="math">M<sub>i</sub>(E)</span> takes an edge set <span class="math">E</span> and returns the result of applying rule <span class="math">i</span> on its candidate sub-graphs until nothing more changes. Combined functions such as <span class="math">M<sub>14</sub></span>, <span class="math">M<sub>124</sub></span> and <span class="math">M<sub>1234</sub></span> apply several rules together. A variant <span class="math">M<sub>1</sub>(E, E<sub>f</sub>)</span> also takes "forbidden" edges that must stay undirected. Writing the rules this way lets the authors prove properties that a procedural description hides:</p>
 <div class="props">
@@ -177,53 +164,35 @@ header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.35em}
 <div><h3>Graph classes</h3><div class="eq">MPDAG · PCCG · ICCG</div><p>Maximally oriented PDAGs, plain chordal chain graphs and intervened chordal chain graphs. Each class has its own completeness results (Theorems 9–10).</p></div>
 <div><h3>Soundness</h3><div class="eq">Theorem 4</div><p>Using candidate sub-graphs, including the modified rule-4 pattern, all four rules stay sound.</p></div>
 </div>
-</div></section>
+</section>
 
-<style>
-.dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.dpfig{background:var(--panel);border-radius:12px;padding:20px}
-.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.cells span{aspect-ratio:1.6;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--line);color:var(--mute);transition:background .4s,color .4s}
-.cells span.on{background:var(--blue);color:#fff}.cells span.hit{background:var(--green);color:#fff}
-.dpk{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:12px;color:var(--mute)}
-.dpk b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-pre{background:var(--panel);padding:16px;border-radius:10px;font-size:14px;line-height:1.5;margin:0 0 1em}
-@media(max-width:820px){.dp{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="dp"><div class="wrap dp">
-<div>
+<section id="dp">
 <h2>Dynamic programming: solve each directed edge once, then reuse it</h2>
+<div class="dp">
+<div>
 <p>Because <span class="math">M<sub>14</sub></span> splits into a union over individual edges, the authors keep a table with one entry for each possible direction of each edge (2|E| entries):</p>
-<pre>DP[v<sub>s</sub>→v<sub>d</sub>] = M<sub>14</sub>({v<sub>s</sub>→v<sub>d</sub>} ⊔ Ē)</pre>
+<figure class="code"><pre><code>DP[v<sub>s</sub>→v<sub>d</sub>] = M<sub>14</sub>({v<sub>s</sub>→v<sub>d</sub>} ⊔ Ē)</code></pre></figure>
 <p><strong>Proposition 18</strong> gives a recursive form. An entry equals its own edge plus the union of the entries for the edges it orients directly in the neighbourhood of <span class="math">v<sub>d</sub></span>, through a rule-1 or rule-4 step. <strong>Algorithm 1</strong> fills an empty entry by recursion, so an entry computed for one COL instance is immediately reused by every later instance that touches the same edge.</p>
 <p><strong>Theorem 19:</strong> filling the entire table costs <span class="math">O(|E| Δ²)</span>. After that, orienting the result of any set of directed edges is just a union of table lookups.</p>
 </div>
 <div class="dpfig">
 <div class="cells" id="cells"></div>
-<div class="dpk"><span><b style="background:var(--line)"></b>empty</span><span><b style="background:var(--blue)"></b>computed once</span><span><b style="background:var(--green)"></b>reused from cache</span></div>
-<div class="cap" style="opacity:1;color:var(--mute)">Illustration: as COL queries arrive, more lookups hit entries that are already filled.</div>
+<div class="dpk"><span><b></b>empty</span><span><b class="on"></b>computed once</span><span><b class="hit"></b>reused from cache</span></div>
+<div class="note">Illustration: as COL queries arrive, more lookups hit entries that are already filled.</div>
 </div>
 </div></section>
 
-<style>
-.lbg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
-.acc{display:grid;gap:12px;margin-top:6px}
-.acc div{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
-.acc .bar{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
-.acc .bar i{display:block;height:100%;background:var(--amber)}
-.acc b{text-align:right}
-@media(max-width:820px){.lbg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="lb"><div class="wrap lbg">
-<div>
+<section id="lb">
 <h2>A cheap lower bound on what an intervention will orient</h2>
+<div class="lbg">
+<div>
 <p>Choosing an intervention usually means simulating every candidate node and counting how many edges each one would orient. That is expensive. The paper proposes a bound <span class="math">L(v)</span> on the number of edges that intervening on <span class="math">v</span> is <em>guaranteed</em> to orient, whatever the true DAG turns out to be.</p>
 <p>The bound (Lemma 22, Theorem 24) combines two parts. One is the union of DP entries <span class="math">DP[v→v<sub>o</sub>]</span> for the neighbours of <span class="math">v</span>. The other is a per-clique bound <span class="math">L(C<sub>k</sub>, v) = min(L<sub>I</sub>, L<sub>C</sub>)</span>, taken over the maximal cliques containing <span class="math">v</span>. It costs <span class="math">O(Mω log ω)</span> per node, where ω is the clique size (Remark 25).</p>
 <p>The authors describe it as the first lower bound on the number of edges oriented by a target intervention. In practice it nearly always equals the true count, and it picks the same node as the exact minimax criterion.</p>
 </div>
 <div>
 <h3>How often the bound is exact</h3>
-<p style="font-size:15px;color:var(--mute)">Range reported across graph settings (Tables 2–3)</p>
+<p class="note">Range reported across graph settings (Tables 2–3)</p>
 <div class="acc">
 <div><span>Worst setting</span><span class="bar"><i style="width:96%"></i></span><b>≈96%</b></div>
 <div><span>Best setting</span><span class="bar"><i style="width:99.96%"></i></span><b>99.96%</b></div>
@@ -231,50 +200,31 @@ pre{background:var(--panel);padding:16px;border-radius:10px;font-size:14px;line-
 </div>
 </div></section>
 
-<section id="consistency"><div class="wrap two">
-<div>
+<section id="consistency">
 <h2>Checking whether known orientations can belong to any DAG in the class</h2>
+<div class="two">
+<div>
 <p>Prior knowledge (an expert's claim, or the result of an experiment) gives a set of oriented edges. Before using it, you need to know whether at least one DAG in the MEC agrees with all of it.</p>
 </div>
 <div>
 <p><strong>Theorem 28</strong> reduces this to two cheap checks. The oriented edges extend to a valid DAG in the class if and only if:</p>
 <div class="steps">
-<div><i style="background:var(--red)">1</i><p>they contain <strong>no directed cycle</strong>, found with a depth-first search; and</p></div>
-<div><i style="background:var(--blue)">2</i><p>the directed edges are <strong>pairwise consistent</strong>, which is checked by looking each pair up in the DP table already built.</p></div>
+<div><i>1</i><p>they contain <strong>no directed cycle</strong>, found with a depth-first search; and</p></div>
+<div><i>2</i><p>the directed edges are <strong>pairwise consistent</strong>, which is checked by looking each pair up in the DP table already built.</p></div>
 </div>
 </div>
 </div></section>
 
-<style>
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
-.apps div{padding:20px;border-radius:12px;color:#fff}
-.apps div:nth-child(1){background:var(--blue)}.apps div:nth-child(2){background:var(--red)}.apps div:nth-child(3){background:#1d232c}
-.apps p{margin:0;font-size:15px;opacity:.95}
-.apps code{background:rgba(255,255,255,.18);padding:1px 6px;border-radius:4px}
-@media(max-width:820px){.apps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="apps"><div class="wrap">
+<section id="apps">
 <h2>Three causal discovery tasks, each with its own COLD variant</h2>
 <div class="apps">
 <div><h3>Essential graph recovery</h3><p><code>COLD (Essential)</code>: from the skeleton and its v-structures, orient everything Meek rules force. This uses the decomposition plus the DP table in place of the usual fixed-point loop.</p></div>
 <div><h3>Counting the MEC size</h3><p><code>COLD (MECSize)</code>: speeds up the counting method of He et al. (2015), combined with ideas from Ghassami et al. (2019), using DP and the Meek-function properties.</p></div>
 <div><h3>Active experiment design</h3><p><code>COLD (MinMax)</code> picks the intervention node under the MinMax objective of Hauser and Bühlmann (2014). <code>COLD (LB)</code> picks the node with the largest lower bound instead, which is much cheaper.</p></div>
 </div>
-</div></section>
+</section>
 
-<style>
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
-.bars{display:grid;gap:14px;margin-top:10px}
-.br{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:14.5px}
-.br .t{position:relative;height:28px;background:var(--panel);border-radius:4px}
-.br .t i{position:absolute;inset:0 auto 0 0;border-radius:4px}
-.br .t span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-weight:600;font-size:13.5px;white-space:nowrap}
-.grp{font-weight:800;margin-top:14px;font-size:15px}
-.note{font-size:13.5px;color:var(--mute);margin-top:12px}
-@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){.br{grid-template-columns:minmax(0,1fr);gap:4px}}
-</style>
-<section id="results"><div class="wrap">
+<section id="results">
 <h2>On large graphs the gap is four orders of magnitude</h2>
 <div class="res">
 <div>
@@ -286,46 +236,27 @@ pre{background:var(--panel);padding:16px;border-radius:10px;font-size:14px;line-
 <h3>MEC-size counting: speedup of COLD (MECSize)</h3>
 <div class="bars" id="bars2"></div>
 <p class="note">30-node graphs with 350 edges.</p>
-<h3 style="margin-top:28px">Experiment design</h3>
+<h3>Experiment design</h3>
 <p>On 1,000-node graphs, <strong>COLD (MinMax)</strong> runs faster than LazyIter. The authors do not give a single speedup figure for this.</p>
 <p>In a finite-sample test (3,000 linear Gaussian models, 25 nodes, 35 edges, budget of four interventions), <strong>COLD (LB)</strong> gave a lower structural Hamming distance than both random baselines (Random Naive and Random Chordal).</p>
 </div>
 </div>
-</div></section>
+</section>
 
-<section id="conclusion"><div class="wrap two">
-<div>
+<section id="conclusion">
 <h2>Write Meek rules as functions, cache them, and many orientation problems become cheap</h2>
-</div>
-<div>
 <p>The main point is about representation. Once Meek rules are written as functions with proven idempotence and decomposition properties, causal orientation learning breaks into small cached subproblems. The same machinery gives a fast consistency test and an intervention lower bound that is nearly always tight.</p>
 <p><strong>Open directions</strong> named by the authors: an <em>upper</em> bound on the number of oriented edges, and experiment design in the <em>passive</em> setting, where all interventions are chosen up front.</p>
-</div>
-</div></section>
+</section>
 
-<style>
-#links{background:var(--ink);color:var(--bg);border:0}
-#links a{color:inherit}
-.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 30px}
-.lk a{display:block;padding:18px;border-radius:12px;text-decoration:none;border:2px solid currentColor}
-.lk a:hover{background:rgba(127,127,127,.15)}
-.lk b{display:block;font-size:18px}.lk span{font-size:14px;opacity:.75;overflow-wrap:anywhere}
-.cite{position:relative}
-.cite pre{background:rgba(127,127,127,.15);color:inherit;white-space:pre-wrap}
-#cp{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--amber);color:#111;font:600 15px Figtree,sans-serif;cursor:pointer}
-#cp:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:820px){.lk{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="links"><div class="wrap">
+<section id="links">
 <h2>Read the paper, run the code</h2>
-<div class="lk">
-<a href="https://www.sciencedirect.com/science/article/abs/pii/S0888613X22001918"><b>ScienceDirect</b><span>Journal version, IJAR 153 (2023) 49–86 · DOI 10.1016/j.ijar.2022.11.005</span></a>
-<a href="https://arxiv.org/abs/2205.13919"><b>arXiv 2205.13919</b><span>Free preprint, May 2022 · may differ from the published version</span></a>
-<a href="https://github.com/raminsafaeian/COLD"><b>github.com/raminsafaeian/COLD</b><span>Python 3.7+, networkx · folders for Essential, LB, MECSize, MinMax and comparisons</span></a>
-</div>
-<div class="cite">
-<h3>BibTeX</h3>
-<pre id="bib">@article{safaeian2023fast,
+<ul class="cards">
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0888613X22001918"><strong>ScienceDirect</strong><span>Journal version, IJAR 153 (2023) 49–86 · DOI 10.1016/j.ijar.2022.11.005</span></a></li>
+<li><a href="https://arxiv.org/abs/2205.13919"><strong>arXiv 2205.13919</strong><span>Free preprint, May 2022 · may differ from the published version</span></a></li>
+<li><a href="https://github.com/raminsafaeian/COLD"><strong>github.com/raminsafaeian/COLD</strong><span>Python 3.7+, networkx · folders for Essential, LB, MECSize, MinMax and comparisons</span></a></li>
+</ul>
+<figure class="code"><figcaption><span>BibTeX</span><button class="copy" type="button" hidden>Copy</button></figcaption><pre><code>@article{safaeian2023fast,
   title   = {Fast causal orientation learning in directed acyclic graphs},
   author  = {Safaeian, Ramin and Salehkaleybar, Saber and Tabandeh, Mahmoud},
   journal = {International Journal of Approximate Reasoning},
@@ -333,11 +264,12 @@ pre{background:var(--panel);padding:16px;border-radius:10px;font-size:14px;line-
   pages   = {49--86},
   year    = {2023},
   doi     = {10.1016/j.ijar.2022.11.005}
-}</pre>
-<button id="cp" type="button">Copy BibTeX</button>
-</div>
-<p style="font-size:13.5px;opacity:.7;margin-top:28px">This summary is based on the arXiv preprint. Figures are taken from the paper's reported results, and the cache animation is illustrative only.</p>
-</div></section>
+}</code></pre></figure>
+<p class="note">This summary is based on the arXiv preprint. Figures are taken from the paper's reported results, and the cache animation is illustrative only.</p>
+</section>
+</article>
+  </main>
+  </div>
 
 <script>
 {
@@ -350,8 +282,8 @@ const E=[['a','e','k'],['b','e','k'],['e','f','s1'],['f','g','s2'],['f','h','s2'
 const eg=document.getElementById('edges'),ng=document.getElementById('nodes');
 const line=(p,q,cls)=>{const[x1,y1]=N[p],[x2,y2]=N[q];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),r=17;const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1+dx/L*r);l.setAttribute('y1',y1+dy/L*r);l.setAttribute('x2',x2-dx/L*r);l.setAttribute('y2',y2-dy/L*r);l.dataset.s=cls;eg.appendChild(l);return l};
 const ls=E.map(([p,q,s])=>line(p,q,s));
-for(const k in N){const[x,y]=N[k];const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',15);c.setAttribute('fill','var(--ink)');c.setAttribute('stroke','currentColor');c.setAttribute('stroke-width','2');ng.appendChild(c);const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y+5);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.setAttribute('font-family','Figtree');t.setAttribute('font-weight','600');t.setAttribute('fill','currentColor');t.textContent=k.toUpperCase();ng.appendChild(t)}
-const style=(l,on)=>{const s=l.dataset.s;if(s==='k'){l.setAttribute('stroke','#4d8bff');l.setAttribute('stroke-width','3.5');l.setAttribute('marker-end','url(#ab)')}else if(on){l.setAttribute('stroke','#e6261f');l.setAttribute('stroke-width','3.5');l.setAttribute('marker-end','url(#ar)')}else{l.setAttribute('stroke','currentColor');l.setAttribute('stroke-opacity','.35');l.setAttribute('stroke-width','2');l.removeAttribute('marker-end')}if(on||s==='k')l.removeAttribute('stroke-opacity')};
+for(const k in N){const[x,y]=N[k];const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',15);c.setAttribute('fill','#fff');c.setAttribute('stroke','currentColor');c.setAttribute('stroke-width','2');ng.appendChild(c);const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y+5);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.setAttribute('font-weight','600');t.setAttribute('fill','currentColor');t.textContent=k.toUpperCase();ng.appendChild(t)}
+const style=(l,on)=>{const s=l.dataset.s;if(s==='k'){l.setAttribute('stroke','#0b62b8');l.setAttribute('stroke-width','3.5');l.setAttribute('marker-end','url(#ab)')}else if(on){l.setAttribute('stroke','#c8321f');l.setAttribute('stroke-width','3.5');l.setAttribute('marker-end','url(#ar)')}else{l.setAttribute('stroke','currentColor');l.setAttribute('stroke-opacity','.35');l.setAttribute('stroke-width','2');l.removeAttribute('marker-end')}if(on||s==='k')l.removeAttribute('stroke-opacity')};
 let step=0;const order=['s1','s2','s3'];
 const render=()=>ls.forEach(l=>style(l,order.indexOf(l.dataset.s)>-1&&order.indexOf(l.dataset.s)<step));
 if(reduce){step=3;render()}else{render();setInterval(()=>{step=(step+1)%5;render()},1100)}
@@ -364,7 +296,7 @@ const rules=[
  {t:'Rule 4',d:'If i — k → l → j, with i and l adjacent and k and j not adjacent, then i → j.',n:{k:[30,15],l:[190,15],i:[30,105],j:[190,105]},e:[['i','k','u'],['k','l','d'],['l','j','d'],['i','l','u'],['i','j','x']]}
 ];
 const R=document.getElementById('rules');
-R.innerHTML=rules.map((r,ri)=>{const arr=r.e.map(([p,q,k])=>{const[x1,y1]=r.n[p],[x2,y2]=r.n[q];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),o=13;const c=k==='x'?'#e6261f':k==='d'?'var(--blue)':'var(--mute)';const m=k==='u'?'':` marker-end="url(#m${ri}${k})"`;return `<line x1="${x1+dx/L*o}" y1="${y1+dy/L*o}" x2="${x2-dx/L*o}" y2="${y2-dy/L*o}" stroke="${c}" stroke-width="${k==='u'?2:3}"${k==='x'?' stroke-dasharray="6 4"':''}${m}/>`}).join('');const nodes=Object.entries(r.n).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="Figtree">${k}</text>`).join('');return `<div class="rule"><svg viewBox="0 0 220 122"><defs><marker id="m${ri}d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker><marker id="m${ri}x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e6261f"/></marker></defs>${arr}${nodes}</svg><h3>${r.t}</h3><p>${r.d}</p></div>`}).join('');
+R.innerHTML=rules.map((r,ri)=>{const arr=r.e.map(([p,q,k])=>{const[x1,y1]=r.n[p],[x2,y2]=r.n[q];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),o=13;const c=k==='x'?'#c8321f':k==='d'?'#0b62b8':'#5f6470';const m=k==='u'?'':` marker-end="url(#m${ri}${k})"`;return `<line x1="${x1+dx/L*o}" y1="${y1+dy/L*o}" x2="${x2-dx/L*o}" y2="${y2-dy/L*o}" stroke="${c}" stroke-width="${k==='u'?2:3}"${k==='x'?' stroke-dasharray="6 4"':''}${m}/>`}).join('');const nodes=Object.entries(r.n).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#171713" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="600" fill="#171713">${k}</text>`).join('');return `<div class="rule"><svg style="background:#fff" viewBox="0 0 220 122"><defs><marker id="m${ri}d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b62b8"/></marker><marker id="m${ri}x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8321f"/></marker></defs>${arr}${nodes}</svg><h3>${r.t}</h3><p>${r.d}</p></div>`}).join('');
 
 // DP cells
 const cells=document.getElementById('cells');
@@ -376,17 +308,14 @@ if(reduce){cs.forEach((c,i)=>c.className=i%3?'on':'hit')}else runDP();
 
 // Result bars
 const b1=[
- {g:'3,000 nodes · 4,000 edges'},{l:'Conventional Meek',v:696.4,c:'var(--mute)'},{l:'COLD (Essential)',v:0.0335,c:'var(--red)'},
- {g:'6,000 nodes'},{l:'Conventional Meek',v:2476,c:'var(--mute)'},{l:'COLD (Essential)',v:0.0994,c:'var(--red)'}];
+ {g:'3,000 nodes · 4,000 edges'},{l:'Conventional Meek',v:696.4,c:'#5f6470'},{l:'COLD (Essential)',v:0.0335,c:'var(--orange)'},
+ {g:'6,000 nodes'},{l:'Conventional Meek',v:2476,c:'#5f6470'},{l:'COLD (Essential)',v:0.0994,c:'var(--orange)'}];
 const lo=-2,hi=4,pct=v=>((Math.log10(v)-lo)/(hi-lo)*100).toFixed(1);
 const fmt=v=>v>=1?v.toLocaleString()+' s':v+' s';
-document.getElementById('bars1').innerHTML=b1.map(r=>r.g?`<div class="grp">${r.g}</div>`:`<div class="br"><span>${r.l}</span><div class="t"><i style="width:${pct(r.v)}%;background:${r.c};opacity:.85"></i><span style="color:${r.c==='var(--red)'?'var(--ink)':'#fff'};${r.c==='var(--red)'?'left:calc('+pct(r.v)+'% + 8px)':''}">${fmt(r.v)}</span></div></div>`).join('');
-const b2=[{l:'vs MemoMAMO',v:2.88,c:'var(--blue)'},{l:'vs LazyCount',v:1.83,c:'var(--green)'}];
-document.getElementById('bars2').innerHTML=b2.map(r=>`<div class="br"><span>${r.l}</span><div class="t"><i style="width:${(r.v/3.2*100).toFixed(1)}%;background:${r.c}"></i><span style="color:#fff">${r.v}× faster</span></div></div>`).join('');
+document.getElementById('bars1').innerHTML=b1.map(r=>r.g?`<div class="grp">${r.g}</div>`:`<div class="br"><span>${r.l}</span><div class="t"><i style="width:${pct(r.v)}%;background:${r.c}"></i><span style="color:${r.c==='var(--orange)'?'var(--ink)':'#fff'};${r.c==='var(--orange)'?'left:calc('+pct(r.v)+'% + 8px)':''}">${fmt(r.v)}</span></div></div>`).join('');
+const b2=[{l:'vs MemoMAMO',v:2.88,c:'var(--violet)'},{l:'vs LazyCount',v:1.83,c:'var(--lime)'}];
+document.getElementById('bars2').innerHTML=b2.map(r=>`<div class="br"><span>${r.l}</span><div class="t"><i style="width:${(r.v/3.2*100).toFixed(1)}%;background:${r.c}"></i><span>${r.v}× faster</span></div></div>`).join('');
 
-// Copy
-const cp=document.getElementById('cp');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select the text above to copy'}setTimeout(()=>cp.textContent='Copy BibTeX',2000)});
 }
 </script>
 </body>
