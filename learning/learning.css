@@ -96,3 +96,10 @@
 .diagram { margin: 0 0 24px; padding: 18px; overflow-x: auto; border: 1px solid var(--line); background: #fff; }
 .diagram svg { display: block; width: 100%; min-width: 560px; }
 .diagram figcaption { margin-top: 12px; color: #67665f; font-size: 13px; }
+
+/* small schematics, equation on top */
+.mux-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+.mux-grid figure { margin: 0; padding: 4px; border: 1px solid var(--line); background: #fff; }
+.mux-grid figcaption { padding: 8px 0 0; color: #3a7d1c; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
+.mux-grid svg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .mux-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
