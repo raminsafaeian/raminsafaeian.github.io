@@ -114,3 +114,25 @@
 .sketch-key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
 .sketch-key i { display: inline-block; width: 26px; height: 5px; margin-right: 7px; vertical-align: middle; }
 @media (max-width: 900px) { .sketch-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* slice schematics with formulas */
+.slice { padding: 12px 8px; }
+.slice .scroll { overflow-x: auto; }
+.slice figcaption { padding: 0 8px; font-size: 15px; }
+.learn .slice-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.learn .slice-key li { margin: 0; }
+.slice-key i { display: inline-block; width: 18px; height: 14px; margin-right: 7px; border: 1px solid var(--ink); vertical-align: -2px; }
+.slice-note { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 20px; color: #67665f; font-size: 15px; }
+.slice-note b { color: var(--ink); font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.slice-fx { columns: 2 320px; column-gap: 36px; }
+.slice-fx section { break-inside: avoid; margin: 0; padding: 9px 0 20px; border-top: 1px solid var(--ink); }
+.learn .slice-fx h3 { margin: 0 0 6px; font-size: 16px; }
+.slice-fx i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid var(--ink); vertical-align: -1px; }
+.slice-fx dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; font: 14px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.slice-fx dt { min-width: 68px; font-weight: 700; text-align: right; }
+.slice-fx dd { margin: 0; padding-left: 2.6ch; text-indent: -1.8ch; }
+.slice-fx dd::before { content: "= "; color: #67665f; }
+.slice-fx .note { grid-column: 1 / -1; color: #67665f; font-weight: 400; text-align: left; }
+.slice-fx sub { font-size: .75em; line-height: 0; }
+.slice-end { color: #67665f; font-size: 15px; }
+@media (max-width: 900px) { .diagram.slice svg { min-width: 900px; } }
